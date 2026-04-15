@@ -1,0 +1,98 @@
+/* WhatsApp Floating Action Button Styles */
+
+.fab-whatsapp {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  width: 56px;
+  height: 56px;
+  background: #25D366; /* WhatsApp green */
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 28px;
+  box-shadow: 0 4px 12px rgba(37, 211, 102, 0.4);
+  transition: all var(--duration-normal) var(--ease-standard);
+  z-index: 999;
+  text-decoration: none;
+  border: none;
+  cursor: pointer;
+  font-family: inherit;
+  
+  /* Accessibility */
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.fab-whatsapp:hover {
+  transform: scale(1.12) translateY(-4px);
+  box-shadow: 0 6px 16px rgba(37, 211, 102, 0.5);
+  background: #20ba5a;
+}
+
+.fab-whatsapp:active {
+  transform: scale(0.95);
+  box-shadow: 0 2px 8px rgba(37, 211, 102, 0.3);
+}
+
+.fab-whatsapp:focus {
+  outline: 2px solid #25D366;
+  outline-offset: 2px;
+}
+
+/* Mobile responsiveness */
+@media (max-width: 768px) {
+  .fab-whatsapp {
+    bottom: 16px;
+    right: 16px;
+    width: 52px;
+    height: 52px;
+    font-size: 24px;
+  }
+}
+
+/* Tablet */
+@media (min-width: 769px) and (max-width: 1024px) {
+  .fab-whatsapp {
+    bottom: 32px;
+    right: 32px;
+  }
+}
+
+/* Desktop - reduce size on very small screens */
+@media (max-width: 360px) {
+  .fab-whatsapp {
+    bottom: 12px;
+    right: 12px;
+    width: 48px;
+    height: 48px;
+    font-size: 20px;
+  }
+}
+
+/* Reduce motion preference */
+@media (prefers-reduced-motion: reduce) {
+  .fab-whatsapp {
+    transition: none;
+  }
+  
+  .fab-whatsapp:hover {
+    transform: none;
+  }
+}
+
+/* Dark mode support (optional) */
+@media (prefers-color-scheme: dark) {
+  .fab-whatsapp {
+    box-shadow: 0 4px 12px rgba(37, 211, 102, 0.6);
+  }
+}
+
+/* Print media - hide on print */
+@media print {
+  .fab-whatsapp {
+    display: none;
+  }
+}

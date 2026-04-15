@@ -1,0 +1,68 @@
+{
+  "talents": [
+    {
+      "id": "grace-wanjiru",
+      "name": "Grace Wanjiru",
+      "specialty": "Women's Wear",
+      "title": "NITA Level 3 Certified Tailor",
+      "bio": "Grace completed her NITA Level 3 training in 2024 and now runs her own tailoring business from Gikomba. Specializing in women's dresses, blouses, and formal wear.",
+      "skills": [
+        "Pattern drafting",
+        "Women's garment construction",
+        "Fitting & alterations",
+        "Quality control",
+        "Customer service"
+      ],
+      "experience": "3+ years as apprentice, 1+ year independent",
+      "portfolio": [
+        "Evening wear collection",
+        "Corporate uniform sets",
+        "Custom bridal alterations"
+      ],
+      "verification": {
+        "nita_certified": true,
+        "completed_training": "November 2024",
+        "employment_status": "Self-employed",
+        "verified_date": "2024-12-01"
+      },
+      "contact": {
+        "phone": "+254 7XX XXX XXX",
+        "whatsapp": "Available",
+        "email": "grace.wanjiru@nyuzizafursa.ke"
+      },
+      "availability": "Full-time, bulk orders welcome"
+    },
+    {
+      "id": "john-karanja",
+      "name": "John Karanja",
+      "specialty": "Uniforms/Bulk",
+      "title": "Industrial Tailor, NITA Level 2",
+      "bio": "John has 5+ years of tailoring experience and specializes in bulk uniform production for corporate and institutional clients.",
+      "skills": [
+        "Bulk production management",
+        "Uniform standardization",
+        "Quality consistency",
+        "Rapid turnaround",
+        "Team coordination"
+      ],
+      "experience": "5+ years tailoring, 2+ years bulk production",
+      "portfolio": [
+        "School uniform contracts",
+        "Corporate wear (100+ pieces)",
+        "Security uniform batches"
+      ],
+      "verification": {
+        "nita_certified": true,
+        "completed_training": "June 2023",
+        "employment_status": "Self-employed, team of 3",
+        "verified_date": "2024-10-15"
+      },
+      "contact": {
+        "phone": "+254 7XX XXX XXX",
+        "whatsapp": "Available",
+        "email": "john.karanja@nyuzizafursa.ke"
+      },
+      "availability": "Accepts bulk orders, 2-week lead time"
+    }
+  ]
+}

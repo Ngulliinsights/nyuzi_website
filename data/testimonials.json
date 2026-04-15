@@ -1,0 +1,51 @@
+{
+  "testimonials": [
+    {
+      "id": "success-story-1",
+      "name": "Grace Wanjiru",
+      "role": "NITA Level 3 Graduate",
+      "quote": "The training gave me skills and confidence. Now I earn 60% more than before and I'm my own boss.",
+      "context": "Beneficiary",
+      "income_before": "KES 6,000",
+      "income_after": "KES 9,600",
+      "outcome": "Self-employed tailor with growing clientele"
+    },
+    {
+      "id": "success-story-2",
+      "name": "Sarah Kipchoge",
+      "role": "Upcycling Program Graduate",
+      "quote": "What seemed like waste is now treasure. I create beautiful pieces from discarded fabric and support my family.",
+      "context": "Beneficiary",
+      "income_before": "KES 4,000",
+      "income_after": "KES 8,500",
+      "outcome": "Operating own upcycling workshop"
+    },
+    {
+      "id": "success-story-3",
+      "name": "Julius Kiplagat",
+      "role": "Incubator Program Graduate",
+      "quote": "From tailor to business owner. The mentorship helped me understand costing, pricing, and customer management.",
+      "context": "Beneficiary",
+      "income_before": "KES 5,500",
+      "income_after": "KES 12,000",
+      "outcome": "Runs successful studio with 2 employees"
+    },
+    {
+      "id": "employer-testimonial-1",
+      "name": "Kariuki Muigai",
+      "role": "Manager, Fashion Tech Kenya",
+      "quote": "The quality and professionalism of talent from Nyuzi exceeded our expectations. We now source 30% of our production team from them.",
+      "context": "Employer",
+      "partnership_duration": "8 months",
+      "hires": 7
+    },
+    {
+      "id": "donor-testimonial-1",
+      "name": "Dr. Rachel Mwangi",
+      "role": "Impact Investor",
+      "quote": "Transparent reporting, measurable impact, and a team that truly cares. This is where my donations go to work.",
+      "context": "Donor",
+      "donation_level": "Mid-tier supporter"
+    }
+  ]
+}

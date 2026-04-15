@@ -1,0 +1,292 @@
+/* ==============================================
+   Donation Page Styles
+   Extracted from donate_2.html for better maintainability
+   ============================================== */
+
+/* Payment Methods */
+.payment-tabs {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 25px;
+    border-bottom: 2px solid var(--col-grey-light);
+}
+
+.payment-tab {
+    padding: 12px 20px;
+    background: transparent;
+    border: none;
+    border-bottom: 3px solid transparent;
+    cursor: pointer;
+    font-weight: 600;
+    color: var(--col-grey);
+    transition: all var(--duration-normal) var(--ease-standard);
+    flex: 1;
+    text-align: center;
+    font-size: 1rem;
+}
+
+.payment-tab:hover,
+.payment-tab:focus {
+    color: var(--col-copper);
+    outline: none;
+}
+
+.payment-tab.active {
+    color: var(--col-copper);
+    border-bottom-color: var(--col-copper);
+}
+
+.payment-content {
+    display: none;
+}
+
+.payment-content.active {
+    display: block;
+}
+
+.payment-method {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 15px;
+    border: 2px solid var(--col-grey-light);
+    border-radius: 8px;
+    margin-bottom: 12px;
+    cursor: pointer;
+    transition: all var(--duration-normal) var(--ease-standard);
+}
+
+.payment-method:hover,
+.payment-method:focus-within {
+    border-color: var(--col-copper);
+    background: rgba(212, 119, 43, 0.05);
+}
+
+.payment-method input[type="radio"] {
+    width: 20px;
+    height: 20px;
+    cursor: pointer;
+    accent-color: var(--col-copper);
+}
+
+.payment-method input[type="radio"]:focus {
+    outline: 2px solid var(--col-copper);
+    outline-offset: 2px;
+}
+
+/* Currency Selector */
+.currency-selector {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.currency-btn {
+    flex: 1;
+    padding: 10px;
+    background: var(--col-linen);
+    border: 2px solid transparent;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all var(--duration-normal) var(--ease-standard);
+    font-size: 1rem;
+}
+
+.currency-btn:hover,
+.currency-btn:focus {
+    border-color: var(--col-copper);
+    outline: none;
+}
+
+.currency-btn.active {
+    background: white;
+    border-color: var(--col-copper);
+    color: var(--col-copper);
+}
+
+/* Range Slider */
+input[type="range"] {
+    width: 100%;
+    margin: 20px 0;
+    cursor: pointer;
+    accent-color: var(--col-copper);
+    height: 6px;
+}
+
+input[type="range"]:focus {
+    outline: 2px solid var(--col-copper);
+    outline-offset: 4px;
+}
+
+/* Progress Bars */
+.progress-bar {
+    background: var(--col-linen);
+    height: 8px;
+    border-radius: 4px;
+    margin: 10px 0;
+    overflow: hidden;
+}
+
+.progress-fill {
+    background: var(--col-copper);
+    height: 100%;
+    border-radius: 4px;
+    transition: width 0.6s ease;
+}
+
+/* Impact List */
+.impact-list {
+    list-style: none;
+    padding: 0;
+    margin: 20px 0;
+    transition: opacity 0.3s ease;
+}
+
+.impact-list li {
+    padding: 8px 0;
+    border-bottom: 1px solid var(--col-grey-light);
+}
+
+.impact-list li:last-child {
+    border-bottom: none;
+}
+
+/* Utility classes specific to donation page */
+.amount-btn {
+    transition: all var(--transition-base);
+}
+
+/* Mobile responsiveness */
+@media (max-width: 768px) {
+    .payment-tabs {
+        flex-direction: column;
+        border-bottom: none;
+    }
+    
+    .payment-tab {
+        border-bottom: 2px solid var(--col-grey-light);
+        border-left: 3px solid transparent;
+        text-align: left;
+    }
+    
+    .payment-tab.active {
+        border-left-color: var(--col-copper);
+        border-bottom-color: var(--col-grey-light);
+    }
+    
+    .currency-selector {
+        flex-direction: column;
+    }
+}
+
+/* ==============================================
+   UTILITY CLASSES FOR CLEAN STYLING
+   ============================================== */
+
+.fieldset-reset {
+    border: none;
+    padding: 0;
+    margin: 0;
+}
+
+.payment-description {
+    margin: 0;
+    font-size: 0.85rem;
+    color: var(--col-grey);
+}
+
+.impact-amount-section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.amount-buttons {
+    flex-wrap: wrap;
+    margin: var(--space-lg) 0;
+}
+
+.amount-buttons .amount-btn {
+    flex: 1;
+    min-width: 80px;
+}
+
+.frequency-toggle {
+    margin-bottom: var(--space-lg);
+}
+
+.frequency-toggle .btn {
+    flex: 1;
+}
+
+.donation-security {
+    color: var(--col-grey);
+    text-align: center;
+}
+
+.testimonial-card {
+    display: flex;
+    flex-direction: column;
+}
+
+.testimonial-quote {
+    font-style: italic;
+    margin: 0;
+}
+
+.testimonial-author {
+    font-weight: 600;
+}
+
+.giving-option {
+    margin-bottom: var(--space-2xl);
+}
+
+.giving-option h3 {
+    margin-bottom: var(--space-sm);
+    color: var(--col-indigo);
+}
+
+.giving-circle-card {
+    border-radius: var(--radius-md);
+}
+
+.giving-circle-card h3 {
+    color: var(--col-copper);
+}
+
+.cta-subtitle {
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+    opacity: 0.9;
+}
+
+.cta-buttons {
+    flex-wrap: wrap;
+}
+
+.btn-white-outline {
+    border-color: white;
+    color: white;
+}
+
+.btn-white-outline:hover:not(:disabled) {
+    background: rgba(255, 255, 255, 0.1);
+}
+
+/* Text size utilities */
+.text-xs {
+    font-size: 0.85rem;
+}
+
+.text-sm {
+    font-size: var(--text-sm);
+}
+
+/* Margin utilities for donation-specific spacing */
+.mx-auto {
+    margin-left: auto;
+    margin-right: auto;
+}

@@ -1,0 +1,195 @@
+<!-- Navigation Enhancements for Better Accessibility & 3-Click Navigation -->
+
+<!-- SKIP LINK (add at very top of body, before header) -->
+<a href="#main-content" class="skip-link">Skip to main content</a>
+
+<!-- BREADCRUMBS (add after header, before main section on non-home pages) -->
+<!-- Example for programs.html page -->
+<nav aria-label="Breadcrumb" class="breadcrumb-nav" style="background: var(--col-linen); padding: 12px 0; border-bottom: 1px solid var(--col-grey-light);">
+  <div class="container" style="font-size: 0.875rem;">
+    <a href="index.html" style="color: var(--col-indigo); text-decoration: none;">Home</a>
+    <span style="color: var(--col-grey-light); margin: 0 8px;">/</span>
+    <span style="color: var(--col-grey);">Current Page</span>
+  </div>
+</nav>
+
+<!-- SEARCH BAR (add to header nav) -->
+<div class="search-container" style="display: flex; align-items: center; gap: 8px; margin-left: auto;">
+  <input type="search" 
+         placeholder="Search..." 
+         aria-label="Search website"
+         class="search-input"
+         style="padding: 8px 12px; border: 1px solid var(--col-grey-light); border-radius: 4px; font-size: 0.875rem;">
+  <button aria-label="Submit search" class="search-button" style="padding: 8px 12px; background: var(--col-indigo); color: white; border: none; border-radius: 4px; cursor: pointer;">
+    🔍
+  </button>
+</div>
+
+<!-- CSS FOR SKIP LINK AND BREADCRUMBS -->
+<style>
+  /* Skip Link - Visible on focus only */
+  .skip-link {
+    position: absolute;
+    top: -40px;
+    left: 0;
+    background: var(--col-indigo);
+    color: white;
+    padding: 8px 12px;
+    text-decoration: none;
+    z-index: 1000;
+    border-radius: 0 0 4px 0;
+  }
+
+  .skip-link:focus {
+    top: 0;
+  }
+
+  /* Breadcrumbs */
+  .breadcrumb-nav a {
+    color: var(--col-indigo);
+    text-decoration: none;
+    transition: color 0.2s ease;
+  }
+
+  .breadcrumb-nav a:hover {
+    color: var(--col-copper);
+    text-decoration: underline;
+  }
+
+  .breadcrumb-nav a:focus {
+    outline: 2px solid var(--col-copper);
+    outline-offset: 2px;
+    border-radius: 2px;
+  }
+
+  /* Search styles */
+  .search-input {
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .search-input:focus {
+    outline: none;
+    border-color: var(--col-copper);
+    box-shadow: 0 0 0 3px rgba(212, 119, 43, 0.1);
+  }
+
+  .search-button {
+    transition: all 0.2s ease;
+  }
+
+  .search-button:hover {
+    background: var(--col-indigo-dark);
+  }
+
+  .search-button:focus {
+    outline: 2px solid var(--col-copper);
+    outline-offset: 2px;
+  }
+
+  /* Mobile search */
+  @media (max-width: 768px) {
+    .search-container {
+      width: 100%;
+      margin-left: 0;
+      margin-top: 8px;
+    }
+
+    .search-input {
+      flex-grow: 1;
+    }
+  }
+</style>
+
+<!-- JAVASCRIPT FOR SEARCH AND BREADCRUMB NAVIGATION -->
+<script>
+  // Search functionality (basic on-page search)
+  (function() {
+    const searchInput = document.querySelector('.search-input');
+    const searchButton = document.querySelector('.search-button');
+    
+    if (searchInput && searchButton) {
+      // Keyboard search
+      searchInput.addEventListener('keypress', function(e) {
+        if (e.key === 'Enter') {
+          performSearch(this.value);
+        }
+      });
+      
+      // Button search
+      searchButton.addEventListener('click', function() {
+        performSearch(searchInput.value);
+      });
+    }
+    
+    function performSearch(query) {
+      if (!query.trim()) return;
+      
+      // Search across common navigation items
+      const searchablePages = [
+        { name: 'Home', url: 'index.html', keywords: ['home', 'main'] },
+        { name: 'Programs', url: 'programs.html', keywords: ['programs', 'training', 'incubator', 'upcycling'] },
+        { name: 'Training', url: 'program-training.html', keywords: ['training', 'learn', 'courses'] },
+        { name: 'Incubator', url: 'program-incubator.html', keywords: ['incubator', 'business'] },
+        { name: 'Upcycling', url: 'program-upcycling.html', keywords: ['upcycling', 'environment'] },
+        { name: 'Hire Talent', url: 'employers.html', keywords: ['hire', 'employers', 'talent', 'jobs'] },
+        { name: 'Shop', url: 'shop.html', keywords: ['shop', 'products', 'buy'] },
+        { name: 'Donate', url: 'donate.html', keywords: ['donate', 'support', 'give'] },
+        { name: 'Impact', url: 'impact.html', keywords: ['impact', 'results', 'success'] },
+        { name: 'About', url: 'about.html', keywords: ['about', 'mission', 'vision'] },
+        { name: 'Team', url: 'team.html', keywords: ['team', 'people', 'staff'] },
+        { name: 'Contact', url: 'contact.html', keywords: ['contact', 'email', 'help'] }
+      ];
+      
+      const queryLower = query.toLowerCase();
+      const results = searchablePages.filter(page => {
+        return page.name.toLowerCase().includes(queryLower) ||
+               page.keywords.some(kw => kw.includes(queryLower));
+      });
+      
+      if (results.length > 0) {
+        // Show results or navigate to first result
+        window.location.href = results[0].url;
+      } else {
+        alert('No pages found matching "' + query + '". Try searching for programs, donate, hire, etc.');
+      }
+    }
+  })();
+</script>
+
+<!-- MOBILE MENU ENHANCEMENT - Add secondary nav items -->
+<!-- Update mobile menu to include quick links before closing tag -->
+<div class="mobile-menu-secondary" style="border-top: 1px solid var(--col-grey-light); padding: 16px 0; margin-top: 16px;">
+  <h4 style="padding: 0 16px; margin: 0 0 12px 0; font-size: 0.875rem; text-transform: uppercase; color: var(--col-grey);">Quick Links</h4>
+  <nav style="display: flex; flex-direction: column; gap: 8px;">
+    <a href="about.html" style="padding: 8px 16px; color: var(--col-grey); text-decoration: none;">About Us</a>
+    <a href="team.html" style="padding: 8px 16px; color: var(--col-grey); text-decoration: none;">Our Team</a>
+    <a href="contact.html" style="padding: 8px 16px; color: var(--col-grey); text-decoration: none;">Contact</a>
+    <a href="alumni.html" style="padding: 8px 16px; color: var(--col-grey); text-decoration: none;">Alumni Community</a>
+    <a href="privacy.html" style="padding: 8px 16px; color: var(--col-grey); text-decoration: none;">Privacy Policy</a>
+  </nav>
+</div>
+
+<!-- KEYBOARD SHORTCUTS (Optional enhancement) -->
+<script>
+  // Enable keyboard shortcuts for navigation
+  // Alt + H = Home
+  // Alt + P = Programs
+  // Alt + D = Donate
+  // Alt + C = Contact
+  
+  document.addEventListener('keydown', function(e) {
+    if (!e.altKey) return;
+    
+    const shortcuts = {
+      'h': 'index.html',
+      'p': 'programs.html',
+      'd': 'donate.html',
+      'c': 'contact.html',
+      'i': 'impact.html'
+    };
+    
+    if (shortcuts[e.key]) {
+      window.location.href = shortcuts[e.key];
+    }
+  });
+</script>

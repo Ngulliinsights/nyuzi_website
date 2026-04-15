@@ -1,0 +1,35 @@
+{
+  "impact": {
+    "total_beneficiaries": 300,
+    "total_beneficiaries_label": "Total Beneficiaries (Year 3)",
+    "women_owned_businesses": 150,
+    "women_owned_businesses_label": "Businesses by Graduates",
+    "waste_diverted_tonnes": 120,
+    "waste_diverted_label": "Tonnes Waste Diverted",
+    "gender_income_gap_reduction": 25,
+    "gender_income_gap_label": "Gender Income Gap Reduction %"
+  },
+  "financials": {
+    "program_delivery": {
+      "label": "Program Delivery (Training/Materials)",
+      "percentage": 68,
+      "description": "Direct investment in participant training and learning materials"
+    },
+    "market_linkage": {
+      "label": "Market Linkage Operations",
+      "percentage": 20,
+      "description": "Business matching, mentorship, and market access facilitation"
+    },
+    "admin_overhead": {
+      "label": "Admin & Overhead",
+      "percentage": 12,
+      "description": "Operations, staffing, and administrative costs"
+    }
+  },
+  "homepage_metrics": {
+    "trained": 145,
+    "employed": 87,
+    "income_increase": 60,
+    "businesses": 50
+  }
+}

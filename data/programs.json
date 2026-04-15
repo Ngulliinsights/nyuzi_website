@@ -1,0 +1,93 @@
+{
+  "programs": [
+    {
+      "id": "nita-training",
+      "title": "NITA Level 3 Training",
+      "tagline": "12-week intensive industrial tailoring certification",
+      "description": "Comprehensive training in industrial garment construction, pattern drafting, and quality assurance aligned with Kenya's national textile standards.",
+      "duration": "12 weeks",
+      "format": "Full-time, hands-on",
+      "certification": "NITA Level 3 (Kenya National Qualifications Framework)",
+      "target_audience": "Ages 18-45, passion for tailoring",
+      "cost": "100% FREE",
+      "outcomes": [
+        "Industrial-standard tailoring skills",
+        "NITA Level 3 certification",
+        "Job-ready competency",
+        "Mentorship placement"
+      ],
+      "curriculum_highlights": [
+        "Pattern drafting and grading",
+        "Garment construction (woven & knit)",
+        "Quality control standards",
+        "Production efficiency",
+        "Customer service skills",
+        "Business fundamentals"
+      ],
+      "graduate_stats": {
+        "total_trained": 145,
+        "employment_rate": "87%",
+        "avg_income_increase": "60%"
+      }
+    },
+    {
+      "id": "upcycling-program",
+      "title": "Gikomba Upcycling Program",
+      "tagline": "From Waste to Worth: Integrating Japanese 'Mottainai' Philosophy",
+      "description": "Learn to transform textile waste into high-value fashion pieces. Combines environmental sustainability with income generation.",
+      "duration": "8 weeks",
+      "format": "Part-time, flexible",
+      "certification": "Nyuzi Sustainability Badge",
+      "target_audience": "Fashion-conscious, environmentally aware individuals",
+      "cost": "100% FREE",
+      "outcomes": [
+        "Upcycling design skills",
+        "Waste identification and sourcing",
+        "Production and quality standards",
+        "E-commerce and direct sales"
+      ],
+      "curriculum_highlights": [
+        "Textile waste analysis and sourcing",
+        "Creative design thinking",
+        "Upcycling techniques",
+        "Sustainable fashion principles",
+        "Direct customer marketing"
+      ],
+      "environmental_impact": {
+        "waste_diverted_tonnes": 120,
+        "co2_avoided_tonnes": 36
+      }
+    },
+    {
+      "id": "incubator-program",
+      "title": "Business Incubator",
+      "tagline": "From Skilled Tailor to Sustainable Business Owner",
+      "description": "6-week intensive business development program for graduates wanting to scale from employment to entrepreneurship.",
+      "duration": "6 weeks",
+      "format": "Cohort-based, mentorship-intensive",
+      "certification": "Nyuzi Business Accelerator Certificate",
+      "target_audience": "NITA graduates, experienced tailors",
+      "cost": "100% FREE",
+      "outcomes": [
+        "Registered business entity",
+        "Business plan completion",
+        "Initial customer base",
+        "Ongoing mentor relationship"
+      ],
+      "curriculum_highlights": [
+        "Business registration and legality",
+        "Financial management and costing",
+        "Customer acquisition strategies",
+        "Production scaling",
+        "Team management basics",
+        "Market positioning"
+      ],
+      "support_model": {
+        "duration_months": 6,
+        "mentor_meetings": "Weekly",
+        "peer_groups": true,
+        "access_to_network": true
+      }
+    }
+  ]
+}

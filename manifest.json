@@ -1,0 +1,89 @@
+{
+  "name": "Nyuzi za Fursa",
+  "short_name": "Nyuzi",
+  "description": "Weaving Opportunity - Comprehensive capacity building for textile artisans in East Africa",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#3A4E7A",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "images/icons/favicon.png",
+      "sizes": "32x32",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "images/icons/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "images/icons/spool_icon.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "images/icons/spool_icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ],
+  "categories": ["education", "business"],
+  "screenshots": [
+    {
+      "src": "images/brand/UI_OPTIMIZED.png",
+      "sizes": "540x720",
+      "form_factor": "narrow",
+      "type": "image/png"
+    },
+    {
+      "src": "images/brand/UI_OPTIMIZED.png",
+      "sizes": "1280x720",
+      "form_factor": "wide",
+      "type": "image/png"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Apply for Training",
+      "short_name": "Apply",
+      "description": "Join our comprehensive training program",
+      "url": "/programs.html",
+      "icons": [
+        {
+          "src": "images/icons/spool_icon.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "View Impact",
+      "short_name": "Impact",
+      "description": "See our real-time impact dashboard",
+      "url": "/impact.html",
+      "icons": [
+        {
+          "src": "images/icons/spool_icon.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "Donate",
+      "short_name": "Support",
+      "description": "Support artisan empowerment",
+      "url": "/donate.html",
+      "icons": [
+        {
+          "src": "images/icons/spool_icon.png",
+          "sizes": "192x192"
+        }
+      ]
+    }
+  ]
+}

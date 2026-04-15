@@ -1,0 +1,613 @@
+/* ==============================================
+   PATTERN SYSTEM v4.0 - UNIFIED PRODUCTION
+   Textile-inspired design system with performance optimization
+   Merged from v3.0 with enhanced architecture & creative patterns
+   ============================================== */
+
+/* ==============================================
+   CONFIGURATION & ARCHITECTURE
+   ============================================== */
+
+/* Note: All CSS custom properties are now defined in style.css:root
+   patterns.css uses inherited values from style.css for single source of truth */
+
+/* ==============================================
+   1. LINEN TEXTURE - Enhanced Multi-Layer
+   Base background with organic textile feel
+   ============================================== */
+
+body {
+    background-color: var(--col-linen);
+    /* Multi-layer approach for depth and richness */
+    background-image: 
+        /* Layer 1: Diagonal weave - primary texture */
+        linear-gradient(45deg, 
+            rgba(0,0,0,var(--opacity-subtle)) 25%, 
+            transparent 25%, 
+            transparent 75%, 
+            rgba(0,0,0,var(--opacity-subtle)) 75%),
+        /* Layer 2: Counter-weave - creates crosshatch */
+        linear-gradient(-45deg, 
+            rgba(0,0,0,var(--opacity-subtle)) 25%, 
+            transparent 25%, 
+            transparent 75%, 
+            rgba(0,0,0,var(--opacity-subtle)) 75%),
+        /* Layer 3: Organic variation - breaks uniformity */
+        radial-gradient(circle at 20% 50%, 
+            rgba(0,0,0,0.01) 0%, 
+            transparent 50%),
+        /* Layer 4: Warm accent - subtle brand color hint */
+        radial-gradient(circle at 80% 50%, 
+            rgba(212, 119, 43, 0.015) 0%, 
+            transparent 50%);
+    background-size: 
+        var(--pattern-sm) var(--pattern-sm),
+        var(--pattern-sm) var(--pattern-sm),
+        200px 200px,
+        250px 250px;
+    background-position: 
+        0 0, 
+        10px 10px,
+        0 0,
+        100px 100px;
+}
+
+/* ==============================================
+   2. WOVEN PATTERNS - Premium Textile Effects
+   ============================================== */
+
+/* ----------------
+   Copper Weave - Primary accent pattern
+   ---------------- */
+.bg-weave-copper {
+    background-color: var(--col-copper);
+    background-image: 
+        /* Primary weave - main pattern */
+        linear-gradient(135deg, 
+            rgba(255,255,255,var(--opacity-medium)) 25%, 
+            transparent 25%, 
+            transparent 50%, 
+            rgba(255,255,255,var(--opacity-medium)) 50%, 
+            rgba(255,255,255,var(--opacity-medium)) 75%, 
+            transparent 75%),
+        /* Shadow layer - adds depth and dimension */
+        linear-gradient(45deg, 
+            rgba(0,0,0,0.03) 25%, 
+            transparent 25%, 
+            transparent 75%, 
+            rgba(0,0,0,0.03) 75%);
+    background-size: 
+        var(--pattern-sm) var(--pattern-sm),
+        var(--pattern-xs) var(--pattern-xs);
+    color: white;
+    position: relative;
+    transition: background-position var(--duration-normal) var(--ease-standard);
+}
+
+/* Interactive hover state - subtle movement */
+.bg-weave-copper.interactive:hover {
+    background-position: 2px 2px, 0 0;
+}
+
+/* Light variant - for secondary uses and hierarchy */
+.bg-weave-copper-light {
+    background-color: var(--col-copper-light);
+    background-image: 
+        linear-gradient(135deg, 
+            rgba(255,255,255,0.15) 25%, 
+            transparent 25%, 
+            transparent 50%, 
+            rgba(255,255,255,0.15) 50%, 
+            rgba(255,255,255,0.15) 75%, 
+            transparent 75%);
+    background-size: var(--pattern-sm) var(--pattern-sm);
+    color: white;
+}
+
+/* ----------------
+   Indigo Weave - Alternative accent pattern
+   ---------------- */
+.bg-weave-indigo {
+    background-color: var(--col-indigo);
+    background-image:
+        /* Checkerboard weave effect */
+        linear-gradient(45deg, 
+            rgba(255,255,255,var(--opacity-light)) 25%, 
+            transparent 25%, 
+            transparent 75%, 
+            rgba(255,255,255,var(--opacity-light)) 75%),
+        linear-gradient(45deg, 
+            rgba(255,255,255,var(--opacity-light)) 25%, 
+            transparent 25%, 
+            transparent 75%, 
+            rgba(255,255,255,var(--opacity-light)) 75%);
+    background-size: var(--pattern-sm) var(--pattern-sm);
+    background-position: 0 0, var(--pattern-xs) var(--pattern-xs);
+    color: white;
+}
+
+/* ----------------
+   Kanga Pattern - Cultural textile inspiration
+   ---------------- */
+.bg-kanga,
+.bg-kanga-pattern {
+    background-color: var(--col-sand);
+    background-image:
+        /* Diamond lattice - traditional pattern */
+        repeating-linear-gradient(45deg,
+            transparent 0px,
+            transparent var(--pattern-xs),
+            rgba(53, 52, 118, 0.05) var(--pattern-xs),
+            rgba(53, 52, 118, 0.05) var(--pattern-sm)),
+        repeating-linear-gradient(-45deg,
+            transparent 0px,
+            transparent var(--pattern-xs),
+            rgba(212, 119, 43, 0.05) var(--pattern-xs),
+            rgba(212, 119, 43, 0.05) var(--pattern-sm));
+}
+
+/* ==============================================
+   3. HERO BACKGROUNDS - Premium Showcase Areas
+   ============================================== */
+
+.bg-hero-indigo {
+    background-color: var(--col-indigo);
+    background-image: 
+        /* Depth gradient - creates visual hierarchy */
+        linear-gradient(135deg, 
+            rgba(43, 42, 94, 0.4) 0%, 
+            transparent 100%),
+        /* Radial highlight top-left - adds dimension */
+        radial-gradient(circle at 10% 20%, 
+            rgba(255,255,255,0.08) 0%, 
+            transparent 25%),
+        /* Radial accent bottom-right - brand color warmth */
+        radial-gradient(circle at 90% 80%, 
+            rgba(212, 119, 43, 0.12) 0%, 
+            transparent 30%),
+        /* Thread texture - subtle detail layer */
+        repeating-linear-gradient(90deg,
+            transparent 0px,
+            rgba(255,255,255,0.02) 1px,
+            transparent 2px,
+            transparent 80px);
+    color: white;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Animated ambient glow - optional enhancement */
+.bg-hero-indigo.animated::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, 
+        rgba(242, 201, 76, 0.1) 0%, 
+        transparent 70%);
+    animation: subtleGlow var(--duration-ambient) ease-in-out infinite;
+    pointer-events: none;
+    will-change: transform;
+}
+
+@keyframes subtleGlow {
+    0%, 100% { 
+        transform: translate(0, 0); 
+        opacity: 0.5; 
+    }
+    50% { 
+        transform: translate(10%, 10%); 
+        opacity: 0.8; 
+    }
+}
+
+/* ==============================================
+   4. THREAD DIVIDERS - Elegant Section Breaks
+   ============================================== */
+
+.divider-thread {
+    width: 100%;
+    height: 40px;
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: 100% auto;
+    margin: var(--space-xl) 0;
+    position: relative;
+}
+
+/* ----------------
+   Flow Style - Organic flowing threads
+   ---------------- */
+.divider-thread.flow {
+    background-image: url("data:image/svg+xml,%3Csvg width='1200' height='40' viewBox='0 0 1200 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0,20 Q300,5 600,20 T1200,20' fill='none' stroke='%23D4772B' stroke-width='2.5' stroke-opacity='0.5' stroke-linecap='round'/%3E%3Cpath d='M0,20 Q300,35 600,20 T1200,20' fill='none' stroke='%23353476' stroke-width='1.5' stroke-opacity='0.3' stroke-linecap='round'/%3E%3C/svg%3E");
+}
+
+/* ----------------
+   Stitch Style - Dotted line effect
+   ---------------- */
+.divider-thread.stitch {
+    background-image: url("data:image/svg+xml,%3Csvg width='1200' height='40' viewBox='0 0 1200 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0,20 L30,20 M60,20 L90,20 M120,20 L150,20 M180,20 L210,20 M240,20 L270,20 M300,20 L330,20 M360,20 L390,20 M420,20 L450,20 M480,20 L510,20 M540,20 L570,20 M600,20 L630,20 M660,20 L690,20 M720,20 L750,20 M780,20 L810,20 M840,20 L870,20 M900,20 L930,20 M960,20 L990,20 M1020,20 L1050,20 M1080,20 L1110,20 M1140,20 L1170,20' stroke='%23D4772B' stroke-width='2' stroke-opacity='0.4' stroke-linecap='round' stroke-dasharray='25,10'/%3E%3C/svg%3E");
+}
+
+/* ----------------
+   Braid Style - Interwoven threads
+   ---------------- */
+.divider-thread.braid {
+    background-image: url("data:image/svg+xml,%3Csvg width='1200' height='40' viewBox='0 0 1200 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0,15 Q150,5 300,15 T600,15 T900,15 T1200,15' fill='none' stroke='%23353476' stroke-width='2' stroke-opacity='0.4'/%3E%3Cpath d='M0,25 Q150,35 300,25 T600,25 T900,25 T1200,25' fill='none' stroke='%23D4772B' stroke-width='2' stroke-opacity='0.4'/%3E%3C/svg%3E");
+}
+
+/* ----------------
+   Minimal Style - Clean gradient line
+   ---------------- */
+.divider-thread.minimal {
+    height: 2px;
+    background: linear-gradient(90deg, 
+        transparent 0%, 
+        var(--col-copper) 20%, 
+        var(--col-indigo) 50%,
+        var(--col-copper) 80%, 
+        transparent 100%);
+    margin: var(--space-2xl) auto;
+    max-width: 800px;
+    opacity: 0.5;
+}
+
+/* ----------------
+   Animated Style - Moving thread pattern
+   ---------------- */
+.divider-thread.animated {
+    background-image: url('data:image/svg+xml;utf8,<svg width="40" height="4" viewBox="0 0 40 4" xmlns="http://www.w3.org/2000/svg"><path d="M0 2Q10 4 20 2T40 2" stroke="%23D4772B" fill="none" stroke-width="2"/></svg>');
+    height: 4px;
+    opacity: 0.6;
+    animation: threadFlow 4s infinite linear;
+}
+
+@keyframes threadFlow {
+    from { background-position: 0 0; }
+    to { background-position: 40px 0; }
+}
+
+/* ==============================================
+   5. SPOOL ICON - Pure CSS Textile Element
+   ============================================== */
+
+.spool-icon,
+.icon-spool-css {
+    width: 24px;
+    height: 28px;
+    border: 2px solid var(--col-copper);
+    border-radius: var(--radius-sm);
+    position: relative;
+    /* Thread wound around spool */
+    background: linear-gradient(90deg, 
+        transparent 0px,
+        transparent 2px, 
+        var(--col-indigo) 2px, 
+        var(--col-indigo) 22px, 
+        transparent 22px);
+    box-shadow: inset 0 1px 2px rgba(0,0,0,0.1);
+    transition: transform var(--duration-normal) var(--ease-bounce);
+}
+
+/* Top and bottom spool caps with 3D depth */
+.spool-icon::before,
+.spool-icon::after,
+.icon-spool-css::before,
+.icon-spool-css::after {
+    content: '';
+    position: absolute;
+    left: -4px;
+    right: -4px;
+    height: 4px;
+    /* 3D gradient for realistic depth */
+    background: linear-gradient(180deg,
+        var(--col-copper-light) 0%,
+        var(--col-copper) 50%,
+        rgba(184, 101, 62, 1) 100%);
+    border-radius: 2px;
+}
+
+.spool-icon::before,
+.icon-spool-css::before { 
+    top: -3px;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.15);
+}
+
+.spool-icon::after,
+.icon-spool-css::after { 
+    bottom: -3px;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.15);
+}
+
+/* Interactive states */
+.spool-icon:hover,
+.spool-icon.interactive:hover,
+.icon-spool-css:hover,
+.icon-spool-css.interactive:hover {
+    transform: scale(1.1) rotate(15deg);
+}
+
+/* ==============================================
+   6. LOADING & ANIMATION EFFECTS
+   ============================================== */
+
+/* ----------------
+   Shimmer Loading - Skeleton screens
+   ---------------- */
+.shimmer {
+    background: #f6f7f8;
+    background-image: linear-gradient(
+        to right, 
+        #f6f7f8 0%, 
+        #edeef1 20%, 
+        #f6f7f8 40%, 
+        #f6f7f8 100%
+    );
+    background-repeat: no-repeat;
+    background-size: 800px 100%;
+    animation: shimmer 1.5s infinite linear;
+}
+
+@keyframes shimmer {
+    0% { background-position: -468px 0; }
+    100% { background-position: 468px 0; }
+}
+
+/* ----------------
+   Thread Flow - Dynamic shimmer effect
+   ---------------- */
+.thread-flow {
+    position: relative;
+    overflow: hidden;
+}
+
+.thread-flow::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg,
+        transparent 0%,
+        rgba(212, 119, 43, 0.3) 50%,
+        transparent 100%);
+    animation: threadShimmer 3s ease-in-out infinite;
+    will-change: left;
+}
+
+@keyframes threadShimmer {
+    0% { left: -100%; }
+    100% { left: 100%; }
+}
+
+/* Alternative naming support */
+@keyframes thread-shimmer {
+    0% { left: -100%; }
+    100% { left: 100%; }
+}
+
+/* ==============================================
+   7. CARD ACCENTS - Premium Detail Elements
+   ============================================== */
+
+/* ----------------
+   Top Border Accent - Gradient header
+   ---------------- */
+.card-accent-top {
+    position: relative;
+}
+
+.card-accent-top::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg,
+        var(--col-indigo) 0%,
+        var(--col-copper) 50%,
+        var(--col-indigo) 100%);
+    border-radius: var(--radius-md) var(--radius-md) 0 0;
+}
+
+/* ----------------
+   Corner Circle Accent - Badge style
+   ---------------- */
+.card-accent-corner::after {
+    content: '';
+    position: absolute;
+    top: -4px;
+    right: -4px;
+    width: 20px;
+    height: 20px;
+    background: var(--col-copper);
+    border-radius: 50%;
+    border: 3px solid white;
+    box-shadow: var(--shadow-sm);
+}
+
+/* ----------------
+   Triangle Corner Accent - Folded corner effect
+   ---------------- */
+.card-accent-triangle::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 60px;
+    height: 60px;
+    background: var(--col-copper);
+    opacity: 0.1;
+    clip-path: polygon(100% 0, 0 0, 100% 100%);
+}
+
+/* ==============================================
+   8. DECORATIVE ELEMENTS
+   ============================================== */
+
+/* ----------------
+   Simple Thread Line - Inline divider
+   ---------------- */
+.thread-line {
+    width: 100%;
+    height: 4px;
+    background: url('data:image/svg+xml;utf8,<svg width="40" height="4" viewBox="0 0 40 4" xmlns="http://www.w3.org/2000/svg"><path d="M0 2Q10 4 20 2T40 2" stroke="%23D4772B" fill="none" stroke-width="2"/></svg>');
+    opacity: 0.6;
+    margin: var(--space-md) 0;
+}
+
+/* ----------------
+   Patterned Badge - Textured labels
+   ---------------- */
+.badge-patterned {
+    background: var(--col-copper);
+    background-image: 
+        linear-gradient(135deg, 
+            rgba(255,255,255,0.2) 25%, 
+            transparent 25%, 
+            transparent 50%, 
+            rgba(255,255,255,0.2) 50%, 
+            rgba(255,255,255,0.2) 75%, 
+            transparent 75%);
+    background-size: 8px 8px;
+    color: white;
+}
+
+/* ==============================================
+   9. ACCESSIBILITY - Motion & Visual Preferences
+   ============================================== */
+
+@media (prefers-reduced-motion: reduce) {
+    /* Disable all animations */
+    .divider-thread.animated,
+    .thread-flow::before,
+    .shimmer,
+    .bg-hero-indigo.animated::before {
+        animation: none;
+    }
+    
+    /* Reduce transform effects */
+    .spool-icon:hover,
+    .spool-icon.interactive:hover,
+    .icon-spool-css:hover,
+    .icon-spool-css.interactive:hover {
+        transform: scale(1.05) rotate(0deg);
+    }
+    
+    /* Keep transition for smooth state changes */
+    .bg-weave-copper.interactive:hover {
+        background-position: 0 0, 0 0;
+    }
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+    .bg-weave-copper,
+    .bg-weave-indigo,
+    .bg-hero-indigo {
+        background-image: none;
+    }
+    
+    .divider-thread {
+        border-top: 2px solid currentColor;
+        background-image: none;
+    }
+}
+
+/* ==============================================
+   10. PRINT OPTIMIZATION
+   ============================================== */
+
+@media print {
+    /* Remove all decorative patterns */
+    body,
+    .bg-weave-copper,
+    .bg-weave-copper-light,
+    .bg-weave-indigo,
+    .bg-hero-indigo,
+    .bg-kanga,
+    .bg-kanga-pattern {
+        background-image: none !important;
+        background-color: white !important;
+        color: black !important;
+    }
+    
+    /* Simplify dividers for printing */
+    .divider-thread,
+    .thread-line {
+        border-top: 1px solid #ccc;
+        background-image: none !important;
+        height: 1px;
+        margin: 20px 0;
+    }
+    
+    /* Hide decorative elements */
+    .card-accent-top::before,
+    .card-accent-corner::after,
+    .card-accent-triangle::after,
+    .spool-icon,
+    .icon-spool-css {
+        display: none;
+    }
+    
+    /* Ensure text remains readable */
+    .bg-weave-copper,
+    .bg-weave-indigo,
+    .bg-hero-indigo {
+        color: black !important;
+    }
+}
+
+/* ==============================================
+   PERFORMANCE OPTIMIZATIONS
+   ============================================== */
+
+/* Hardware acceleration hints for animations */
+.bg-hero-indigo.animated::before,
+.thread-flow::before {
+    transform: translateZ(0);
+    backface-visibility: hidden;
+}
+
+/* Contain layout shifts */
+.spool-icon,
+.icon-spool-css,
+.card-accent-top,
+.card-accent-corner,
+.card-accent-triangle {
+    contain: layout style;
+}
+
+/* ==============================================
+   USAGE GUIDELINES (Comments for developers)
+   ============================================== */
+
+/*
+PATTERN HIERARCHY:
+1. body - Base linen texture (always present)
+2. .bg-weave-* - Section/card backgrounds
+3. .bg-hero-* - Hero/featured areas
+4. .divider-thread - Section breaks
+5. Decorative accents - Finishing touches
+
+PERFORMANCE NOTES:
+- All patterns use CSS gradients (no images except SVG data URIs)
+- Animations use transform/opacity (GPU accelerated)
+- Will-change hints provided for active animations
+- Reduced motion preferences respected
+
+ACCESSIBILITY:
+- All decorative patterns hidden in print
+- High contrast mode supported
+- Motion preferences respected
+- Semantic HTML required (patterns are visual only)
+
+CUSTOMIZATION:
+- Modify CSS custom properties in :root
+- Pattern scales: xs(10px), sm(20px), md(40px), lg(80px)
+- Opacity levels: subtle(0.02) to prominent(0.2)
+*/

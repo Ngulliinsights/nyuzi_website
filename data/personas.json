@@ -1,0 +1,127 @@
+{
+  "personas": {
+    "donor": {
+      "id": "donor",
+      "name": "Patricia (Impact Investor)",
+      "age_range": "35-65",
+      "location": "International, occasional Kenya visitor",
+      "device": "70% desktop, 30% mobile",
+      "income_level": "Middle to high income",
+      "primary_motivation": "Create measurable social impact, tax benefits",
+      "pain_points": [
+        "Skeptical of NGOs - many are inefficient",
+        "Wants to see exact impact of donations",
+        "Concerned about administrative overhead",
+        "Needs proof of ROI (social, not financial)"
+      ],
+      "conversion_triggers": [
+        "Transparent financial breakdowns",
+        "Real success stories with numbers",
+        "Clear impact per dollar contributed",
+        "Recognition/branding opportunities"
+      ],
+      "key_messaging": "Your investment creates measurable, verifiable impact",
+      "cta": "Donate",
+      "landing_page": "/for-donors/",
+      "content_preferences": [
+        "Impact dashboards",
+        "Financial transparency reports",
+        "Success story data",
+        "Annual impact reports"
+      ]
+    },
+    "beneficiary": {
+      "id": "beneficiary",
+      "name": "Amina (Aspiring Tailor)",
+      "age_range": "18-35",
+      "location": "Nairobi, East Africa",
+      "device": "95% mobile, low bandwidth",
+      "income_level": "Low, informal economy",
+      "primary_motivation": "Learn valuable skill, increase income, gain independence",
+      "pain_points": [
+        "Cannot afford expensive training",
+        "Afraid of scams (fake promises)",
+        "Wants fast results (urgent income need)",
+        "Limited time due to current work/family"
+      ],
+      "conversion_triggers": [
+        "Prominent '100% FREE' messaging",
+        "Real income numbers from graduates",
+        "Quick, clear application process",
+        "Success stories from people like her",
+        "Offline-capable form"
+      ],
+      "key_messaging": "Free training. Real skills. Real income.",
+      "cta": "Apply Now",
+      "landing_page": "/for-beneficiaries/",
+      "content_preferences": [
+        "Video testimonials (low bandwidth friendly)",
+        "Quick facts",
+        "WhatsApp-friendly content",
+        "Simple application process"
+      ]
+    },
+    "employer": {
+      "id": "employer",
+      "name": "Alex (Talent Scout)",
+      "age_range": "30-55",
+      "location": "Kenya, East Africa",
+      "device": "70% desktop, 30% mobile",
+      "income_level": "Business owner or HR director",
+      "primary_motivation": "Find trained, reliable talent; reduce recruitment costs",
+      "pain_points": [
+        "High cost of recruitment agencies (20-30% commission)",
+        "Difficulty finding vetted talent quickly",
+        "Untrained workers require expensive on-the-job training",
+        "High turnover due to poor initial fit"
+      ],
+      "conversion_triggers": [
+        "Searchable talent database with verified skills",
+        "Bulk hiring options",
+        "Transparent pricing (lower than agencies)",
+        "Quick turnaround",
+        "Verified qualifications proof"
+      ],
+      "key_messaging": "Access vetted talent. Reduce costs. Build reliability.",
+      "cta": "Browse Talent",
+      "landing_page": "/for-employers/",
+      "content_preferences": [
+        "Talent profiles with verification badges",
+        "Pricing transparency",
+        "Bulk hiring case studies",
+        "Quick contact/negotiation"
+      ]
+    },
+    "alumni": {
+      "id": "alumni",
+      "name": "David (Nyuzi Graduate)",
+      "age_range": "25-45",
+      "location": "Nairobi and surroundings",
+      "device": "90% mobile, 10% desktop",
+      "income_level": "Low to middle (growing)",
+      "primary_motivation": "Continued support, income growth, community belonging",
+      "pain_points": [
+        "Isolation after graduation (support ends)",
+        "Difficulty accessing new market opportunities",
+        "Limited business resources (financing, mentorship)",
+        "Wants to sell products but lacks platform"
+      ],
+      "conversion_triggers": [
+        "Ongoing mentorship access",
+        "Marketplace to sell directly",
+        "Alumni community/networking",
+        "Financial products (micro-loans, savings groups)",
+        "Gamification/recognition"
+      ],
+      "key_messaging": "Your journey continues. We're here. Grow together.",
+      "cta": "Join Alumni Community",
+      "landing_page": "/for-alumni/",
+      "content_preferences": [
+        "WhatsApp group invitations",
+        "Upcoming opportunities",
+        "Peer success stories",
+        "Business tips and tools"
+      ]
+    }
+  }
+}
