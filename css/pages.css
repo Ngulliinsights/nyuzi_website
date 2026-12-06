@@ -1,0 +1,32 @@
+/* Shared page components for the plain, pre-launch pages. Restrained on purpose. */
+.pg { padding-bottom: clamp(3rem, 7vw, 6rem); }
+.pg-wrap { max-width: var(--wrap); margin-inline: auto; padding-inline: var(--gutter); }
+.pg-head { background: var(--nz-indigo); color: #fff; padding-block: clamp(3.5rem, 8vw, 6.5rem) clamp(2.5rem, 5vw, 4rem); border-bottom: 3px dashed var(--nz-copper); }
+.pg-head h1 { font-size: var(--step-4); max-width: 16em; margin-bottom: 1.25rem; color: #fff; }
+.pg-head p { font-size: var(--step-1); color: rgba(255,255,255,.82); max-width: 40em; font-weight: 300; }
+.pg-section { padding-block: clamp(2.5rem, 6vw, 5rem); }
+.pg-section > .pg-wrap > h2 { font-size: var(--step-3); max-width: 18em; }
+.pg-intro { color: var(--nz-muted); max-width: 44em; margin-bottom: 2rem; }
+.pg-rows { display: grid; }
+.pg-row { display: grid; grid-template-columns: minmax(10rem, 17rem) 1fr; gap: 1rem 3rem; padding: 1.5rem 0; border-top: 2px dashed rgba(184,101,62,.35); }
+.pg-row:last-child { border-bottom: 2px dashed rgba(184,101,62,.35); }
+.pg-row h3 { font-size: var(--step-1); margin: 0; }
+.pg-row p { color: var(--nz-muted); margin: 0; }
+.pg-steps { counter-reset: s; display: grid; gap: 0; border-left: 3px solid var(--nz-copper); margin-left: .25rem; }
+.pg-steps li { counter-increment: s; position: relative; padding: .2rem 0 1.75rem 2rem; }
+.pg-steps li::before { content: counter(s); position: absolute; left: -1.05rem; top: .1rem; width: 1.9rem; height: 1.9rem; border-radius: 50%; background: var(--nz-paper); border: 2px solid var(--nz-copper); display: grid; place-items: center; font: 600 .85rem/1 var(--nz-sans); color: var(--nz-copper-600); }
+.pg-steps h3 { font-size: var(--step-1); margin-bottom: .35rem; }
+.pg-steps p { color: var(--nz-muted); margin: 0; }
+.pg-note { border-left: 3px solid var(--nz-copper); background: var(--nz-surface); padding: 1.25rem 1.5rem; border-radius: 0 var(--r-2) var(--r-2) 0; max-width: 52em; }
+.pg-note p { margin: 0; color: var(--nz-text); }
+.pg-cols { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2rem, 5vw, 4rem); }
+.pg-list { display: grid; gap: .6rem; }
+.pg-list li { position: relative; padding-left: 1.4rem; color: var(--nz-muted); }
+.pg-list li::before { content: ""; position: absolute; left: 0; top: .72em; width: .8rem; border-top: 2px solid var(--nz-copper); }
+.pg-end { background: var(--nz-ink); color: #fff; padding-block: clamp(3rem, 7vw, 5rem); margin-top: clamp(2rem, 5vw, 4rem); }
+.pg-end h2 { color: #fff; font-size: var(--step-3); max-width: 18em; }
+.pg-end p { color: rgba(255,255,255,.78); }
+.pg-end .btn-outline { color: #fff; border-color: rgba(255,255,255,.5); } .pg-end .btn-outline:hover { background: #fff; color: var(--nz-ink); }
+.pg-end .btn-primary { background: var(--nz-copper); } .pg-end .btn-primary:hover { background: #fff; color: var(--nz-ink); }
+.pg-actions { display: flex; gap: .75rem; flex-wrap: wrap; margin-top: 1.5rem; }
+@media (max-width: 760px) { .pg-row, .pg-cols { grid-template-columns: 1fr; } }

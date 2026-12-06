@@ -1,642 +1,102 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Nyuzi Marketplace - Shop artisan-made products. 100% of profits return to the artisan and the program. Impact shopping.">
-    <title>Marketplace | Nyuzi za Fursa</title>
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Outfit:wght@400;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="css/style.css">
-    <link rel="stylesheet" href="css/patterns.css">
-    <link rel="stylesheet" href="css/brand-integration.css">
-    <link rel="stylesheet" href="css/shop.css">
-    <link rel="stylesheet" href="css/whatsapp-fab.css">
-    <script src="js/app-init.js" defer></script>
-    <!-- Brand Integration Utilities -->
-    <script src="js/brand-integration.js" defer></script>
-    <script src="js/api.js" defer></script>
-    <script src="js/script.js" defer></script>
-    <script src="js/whatsapp-integration.js" defer></script>
-    <!-- Shop System Integration -->
-    <script src="js/shop_integration.js" defer></script>
-    <script src="js/shop_system_extensions.js" defer></script>
-    <!-- GEO Breadcrumb Schema -->
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "BreadcrumbList",
-      "itemListElement": [{
-        "@type": "ListItem",
-        "position": 1,
-        "name": "Home",
-        "item": "https://nyuzizafursa.org/index.html"
-      },{
-        "@type": "ListItem",
-        "position": 2,
-        "name": "Shop",
-        "item": "https://nyuzizafursa.org/shop.html"
-      }]
-    }
-    </script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shop | Nyuzi za Fursa</title>
+<meta name="description" content="The Nyuzi za Fursa shop will open once the first cohort is making finished goods.">
+<link rel="preload" href="fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/outfit.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="images/icons/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#2B2A5E">
+<link rel="stylesheet" href="css/nyuzi.css">
+<link rel="stylesheet" href="css/pages.css">
 </head>
 <body>
-    <a href="#main-content" class="skip-to-main">Skip to main content</a>
-    
-    <header>
-        <div class="container nav-inner">
-            <a href="index.html" class="logo">
-                <img src="images/brand/logo.svg" alt="Nyuzi za Fursa Logo" width="150" height="48" style="height: 48px; width: auto; margin-left: -8px;">
-            </a>
-            <nav class="nav-menu" aria-label="Main navigation">
-                <a href="programs.html" class="nav-link">Programs</a>
-                <a href="employers.html" class="nav-link">For Employers</a>
-                <a href="shop.html" class="nav-link">Shop</a>
-                <a href="impact.html" class="nav-link">Impact</a>
-                <a href="about.html" class="nav-link">About</a>
-                <a href="donate.html" class="btn btn-primary btn-sm" style="margin-left: 16px;">Donate</a>
-            </nav>
-            <button class="mobile-menu-toggle" aria-label="Toggle mobile menu" aria-expanded="false">
-                <span class="hamburger-line"></span>
-                <span class="hamburger-line"></span>
-                <span class="hamburger-line"></span>
-            </button>
-        </div>
-        <div class="container">
-            <nav class="breadcrumb-nav" aria-label="Breadcrumb">
-                <a href="index.html" class="breadcrumb-link">Home</a>
-                <span class="breadcrumb-separator">›</span>
-                <span class="breadcrumb-current">Shop</span>
-            </nav>
-        </div>
-    </header>
-
-    <div class="mobile-menu-overlay"></div>
-    
-    <div class="mobile-menu">
-        <div class="mobile-menu-header">
-            <a href="index.html" class="logo">
-                <img src="images/brand/logo.svg" alt="Nyuzi za Fursa Logo" style="height: 48px; width: auto; margin-left: -8px;">
-            </a>
-            <button class="mobile-menu-close" aria-label="Close mobile menu">×</button>
-        </div>
-        <nav class="mobile-menu-nav" aria-label="Mobile navigation">
-            <a href="about.html">About</a>
-            <a href="impact.html">Impact</a>
-            <a href="programs.html">Programs</a>
-            <a href="employers.html">Hire Talent</a>
-            <a href="shop.html">Shop</a>
-            <a href="donate.html" class="btn btn-primary">Donate</a>
-        </nav>
-    </div>
-
-    <main id="main-content">
-        <section class="section">
-            <div class="container">
-                <div class="grid-2" style="margin-bottom: 40px; align-items: center;">
-                    <div>
-                        <h2 class="text-3xl font-bold text-copper">Shop with Purpose</h2>
-                        <p class="text-lg text-grey" style="margin: 15px 0;">
-                            Every purchase directly supports our artisans and funds training programs for the next generation of entrepreneurs.
-                        </p>
-                        <ul style="list-style: none; padding: 0;">
-                            <li style="margin-bottom: 10px; display: flex; align-items: center; gap: 10px;">
-                                <span style="color: var(--col-success);">✓</span>
-                                <span>Handcrafted by program graduates</span>
-                            </li>
-                            <li style="margin-bottom: 10px; display: flex; align-items: center; gap: 10px;">
-                                <span style="color: var(--col-success);">✓</span>
-                                <span>Sustainable and upcycled materials</span>
-                            </li>
-                            <li style="margin-bottom: 10px; display: flex; align-items: center; gap: 10px;">
-                                <span style="color: var(--col-success);">✓</span>
-                                <span>Fair wages for artisans</span>
-                            </li>
-                            <li style="margin-bottom: 10px; display: flex; align-items: center; gap: 10px;">
-                                <span style="color: var(--col-success);">✓</span>
-                                <span>Funds future training programs</span>
-                            </li>
-                        </ul>
-                    </div>
-                    <div style="background: var(--col-linen); padding: 30px; border-radius: 8px; text-align: center;">
-                        <h3 class="text-copper">Your Purchase Impact</h3>
-                        <div style="margin: 20px 0;">
-                            <div class="text-3xl font-bold text-indigo">70%</div>
-                            <p class="text-grey">Goes to the artisan</p>
-                        </div>
-                        <div style="margin: 20px 0;">
-                            <div class="text-3xl font-bold text-copper">30%</div>
-                            <p class="text-grey">Funds training programs</p>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- SEARCH BAR -->
-                <div style="margin-bottom: 30px;">
-                    <div style="position: relative; max-width: 500px;">
-                        <input 
-                            type="text" 
-                            class="product-search" 
-                            placeholder="Search products, artisans, or materials..."
-                            style="
-                                width: 100%;
-                                padding: 15px 50px 15px 20px;
-                                border: 2px solid var(--col-grey-light);
-                                border-radius: 8px;
-                                font-size: 1rem;
-                                transition: all 0.3s;
-                            "
-                            onfocus="this.style.borderColor='var(--col-copper)'; this.style.boxShadow='0 0 0 3px rgba(212, 119, 43, 0.1)'"
-                            onblur="this.style.borderColor='var(--col-grey-light)'; this.style.boxShadow='none'"
-                        >
-                        <span style="
-                            position: absolute;
-                            right: 20px;
-                            top: 50%;
-                            transform: translateY(-50%);
-                            font-size: 1.2rem;
-                            color: var(--col-grey);
-                            pointer-events: none;
-                        ">🔍</span>
-                    </div>
-                </div>
-
-                <!-- FILTERS & SORT -->
-                <div style="display: flex; gap: 20px; margin-bottom: 30px; flex-wrap: wrap; align-items: center; justify-content: space-between;">
-                    <!-- Filter buttons -->
-                    <div style="display: flex; gap: 10px; flex-wrap: wrap;">
-                        <button class="filter-btn btn btn-primary btn-sm" data-filter="all">All Products</button>
-                        <button class="filter-btn btn btn-outline btn-sm" data-filter="bags">Bags & Totes</button>
-                        <button class="filter-btn btn btn-outline btn-sm" data-filter="accessories">Accessories</button>
-                        <button class="filter-btn btn btn-outline btn-sm" data-filter="home">Home & Living</button>
-                        <button class="filter-btn btn btn-outline btn-sm" data-filter="upcycled">Upcycled</button>
-                    </div>
-
-                    <!-- Sort dropdown -->
-                    <div>
-                        <select 
-                            id="product-sort" 
-                            class="sort-dropdown"
-                            style="
-                                padding: 10px 35px 10px 15px;
-                                border: 2px solid var(--col-grey-light);
-                                border-radius: 6px;
-                                background: var(--col-white);
-                                font-size: 0.9rem;
-                                cursor: pointer;
-                                appearance: none;
-                                background-image: url('data:image/svg+xml;utf8,<svg xmlns=&quot;http://www.w3.org/2000/svg&quot; width=&quot;12&quot; height=&quot;12&quot; viewBox=&quot;0 0 12 12&quot;><path fill=&quot;%23636E72&quot; d=&quot;M6 9L1 4h10z&quot;/></svg>');
-                                background-repeat: no-repeat;
-                                background-position: right 12px center;
-                            "
-                        >
-                            <option value="featured">Sort: Featured</option>
-                            <option value="price-low">Price: Low to High</option>
-                            <option value="price-high">Price: High to Low</option>
-                            <option value="name">Name: A to Z</option>
-                        </select>
-                    </div>
-                </div>
-                
-                <div class="grid-3" data-dynamic="products">
-                    <!-- Products will be dynamically loaded here -->
-                    <div class="shimmer" style="height: 350px; border-radius: 8px;"></div>
-                    <div class="shimmer" style="height: 350px; border-radius: 8px;"></div>
-                    <div class="shimmer" style="height: 350px; border-radius: 8px;"></div>
-                    <div class="shimmer" style="height: 350px; border-radius: 8px;"></div>
-                    <div class="shimmer" style="height: 350px; border-radius: 8px;"></div>
-                    <div class="shimmer" style="height: 350px; border-radius: 8px;"></div>
-                </div>
-            </div>
-        </section>
-
-        <section class="section bg-linen">
-            <div class="container">
-                <h2 class="text-center text-3xl font-bold text-copper" style="margin-bottom: 40px;">Featured Collections</h2>
-                
-                <div class="grid-2" style="gap: 30px;">
-                    <div class="card card-interactive" style="background: linear-gradient(135deg, var(--col-copper-light), var(--col-copper)); color: white; text-align: center; padding: 40px;">
-                        <h3 class="text-white" style="margin-bottom: 20px;">Gikomba Upcycled</h3>
-                        <p style="margin: 15px 0; opacity: 0.9;">Transforming textile waste into treasure. Each piece is unique and tells a story of sustainability.</p>
-                        <a href="program-upcycling.html" class="btn btn-outline" style="border-color: white; color: white;">Explore Collection</a>
-                    </div>
-                    
-                    <div class="card card-interactive" style="background: linear-gradient(135deg, var(--col-indigo), var(--col-indigo-dark)); color: white; text-align: center; padding: 40px;">
-                        <h3 class="text-white" style="margin-bottom: 20px;">Bespoke Corporate</h3>
-                        <p style="margin: 15px 0; opacity: 0.9;">Custom uniforms and corporate gifts made to order. Bulk pricing available for businesses.</p>
-                        <a href="contact.html" class="btn btn-outline" style="border-color: white; color: white;">Get Quote</a>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <section class="section">
-            <div class="container">
-                <div class="grid-2" style="align-items: center;">
-                    <div>
-                        <h2 class="text-3xl font-bold text-indigo">Custom Orders Welcome</h2>
-                        <p class="text-lg text-grey" style="margin: 15px 0;">
-                            Need something specific? Our artisans can create custom pieces tailored to your exact specifications. From corporate uniforms to special events, we've got you covered.
-                        </p>
-                        <ul style="list-style: none; padding: 0; margin: 20px 0;">
-                            <li style="margin-bottom: 10px;">✓ Corporate uniforms and branded apparel</li>
-                            <li style="margin-bottom: 10px;">✓ Event merchandise and promotional items</li>
-                            <li style="margin-bottom: 10px;">✓ Custom sizing and color matching</li>
-                            <li style="margin-bottom: 10px;">✓ Bulk orders with competitive pricing</li>
-                        </ul>
-                        <a href="contact.html" class="btn btn-primary">Request Custom Quote</a>
-                    </div>
-                    <div style="text-align: center;">
-                        <div style="background: var(--col-linen); padding: 40px; border-radius: 8px;">
-                            <div class="flex-center" style="margin-bottom: 20px; display: flex;">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color: var(--col-copper);"><path d="M6 10a9 9 0 1 1 0 9h12a9 9 0 0 0 0-18H6a9 9 0 0 0 0 18z"></path><path d="M6 10V6a2 2 0 0 1 2-2h4"></path><path d="M11 6a2 2 0 0 1 2 2v2"></path><path d="M8 10v-2"></path><path d="M10 10V6"></path></svg>
-                            </div>
-                            <h3 class="text-copper">Made to Measure</h3>
-                            <p style="margin: 15px 0;">Every custom order supports our training programs while delivering quality products for your business.</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-    </main>
-
-    <footer>
-        <div class="container" style="padding:60px 20px;">
-            <div class="grid-4" style="margin-bottom:60px; gap:40px;">
-                <div>
-                    <h4 class="font-bold" style="margin-bottom:16px; color:var(--col-copper);">Get Started</h4>
-                    <ul style="list-style:none; padding:0;">
-                        <li style="margin-bottom:8px;"><a href="programs.html" style="color:var(--col-grey); text-decoration:none;">Apply for Training</a></li>
-                        <li style="margin-bottom:8px;"><a href="programs.html" style="color:var(--col-grey); text-decoration:none;">Join Incubator</a></li>
-                        <li style="margin-bottom:8px;"><a href="programs.html" style="color:var(--col-grey); text-decoration:none;">Browse Upcycling</a></li>
-                    </ul>
-                </div>
-                <div>
-                    <h4 class="font-bold" style="margin-bottom:16px; color:var(--col-copper);">For Employers</h4>
-                    <ul style="list-style:none; padding:0;">
-                        <li style="margin-bottom:8px;"><a href="employers.html" style="color:var(--col-grey); text-decoration:none;">Find Talent</a></li>
-                        <li style="margin-bottom:8px;"><a href="employers.html" style="color:var(--col-grey); text-decoration:none;">Post a Job</a></li>
-                        <li style="margin-bottom:8px;"><a href="contact.html" style="color:var(--col-grey); text-decoration:none;">Contact Us</a></li>
-                    </ul>
-                </div>
-                <div>
-                    <h4 class="font-bold" style="margin-bottom:16px; color:var(--col-copper);">Company</h4>
-                    <ul style="list-style:none; padding:0;">
-                        <li style="margin-bottom:8px;"><a href="about.html" style="color:var(--col-grey); text-decoration:none;">About Us</a></li>
-                        <li style="margin-bottom:8px;"><a href="impact.html" style="color:var(--col-grey); text-decoration:none;">Impact Report</a></li>
-                        <li style="margin-bottom:8px;"><a href="team.html" style="color:var(--col-grey); text-decoration:none;">Our Team</a></li>
-                    </ul>
-                </div>
-                <div>
-                    <h4 class="font-bold" style="margin-bottom:16px; color:var(--col-copper);">Legal</h4>
-                    <ul style="list-style:none; padding:0;">
-                        <li style="margin-bottom:8px;"><a href="privacy.html" style="color:var(--col-grey); text-decoration:none;">Privacy Policy</a></li>
-                        <li style="margin-bottom:8px;"><a href="contact.html" style="color:var(--col-grey); text-decoration:none;">Contact</a></li>
-                        <li style="margin-bottom:8px;"><a href="donate.html" style="color:var(--col-grey); text-decoration:none;">Support Us</a></li>
-                    </ul>
-                </div>
-            </div>
-
-            <div style="border-top:1px solid var(--col-grey-light); padding-top:40px; text-align:center;">
-                <div style="display:flex; align-items:center; justify-content:center; gap:10px; margin-bottom:8px;">
-                    <img src="images/icons/nyuzi_icon.svg" alt="Nyuzi za Fursa" style="height: 28px; width: auto;">
-                    <h4 class="font-bold" style="color:var(--col-copper); margin:0;">NYUZI ZA FURSA</h4>
-                </div>
-                <p style="color:var(--col-grey); margin:0;">Weaving Opportunity. Threads of economic transformation.</p>
-                <p style="color:var(--col-grey-light); font-size:0.875rem; margin-top:16px;">© 2026 Nyuzi za Fursa. All rights reserved.</p>
-            </div>
-        </div>
-    </footer>
-
-    <!-- QUICK VIEW MODAL -->
-    <div id="quick-view-modal" style="
-        position: fixed;
-        top: 0;
-        left: 0;
-        width: 100%;
-        height: 100%;
-        background: rgba(0, 0, 0, 0.8);
-        z-index: 10000;
-        display: none;
-        align-items: center;
-        justify-content: center;
-        padding: 20px;
-    ">
-        <div style="
-            background: var(--col-white);
-            border-radius: 12px;
-            max-width: 900px;
-            width: 100%;
-            max-height: 90vh;
-            overflow-y: auto;
-            position: relative;
-        ">
-            <button onclick="document.getElementById('quick-view-modal').style.display='none'" style="
-                position: absolute;
-                top: 15px;
-                right: 15px;
-                background: var(--col-white);
-                border: none;
-                font-size: 2rem;
-                cursor: pointer;
-                color: var(--col-grey);
-                width: 40px;
-                height: 40px;
-                border-radius: 50%;
-                display: flex;
-                align-items: center;
-                justify-content: center;
-                box-shadow: var(--shadow-md);
-                z-index: 10;
-            ">×</button>
-            
-            <div id="quick-view-content" style="padding: 40px;">
-                <!-- Content will be dynamically loaded -->
-            </div>
-        </div>
-    </div>
-
-    <!-- COMPARISON BAR -->
-    <div id="comparison-bar" style="
-        position: fixed;
-        bottom: -100px;
-        left: 0;
-        right: 0;
-        background: var(--col-indigo);
-        color: white;
-        padding: 20px;
-        box-shadow: var(--shadow-xl);
-        z-index: 9999;
-        transition: bottom 0.3s ease;
-    ">
-        <div class="container" style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 15px;">
-            <div style="display: flex; align-items: center; gap: 20px;">
-                <span style="font-weight: 600;">Compare Products:</span>
-                <div id="comparison-items" style="display: flex; gap: 10px;">
-                    <!-- Comparison items will appear here -->
-                </div>
-            </div>
-            <div style="display: flex; gap: 10px;">
-                <button class="btn btn-primary btn-sm" onclick="compareProducts()">Compare Now</button>
-                <button class="btn btn-outline btn-sm" style="border-color: white; color: white;" onclick="clearComparison()">Clear</button>
-            </div>
-        </div>
-    </div>
-
-    <!-- BACK TO TOP BUTTON -->
-    <button id="back-to-top" onclick="window.scrollTo({top: 0, behavior: 'smooth'})" style="
-        position: fixed;
-        bottom: 100px;
-        right: 24px;
-        width: 50px;
-        height: 50px;
-        background: var(--col-copper);
-        color: white;
-        border: none;
-        border-radius: 50%;
-        font-size: 1.5rem;
-        cursor: pointer;
-        box-shadow: var(--shadow-lg);
-        opacity: 0;
-        visibility: hidden;
-        transition: all 0.3s;
-        z-index: 998;
-    " aria-label="Back to top">
-        ↑
-    </button>
-
-    <a href="https://wa.me/254712345678?text=Hi%20Nyuzi%20za%20Fursa!%20I%27d%20like%20to%20learn%20more." 
-       class="fab fab-whatsapp" 
-       target="_blank" 
-       rel="noopener noreferrer"
-       aria-label="Chat with us on WhatsApp"
-       title="Chat with Nyuzi za Fursa on WhatsApp">
-        <svg width="28" height="28" viewBox="0 0 24 24" fill="white">
-            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/>
-        </svg>
+<!-- nz:header -->
+<a class="skip-link" href="#main-content">Skip to main content</a>
+<header class="nz-header" id="nzHeader">
+  <div class="nz-bar">
+    <a class="nz-logo" href="index.html" aria-label="Nyuzi za Fursa, home">
+      <img src="images/brand/logo.svg" alt="" width="128" height="54">
     </a>
-
-    <style>
-        /* Sort dropdown hover styles */
-        .sort-dropdown:hover {
-            border-color: var(--col-copper);
-        }
-
-        .sort-dropdown:focus {
-            outline: none;
-            border-color: var(--col-indigo);
-            box-shadow: 0 0 0 3px rgba(58, 78, 122, 0.1);
-        }
-    </style>
-
-    <script>
-        // Back to top button visibility
-        window.addEventListener('scroll', () => {
-            const btn = document.getElementById('back-to-top');
-            if (window.scrollY > 300) {
-                btn.style.opacity = '1';
-                btn.style.visibility = 'visible';
-            } else {
-                btn.style.opacity = '0';
-                btn.style.visibility = 'hidden';
-            }
-        });
-
-        // Hover effect
-        document.getElementById('back-to-top')?.addEventListener('mouseenter', function() {
-            this.style.transform = 'scale(1.1) translateY(-4px)';
-        });
-
-        document.getElementById('back-to-top')?.addEventListener('mouseleave', function() {
-            this.style.transform = 'scale(1)';
-        });
-
-        // Product sorting
-        document.getElementById('product-sort')?.addEventListener('change', function(e) {
-            const sortBy = e.target.value;
-            console.log('Sorting by:', sortBy);
-            
-            // This will be handled by ShopSystem
-            if (window.ShopSystem) {
-                ShopSystem.Catalog.sortProducts(sortBy);
-            }
-        });
-
-        // Quick view functionality
-        function showQuickView(productId) {
-            const modal = document.getElementById('quick-view-modal');
-            const content = document.getElementById('quick-view-content');
-            
-            if (!modal || !content) return;
-            
-            const product = ShopSystem.getProductById(productId);
-            if (!product) return;
-            
-            content.innerHTML = `
-                <div class="grid-2" style="gap: 30px;">
-                    <div style="
-                        background: linear-gradient(135deg, var(--col-linen), var(--col-sand));
-                        border-radius: 12px;
-                        padding: 60px;
-                        display: flex;
-                        align-items: center;
-                        justify-content: center;
-                        min-height: 400px;
-                    ">
-                        <span style="font-size: 8rem; opacity: 0.2;">🧵</span>
-                    </div>
-                    
-                    <div>
-                        ${product.badge ? `<div class="badge badge-${product.badge.toLowerCase().includes('upcycled') ? 'success' : 'copper'}" style="margin-bottom: 15px;">${product.badge}</div>` : ''}
-                        <h2 class="text-copper" style="margin-bottom: 10px;">${product.name || 'Unknown Product'}</h2>
-                        <p style="color: var(--col-grey); margin-bottom: 20px;">by ${product.artisan || 'Unknown Artisan'}</p>
-                        <p style="margin-bottom: 20px;">${product.description || ''}</p>
-                        
-                        <div style="background: var(--col-linen); padding: 20px; border-radius: 8px; margin-bottom: 20px;">
-                            <div style="font-size: 2rem; font-weight: 700; color: var(--col-indigo); margin-bottom: 10px;">
-                                KES ${(product.price || 0).toLocaleString()}
-                            </div>
-                        </div>
-                        
-                        <div style="display: flex; gap: 10px;">
-                            <a href="shop-product.html?id=${product.id}" class="btn btn-primary" style="flex: 1;">
-                                View Full Details
-                            </a>
-                            <button class="btn btn-outline" onclick="ShopSystem.Catalog.addToCart('${product.id}', this); setTimeout(() => document.getElementById('quick-view-modal').style.display='none', 1000);" style="flex: 1;">
-                                Add to Cart
-                            </button>
-                        </div>
-                    </div>
-                </div>
-            `;
-            
-            modal.style.display = 'flex';
-        }
-
-        // Product comparison
-        let comparisonList = [];
-        
-        try {
-            const saved = sessionStorage.getItem('nyuzi_comparison');
-            if (saved) comparisonList = JSON.parse(saved);
-        } catch (e) {
-            console.warn('Could not load comparison list from storage', e);
-        }
-
-        function saveComparison() {
-            try {
-                sessionStorage.setItem('nyuzi_comparison', JSON.stringify(comparisonList));
-            } catch (e) {
-                console.warn('Could not save comparison list to storage', e);
-            }
-        }
-
-        function addToComparison(productId) {
-            if (comparisonList.includes(productId)) return;
-            if (comparisonList.length >= 3) {
-                alert('You can compare up to 3 products at a time.');
-                return;
-            }
-            
-            comparisonList.push(productId);
-            saveComparison();
-            updateComparisonBar();
-        }
-
-        function removeFromComparison(productId) {
-            comparisonList = comparisonList.filter(id => id !== productId);
-            saveComparison();
-            updateComparisonBar();
-        }
-
-        function updateComparisonBar() {
-            const bar = document.getElementById('comparison-bar');
-            const items = document.getElementById('comparison-items');
-            
-            if (!bar || !items) return;
-            
-            if (comparisonList.length > 0) {
-                bar.style.bottom = '0';
-                items.innerHTML = comparisonList.map(id => {
-                    const product = ShopSystem.getProductById(id);
-                    return `
-                        <div style="
-                            background: var(--col-white);
-                            color: var(--col-indigo);
-                            padding: 8px 15px;
-                            border-radius: 20px;
-                            display: flex;
-                            align-items: center;
-                            gap: 10px;
-                            font-size: 0.9rem;
-                        ">
-                            <span>${product.name}</span>
-                            <button onclick="removeFromComparison('${id}')" style="
-                                background: none;
-                                border: none;
-                                cursor: pointer;
-                                font-size: 1.2rem;
-                                color: var(--col-grey);
-                            ">×</button>
-                        </div>
-                    `;
-                }).join('');
-            } else {
-                bar.style.bottom = '-100px';
-            }
-        }
-
-        function compareProducts() {
-            if (comparisonList.length < 2) {
-                alert('Please select at least 2 products to compare.');
-                return;
-            }
-            
-            // In production, this would show a comparison table
-            const products = comparisonList.map(id => ShopSystem.getProductById(id));
-            console.log('Comparing products:', products);
-            alert(`Comparing ${products.length} products:\\n${products.map(p => p.name).join('\\n')}`);
-        }
-
-        function clearComparison() {
-            comparisonList = [];
-            saveComparison();
-            updateComparisonBar();
-        }
-
-        // Initialize comparison bar once shop data is loaded
-        document.addEventListener('nyuzi:app:ready', () => {
-            if (comparisonList.length > 0) {
-                updateComparisonBar();
-            }
-        });
-
-        // Product filtering functionality
-        document.addEventListener('DOMContentLoaded', function() {
-            const filterBtns = document.querySelectorAll('.filter-btn');
-            
-            filterBtns.forEach(btn => {
-                btn.addEventListener('click', () => {
-                    // Update active button
-                    filterBtns.forEach(b => {
-                        b.classList.remove('btn-primary');
-                        b.classList.add('btn-outline');
-                    });
-                    btn.classList.remove('btn-outline');
-                    btn.classList.add('btn-primary');
-                    
-                    // Filter products
-                    const filter = btn.dataset.filter;
-                    if (window.ShopSystem && window.ShopSystem.Catalog) {
-                        window.ShopSystem.Catalog.renderProducts(filter);
-                    }
-                });
-            });
-        });
-
-        // Simulate adding to cart
-        function addToCart(productId, productName, price) {
-            alert(`Added \"${productName}\" to cart (KES ${price}). This would integrate with a payment system in production.`);
-        }
-    </script>
+    <nav class="nz-nav" aria-label="Main">
+      <a href="programs.html" data-nav="programmes">Programmes</a>
+      <a href="employers.html" data-nav="employers">For employers</a>
+      <a href="impact.html" data-nav="impact">Impact</a>
+      <a href="shop.html" data-nav="shop">Shop</a>
+      <a href="about.html" data-nav="about">About</a>
+    </nav>
+    <div class="nz-actions">
+      <a class="btn btn-outline" href="apply.html">Apply</a>
+      <a class="btn btn-primary" href="donate.html">Donate</a>
+    </div>
+    <button class="nz-burger" id="nzBurger" type="button" aria-expanded="false" aria-controls="nzDrawer" aria-label="Menu"><span></span><span></span><span></span></button>
+  </div>
+  <div class="nz-drawer" id="nzDrawer">
+    <nav aria-label="Mobile">
+      <a href="programs.html" data-nav="programmes">Programmes</a>
+      <a href="employers.html" data-nav="employers">For employers</a>
+      <a href="impact.html" data-nav="impact">Impact</a>
+      <a href="shop.html" data-nav="shop">Shop</a>
+      <a href="about.html" data-nav="about">About</a>
+      <a href="contact.html" data-nav="contact">Contact</a>
+    </nav>
+    <div class="nz-actions">
+      <a class="btn btn-outline" href="apply.html">Apply</a>
+      <a class="btn btn-primary" href="donate.html">Donate</a>
+    </div>
+  </div>
+</header>
+<!-- /nz:header -->
+<main id="main-content" class="pg">
+<header class="pg-head"><div class="pg-wrap"><h1>The shop opens with the first cohort.</h1><p>Everything here will be made by programme artisans: upcycled and tailored goods that give them a first income from their own work. Nothing is for sale yet.</p></div></header><section class="pg-section"><div class="pg-wrap"><h2>What we expect to sell</h2><p class=pg-intro>These are plans. We will list real products with real prices when they exist.</p><div class="pg-rows"><div class="pg-row"><h3>Upcycled pieces</h3><p>Items reworked from second-hand textiles sourced in Gikomba: bags, aprons, home textiles.</p></div><div class="pg-row"><h3>Tailored goods</h3><p>Garments and uniforms made to order by graduates of the training track.</p></div><div class="pg-row"><h3>Price and credit</h3><p>Each item will say who made it, what it is made from and what portion of the price goes to the maker.</p></div></div></div></section><section class="pg-end"><div class="pg-wrap"><h2>Want to know when it opens?</h2><p>Send us a note and we will tell you when the first products are ready.</p><div class="pg-actions"><a class="btn btn-primary btn-lg" href="contact.html">Tell us you are interested</a></div></div></section>
+</main>
+<!-- nz:footer -->
+<footer class="nz-footer">
+  <div class="nz-foot-grid">
+    <div class="nz-foot-brand">
+      <img src="images/brand/all_white.svg" alt="Nyuzi za Fursa" width="170" height="72">
+      <p>Connecting East Africa's textile artisans to the markets and networks that unlock dignified livelihoods.</p>
+      <address>Gikomba Hub, Nairobi, Kenya<br><a href="mailto:hello@nyuzizafursa.org">hello@nyuzizafursa.org</a></address>
+    </div>
+    <div>
+      <h2>Programmes</h2>
+      <ul>
+        <li><a href="programs.html">All programmes</a></li>
+        <li><a href="program-training.html">Technical training</a></li>
+        <li><a href="program-upcycling.html">Upcycling</a></li>
+        <li><a href="program-incubator.html">Business incubator</a></li>
+        <li><a href="apply.html">Apply</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Work with us</h2>
+      <ul>
+        <li><a href="employers.html">For employers</a></li>
+        <li><a href="partners.html">Partners</a></li>
+        <li><a href="alumni.html">Alumni</a></li>
+        <li><a href="shop.html">Shop</a></li>
+        <li><a href="donate.html">Donate</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Organisation</h2>
+      <ul>
+        <li><a href="about.html">About</a></li>
+        <li><a href="team.html">Team</a></li>
+        <li><a href="theory-of-change.html">Theory of change</a></li>
+        <li><a href="impact.html">Impact report</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="nz-foot-base">
+    <span>&copy; 2026 Nyuzi za Fursa. Registered NGO, Kenya.</span>
+    <a href="privacy.html">Privacy policy</a>
+  </div>
+</footer>
+<!-- /nz:footer -->
+<script src="js/nyuzi.js" defer></script>
 </body>
 </html>

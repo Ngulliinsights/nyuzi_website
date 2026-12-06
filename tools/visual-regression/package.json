@@ -1,0 +1,14 @@
+{
+  "name": "visual-regression",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "snapshot": "node snapshot.js",
+    "compare": "node compare.js"
+  },
+  "dependencies": {
+    "puppeteer": "^20.11.0",
+    "pixelmatch": "^5.3.0",
+    "pngjs": "^6.0.0"
+  }
+}

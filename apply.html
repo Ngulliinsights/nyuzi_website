@@ -1,0 +1,823 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Apply for free NITA-certified tailoring training, upcycling, or business incubator programmes at Nyuzi za Fursa. No fees. Ever.">
+  <title>Apply, Start Here | Nyuzi za Fursa</title>
+
+  <link rel="stylesheet" href="css/apply.inline.css">
+  <style>*,*::before,*::after{ box-sizing: border-box; margin: 0; padding: 0; }
+html{ scroll-behavior: smooth; }
+body{
+      font-family: var(--nz-sans);
+      background: var(--cream-light);
+      color: var(--ink);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+a{ color: inherit; text-decoration: none; }
+button{ font-family: inherit; cursor: pointer; }
+ul{ list-style: none; }
+.skip-link{
+      position: absolute; top: -100%; left: 1rem;
+      background: var(--bark); color: var(--cream);
+      padding: 8px 16px; border-radius: var(--r-sm);
+      font-size: 13px; z-index: 9999; transition: top .15s;
+    }
+.skip-link:focus{ top: 1rem; }
+.m-donate{
+      margin-top: 12px !important; text-align: center;
+      background: var(--bark); color: var(--cream) !important;
+      padding: 12px; border-radius: var(--r-md);
+      font-weight: 500; border-bottom: none !important;
+    }
+.page-hero{
+      background: var(--bark);
+      padding: 72px 32px 100px;
+      position: relative; overflow: hidden;
+    }
+.thread-bar{
+      position: absolute; top: 0; left: 0; right: 0; height: 5px;
+      background: linear-gradient(90deg, var(--bark-light) 0%, var(--copper-light) 45%, var(--copper) 70%, var(--bark-light) 100%);
+    }
+.hero-inner{
+      max-width: 640px; margin: 0 auto; text-align: center;
+      position: relative; z-index: 1;
+    }
+.hero-kicker{
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(196,134,58,.18); border: 1px solid rgba(196,134,58,.35);
+      color: var(--copper-light); font-size: 11px; font-weight: 500;
+      letter-spacing: .13em; text-transform: uppercase;
+      padding: 6px 16px; border-radius: 20px; margin-bottom: 22px;
+    }
+.hero-kicker-dot{
+      width: 6px; height: 6px; background: var(--copper-light);
+      border-radius: 50%;
+    }
+.hero-h1{
+      font-family: var(--nz-serif);
+      font-size: clamp(38px, 6vw, 58px);
+      font-weight: 600; color: var(--cream); line-height: 1.05;
+      margin-bottom: 18px;
+    }
+.hero-h1 em{ font-style: italic; color: var(--copper-light); }
+.hero-sub{
+      font-size: 16px; color: rgba(245,237,225,.65);
+      line-height: 1.7; max-width: 480px; margin: 0 auto 28px;
+    }
+.hero-proof{
+      display: flex; align-items: center; justify-content: center;
+      gap: 28px; flex-wrap: wrap;
+    }
+.proof-item{
+      text-align: center;
+    }
+.proof-n{
+      font-family: var(--nz-serif);
+      font-size: 28px; font-weight: 600; color: var(--copper-light);
+      line-height: 1;
+    }
+.proof-l{
+      font-size: 11px; color: rgba(245,237,225,.45);
+      letter-spacing: .04em; text-transform: uppercase; margin-top: 3px;
+    }
+.proof-div{
+      width: 1px; height: 32px; background: rgba(245,237,225,.12);
+    }
+.page-body{
+      max-width: 1160px; margin: 0 auto;
+      padding: 0 32px 80px;
+      display: grid;
+      grid-template-columns: 1fr 380px;
+      gap: 32px;
+      align-items: start;
+      margin-top: -60px;
+      position: relative; z-index: 2;
+    }
+.form-card{
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--r-xl);
+      box-shadow: var(--sh-md);
+      overflow: hidden;
+    }
+.form-card-head{
+      padding: 28px 32px 24px;
+      border-bottom: 1px solid var(--border);
+    }
+.form-step-label{
+      font-size: 10px; font-weight: 500; letter-spacing: .15em;
+      text-transform: uppercase; color: var(--copper);
+      margin-bottom: 6px; display: flex; align-items: center; gap: 8px;
+    }
+.form-step-label::after{
+      content: ''; flex: 1; height: 1px; background: var(--border);
+    }
+.form-section-title{
+      font-family: var(--nz-serif);
+      font-size: 26px; font-weight: 600; color: var(--ink);
+      line-height: 1.2;
+    }
+.form-section-sub{
+      font-size: 13px; color: var(--ink-light); margin-top: 5px;
+    }
+.form-body{ padding: 28px 32px 32px; }
+.programme-grid{
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: 10px; margin-bottom: 28px;
+    }
+.prog-option{ position: relative; }
+.prog-option input[type="radio"]{
+      position: absolute; opacity: 0; width: 0; height: 0;
+    }
+.prog-label{
+      display: flex; flex-direction: column; align-items: center;
+      text-align: center; padding: 18px 10px 16px;
+      border: 1.5px solid var(--border-mid); border-radius: var(--r-lg);
+      cursor: pointer; background: var(--cream-light);
+      transition: border-color .2s, background .2s, transform .15s;
+      gap: 8px; user-select: none;
+    }
+.prog-icon{
+      width: 40px; height: 40px; border-radius: var(--r-md);
+      background: var(--linen); display: flex; align-items: center;
+      justify-content: center; transition: background .2s;
+    }
+.prog-icon svg{ width: 20px; height: 20px; stroke: var(--ink-light); fill: none; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; transition: stroke .2s; }
+.prog-name{ font-size: 13px; font-weight: 500; color: var(--ink); }
+.prog-dur{ font-size: 11px; color: var(--ink-light); }
+.prog-option input:checked + .prog-label{
+      border-color: var(--copper); background: var(--copper-pale);
+      transform: translateY(-2px);
+    }
+.prog-option input:checked + .prog-label .prog-icon{
+      background: rgba(179,92,42,.15);
+    }
+.prog-option input:checked + .prog-label .prog-icon svg{ stroke: var(--copper); }
+.prog-option input:checked + .prog-label .prog-name{ color: var(--copper-dark); }
+.prog-option input:focus-visible + .prog-label{
+      outline: 2px solid var(--copper); outline-offset: 2px;
+    }
+.prog-label:hover{ border-color: var(--copper-light); }
+.form-divider{
+      font-size: 10px; font-weight: 500; letter-spacing: .15em;
+      text-transform: uppercase; color: var(--ink-light);
+      margin-bottom: 20px; display: flex; align-items: center; gap: 10px;
+    }
+.form-divider::before,.form-divider::after{
+      content: ''; flex: 1; height: 1px; background: var(--border);
+    }
+.field-row{ display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.field{ margin-bottom: 18px; }
+.field label{
+      display: block; font-size: 13px; font-weight: 500;
+      color: var(--ink-mid); margin-bottom: 7px;
+    }
+.field label .opt{
+      font-weight: 400; color: var(--ink-light); font-size: 12px;
+    }
+.field label .req{ color: var(--copper); margin-left: 2px; }
+.field input,.field select,.field textarea{
+      width: 100%; padding: 11px 14px;
+      border: 1.5px solid var(--linen-mid);
+      border-radius: var(--r-md); font-family: var(--nz-sans);
+      font-size: 14px; color: var(--ink);
+      background: var(--cream-light);
+      transition: border-color .15s, box-shadow .15s, background .15s;
+      appearance: none; -webkit-appearance: none;
+    }
+.field input::placeholder,.field textarea::placeholder{ color: var(--ink-light); opacity: .7; }
+.field input:focus,.field select:focus,.field textarea:focus{
+      outline: none; border-color: var(--copper);
+      box-shadow: 0 0 0 3px rgba(179,92,42,.12);
+      background: var(--white);
+    }
+.field input.has-error,.field select.has-error,.field textarea.has-error{
+      border-color: var(--red);
+    }
+.field-error-msg{
+      font-size: 12px; color: var(--red);
+      margin-top: 5px; display: none;
+    }
+.field-error-msg.visible{ display: block; }
+.field select{
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8' fill='none'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%238C7060' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 14px center;
+      padding-right: 36px; cursor: pointer;
+    }
+.field textarea{ resize: vertical; min-height: 88px; }
+.submit-area{ margin-top: 8px; }
+.btn-submit{
+      width: 100%; background: var(--bark); color: var(--cream);
+      border: none; padding: 16px 22px; border-radius: var(--r-md);
+      font-size: 15px; font-weight: 500; letter-spacing: .02em;
+      display: flex; align-items: center; justify-content: center; gap: 10px;
+      transition: background .15s, transform .1s;
+    }
+.btn-submit:hover{ background: var(--bark-mid); }
+.btn-submit:active{ transform: scale(.98); }
+.btn-submit svg{ width: 16px; height: 16px; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.submit-note{
+      text-align: center; font-size: 12px; color: var(--ink-light);
+      margin-top: 14px; line-height: 1.6;
+    }
+.submit-note a{ color: var(--copper); text-decoration: underline; text-underline-offset: 3px; }
+.success-wrap{
+      display: none; padding: 48px 32px; text-align: center;
+    }
+.success-wrap.visible{ display: block; }
+.success-circle{
+      width: 64px; height: 64px; border-radius: 50%;
+      background: var(--green-pale); border: 1px solid var(--green-mid);
+      display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 24px;
+    }
+.success-circle svg{ width: 28px; height: 28px; stroke: var(--green); fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.success-h{
+      font-family: var(--nz-serif);
+      font-size: 32px; font-weight: 600; color: var(--ink); margin-bottom: 12px;
+    }
+.success-body{
+      font-size: 15px; color: var(--ink-light); line-height: 1.7;
+      max-width: 380px; margin: 0 auto 28px;
+    }
+.success-steps{
+      background: var(--linen); border-radius: var(--r-lg);
+      padding: 20px 24px; text-align: left; margin-bottom: 28px;
+    }
+.success-steps-head{
+      font-size: 11px; font-weight: 500; letter-spacing: .12em;
+      text-transform: uppercase; color: var(--ink-light); margin-bottom: 14px;
+    }
+.success-step{
+      display: flex; align-items: flex-start; gap: 12px;
+      font-size: 13px; color: var(--ink-mid); line-height: 1.5;
+      padding: 8px 0; border-bottom: 1px solid var(--border);
+    }
+.success-step:last-child{ border-bottom: none; padding-bottom: 0; }
+.step-num{
+      width: 22px; height: 22px; background: var(--bark); color: var(--cream);
+      border-radius: 50%; display: flex; align-items: center; justify-content: center;
+      font-size: 11px; font-weight: 500; flex-shrink: 0; margin-top: 1px;
+    }
+.btn-outline-dark{
+      display: inline-flex; align-items: center; gap: 8px;
+      border: 1.5px solid var(--border-mid); background: transparent;
+      color: var(--ink-mid); padding: 12px 24px;
+      border-radius: var(--r-md); font-size: 14px; font-weight: 500;
+      transition: border-color .15s, background .15s;
+    }
+.btn-outline-dark:hover{ border-color: var(--copper); background: var(--copper-pale); }
+.sidebar{ display: flex; flex-direction: column; gap: 16px; }
+.sidebar-card{
+      background: var(--white); border: 1px solid var(--border);
+      border-radius: var(--r-lg); padding: 22px 24px;
+      box-shadow: var(--sh-sm);
+    }
+.sidebar-card-label{
+      font-size: 10px; font-weight: 500; letter-spacing: .14em;
+      text-transform: uppercase; color: var(--ink-light);
+      margin-bottom: 16px; display: flex; align-items: center; gap: 8px;
+    }
+.sidebar-card-label::after{ content: ''; flex: 1; height: 1px; background: var(--border); }
+.sidebar-quote{
+      font-family: var(--nz-serif);
+      font-style: italic; font-size: 17px; line-height: 1.6;
+      color: var(--ink-mid); border-left: 2px solid var(--copper);
+      padding-left: 16px; margin-bottom: 14px;
+    }
+.sidebar-attr{
+      font-size: 12px; color: var(--ink-light);
+      display: flex; align-items: center; gap: 8px;
+    }
+.sidebar-attr::before{ content: ''; width: 16px; height: 1px; background: var(--copper); }
+.expect-list{ display: flex; flex-direction: column; gap: 0; }
+.expect-item{
+      display: flex; align-items: flex-start; gap: 12px;
+      padding: 10px 0; border-bottom: 1px solid var(--border);
+      font-size: 13px; color: var(--ink);
+    }
+.expect-item:last-child{ border-bottom: none; padding-bottom: 0; }
+.expect-item:first-child{ padding-top: 0; }
+.expect-icon{
+      width: 16px; height: 16px; stroke: var(--green);
+      stroke-width: 2; fill: none; flex-shrink: 0; margin-top: 1px;
+    }
+.expect-sub{ font-size: 11px; color: var(--ink-light); margin-top: 2px; }
+.grad-teaser{
+      display: flex; align-items: center; gap: 14px;
+    }
+.grad-avatar{
+      width: 48px; height: 48px; border-radius: 50%;
+      background: var(--bark); display: flex; align-items: center; justify-content: center;
+      font-family: var(--nz-serif);
+      font-size: 20px; font-weight: 600; color: rgba(196,134,58,.5);
+      flex-shrink: 0;
+    }
+.grad-name{ font-size: 14px; font-weight: 500; color: var(--ink); margin-bottom: 2px; }
+.grad-meta{ font-size: 12px; color: var(--ink-light); }
+.grad-link{
+      font-size: 12px; color: var(--copper); font-weight: 500;
+      text-decoration: underline; text-underline-offset: 3px;
+      display: inline-block; margin-top: 14px;
+    }
+.free-card{
+      background: var(--bark); border-radius: var(--r-lg); padding: 22px 24px;
+    }
+.free-eyebrow{
+      font-size: 10px; font-weight: 500; letter-spacing: .14em;
+      text-transform: uppercase; color: var(--copper-light); margin-bottom: 8px;
+    }
+.free-headline{
+      font-family: var(--nz-serif); font-style: italic;
+      font-size: 20px; color: var(--cream); line-height: 1.35; margin-bottom: 14px;
+    }
+.free-list{ display: flex; flex-direction: column; gap: 8px; }
+.free-item{
+      display: flex; align-items: center; gap: 9px;
+      font-size: 13px; color: rgba(245,237,225,.7);
+    }
+.free-dot{
+      width: 5px; height: 5px; background: var(--copper-light);
+      border-radius: 50%; flex-shrink: 0;
+    }
+.fab{
+      position: fixed; bottom: 28px; right: 28px;
+      width: 54px; height: 54px; background: #25D366;
+      border-radius: 50%; display: flex; align-items: center;
+      justify-content: center; z-index: 200;
+      box-shadow: 0 4px 16px rgba(37,211,102,.35);
+      transition: transform .2s, box-shadow .2s;
+    }
+.fab:hover{ transform: translateY(-3px) scale(1.05); box-shadow: 0 8px 24px rgba(37,211,102,.45); }
+.fab svg{ width: 26px; height: 26px; }
+@media (prefers-reduced-motion: no-preference){@keyframes fade-up{ from{opacity:0;transform:translateY(14px)} to{opacity:1;transform:translateY(0)} }
+.form-card{ animation: fade-up .4s ease both; }
+.sidebar-card:nth-child(1){ animation: fade-up .4s .1s ease both; }
+.sidebar-card:nth-child(2){ animation: fade-up .4s .16s ease both; }
+.sidebar-card:nth-child(3){ animation: fade-up .4s .22s ease both; }
+.free-card{ animation: fade-up .4s .28s ease both; }
+
+    }
+@media (max-width: 880px){.page-body{ grid-template-columns: 1fr; margin-top: -48px; padding: 0 20px 60px; }
+.sidebar{ order: -1; }
+.sidebar{ display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.free-card{ grid-column: 1 / -1; }
+
+    }
+@media (max-width: 720px){.page-hero{ padding: 56px 20px 80px; }
+.sidebar{ grid-template-columns: 1fr; }
+.form-card-head,.form-body,.success-wrap{ padding-left: 20px; padding-right: 20px; }
+
+    }
+@media (max-width: 480px){.programme-grid{ grid-template-columns: 1fr; }
+.field-row{ grid-template-columns: 1fr; }
+.hero-proof{ gap: 16px; }
+.proof-div{ display: none; }
+
+    }
+
+  </style>
+<link rel="preload" href="fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/outfit.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="images/icons/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#2B2A5E">
+<link rel="stylesheet" href="css/nyuzi.css">
+</head>
+<body>
+
+  <!-- Header -->
+  <!-- nz:header -->
+<a class="skip-link" href="#main-content">Skip to main content</a>
+<header class="nz-header" id="nzHeader">
+  <div class="nz-bar">
+    <a class="nz-logo" href="index.html" aria-label="Nyuzi za Fursa, home">
+      <img src="images/brand/logo.svg" alt="" width="128" height="54">
+    </a>
+    <nav class="nz-nav" aria-label="Main">
+      <a href="programs.html" data-nav="programmes">Programmes</a>
+      <a href="employers.html" data-nav="employers">For employers</a>
+      <a href="impact.html" data-nav="impact">Impact</a>
+      <a href="shop.html" data-nav="shop">Shop</a>
+      <a href="about.html" data-nav="about">About</a>
+    </nav>
+    <div class="nz-actions">
+      <a class="btn btn-outline" href="apply.html">Apply</a>
+      <a class="btn btn-primary" href="donate.html">Donate</a>
+    </div>
+    <button class="nz-burger" id="nzBurger" type="button" aria-expanded="false" aria-controls="nzDrawer" aria-label="Menu"><span></span><span></span><span></span></button>
+  </div>
+  <div class="nz-drawer" id="nzDrawer">
+    <nav aria-label="Mobile">
+      <a href="programs.html" data-nav="programmes">Programmes</a>
+      <a href="employers.html" data-nav="employers">For employers</a>
+      <a href="impact.html" data-nav="impact">Impact</a>
+      <a href="shop.html" data-nav="shop">Shop</a>
+      <a href="about.html" data-nav="about">About</a>
+      <a href="contact.html" data-nav="contact">Contact</a>
+    </nav>
+    <div class="nz-actions">
+      <a class="btn btn-outline" href="apply.html">Apply</a>
+      <a class="btn btn-primary" href="donate.html">Donate</a>
+    </div>
+  </div>
+</header>
+<!-- /nz:header -->
+
+  
+  
+
+  <!-- Hero -->
+  <section class="page-hero" aria-labelledby="hero-heading">
+    <div class="thread-bar" aria-hidden="true"></div>
+    <div class="hero-inner">
+      <div class="hero-kicker" aria-label="Programme status">
+        <span class="hero-kicker-dot" aria-hidden="true"></span>
+        First cohort, Register your interest, No fees
+      </div>
+      <h1 class="hero-h1" id="hero-heading">
+        Your skills deserve<br><em>a certificate.</em>
+      </h1>
+      <p class="hero-sub">
+        If you can sew, or you want to learn, we'll give you the training, the certification, and the connections to turn that into a livelihood.
+      </p>
+      <div class="hero-proof" role="list" aria-label="Programme outcomes"><div class="proof-item" role="listitem"><div class="proof-n">3</div><div class="proof-l">Tracks to choose from</div></div><div class="proof-div" aria-hidden="true"></div><div class="proof-item" role="listitem"><div class="proof-n">Free.</div><div class="proof-l">No fees</div></div></div>
+    </div>
+  </section>
+
+  <main id="main-content">
+    <div class="page-body">
+
+      <!-- Form card -->
+      <div class="form-card">
+
+        <!-- Success state (hidden until submit) -->
+        <div class="success-wrap" id="successWrap" aria-live="polite" aria-atomic="true">
+          <div class="success-circle" aria-hidden="true">
+            <svg viewBox="0 0 28 28"><path d="M5 14l6 6L23 8"/></svg>
+          </div>
+          <h2 class="success-h">Your email is ready to send.</h2>
+          <p class="success-body">
+            Thank you, <strong id="successName"></strong>. Your email app should have opened with your details. Please press send; if it did not open, write to <a href="mailto:hello@nyuzizafursa.org">hello@nyuzizafursa.org</a>. We will contact you on <strong id="successContact"></strong> when places and dates are confirmed.
+          </p>
+          <div class="success-steps">
+            <div class="success-steps-head">What happens next</div>
+            <div class="success-step">
+              <div class="step-num" aria-hidden="true">1</div>
+              <div>
+                <strong>We contact you</strong>
+                <div class="expect-sub">When places are confirmed, by WhatsApp, phone or email.</div>
+              </div>
+            </div>
+            <div class="success-step">
+              <div class="step-num" aria-hidden="true">2</div>
+              <div>
+                <strong>You get the details</strong>
+                <div class="expect-sub">Dates, location and what to bring.</div>
+              </div>
+            </div>
+            <div class="success-step">
+              <div class="step-num" aria-hidden="true">3</div>
+              <div>
+                <strong>You join the first cohort</strong>
+                <div class="expect-sub">No fees. No hidden costs. Just show up.</div>
+              </div>
+            </div>
+          </div>
+          <a href="programs.html" class="btn-outline-dark">
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:inline-block"><path d="M1 7h12M8 3l5 4-5 4"/></svg>
+            Explore all programmes
+          </a>
+        </div>
+
+        <!-- Application form -->
+        <form id="applyForm" novalidate>
+          <div class="form-card-head">
+            <div class="form-step-label">Step 1 of 1, Takes about 3 minutes</div>
+            <h2 class="form-section-title">Choose your path, then tell us a little about yourself.</h2>
+            <p class="form-section-sub">All programmes are completely free. No fees, ever.</p>
+          </div>
+
+          <div class="form-body">
+
+            <!-- Program selection — anchor interaction first -->
+            <div class="field" id="field-program">
+              <label id="prog-group-label">Which programme are you applying for? <span class="req" aria-hidden="true">*</span></label>
+              <div class="program-grid" role="radiogroup" aria-labelledby="prog-group-label" aria-required="true">
+
+                <div class="prog-option">
+                  <input type="radio" id="prog-training" name="program" value="nita-training">
+                  <label class="prog-label" for="prog-training">
+                    <div class="prog-icon" aria-hidden="true">
+                      <svg viewBox="0 0 20 20"><path d="M2 7l8-4 8 4-8 4-8-4Z"/><path d="M6 9.5V15l4 2 4-2V9.5"/><path d="M18 7v6"/></svg>
+                    </div>
+                    <span class="prog-name">NITA Training</span>
+                    <span class="prog-dur">12 weeks, NITA Level 3</span>
+                  </label>
+                </div>
+
+                <div class="prog-option">
+                  <input type="radio" id="prog-upcycling" name="program" value="upcycling-program">
+                  <label class="prog-label" for="prog-upcycling">
+                    <div class="prog-icon" aria-hidden="true">
+                      <svg viewBox="0 0 20 20"><path d="M3 10a7 7 0 1 0 14 0A7 7 0 0 0 3 10Z"/><path d="M7 10l2 2 4-4"/></svg>
+                    </div>
+                    <span class="prog-name">Upcycling</span>
+                    <span class="prog-dur">Design focus</span>
+                  </label>
+                </div>
+
+                <div class="prog-option">
+                  <input type="radio" id="prog-incubator" name="program" value="incubator-program">
+                  <label class="prog-label" for="prog-incubator">
+                    <div class="prog-icon" aria-hidden="true">
+                      <svg viewBox="0 0 20 20"><path d="M4 14l4-8 4 6 2-3 3 5"/><path d="M2 17h16"/></svg>
+                    </div>
+                    <span class="prog-name">Incubator</span>
+                    <span class="prog-dur">6 months, Business skills</span>
+                  </label>
+                </div>
+
+              </div>
+              <div class="field-error-msg" id="err-program" role="alert">Please choose a programme to continue.</div>
+            </div>
+
+            <div class="form-divider">Your details</div>
+
+            <!-- Name row -->
+            <div class="field-row">
+              <div class="field">
+                <label for="firstName">First name <span class="req" aria-hidden="true">*</span></label>
+                <input type="text" id="firstName" name="firstName"
+                       placeholder="e.g. Amina" autocomplete="given-name" required>
+                <div class="field-error-msg" id="err-firstName" role="alert">Please enter your first name.</div>
+              </div>
+              <div class="field">
+                <label for="lastName">Last name <span class="req" aria-hidden="true">*</span></label>
+                <input type="text" id="lastName" name="lastName"
+                       placeholder="e.g. Wanjiku" autocomplete="family-name" required>
+                <div class="field-error-msg" id="err-lastName" role="alert">Please enter your last name.</div>
+              </div>
+            </div>
+
+            <!-- Phone -->
+            <div class="field">
+              <label for="phone">WhatsApp / phone number <span class="req" aria-hidden="true">*</span></label>
+              <input type="tel" id="phone" name="phone"
+                     placeholder="+254 7XX XXX XXX" autocomplete="tel" required>
+              <div class="field-error-msg" id="err-phone" role="alert">Please enter a valid phone number.</div>
+            </div>
+
+            <!-- Location + Age row -->
+            <div class="field-row">
+              <div class="field">
+                <label for="location">Nearest area or town <span class="req" aria-hidden="true">*</span></label>
+                <input type="text" id="location" name="location"
+                       placeholder="e.g. Gikomba, Nairobi" required>
+                <div class="field-error-msg" id="err-location" role="alert">Please enter your area or town.</div>
+              </div>
+              <div class="field">
+                <label for="age">Age <span class="req" aria-hidden="true">*</span></label>
+                <input type="number" id="age" name="age"
+                       placeholder="e.g. 24" min="16" max="65" required>
+                <div class="field-error-msg" id="err-age" role="alert">Programmes are open to ages 16 to 65.</div>
+              </div>
+            </div>
+
+            <!-- Email optional -->
+            <div class="field">
+              <label for="email">Email address <span class="opt">(optional)</span></label>
+              <input type="email" id="email" name="email"
+                     placeholder="you@example.com" autocomplete="email">
+              <div class="field-error-msg" id="err-email" role="alert">Please enter a valid email address.</div>
+            </div>
+
+            <!-- Experience — warm, low-pressure -->
+            <div class="field">
+              <label for="experience">Tell us about your sewing experience <span class="opt">(optional)</span></label>
+              <textarea id="experience" name="experience" rows="3"
+                        placeholder="For example: I've been doing home repairs and alterations for 3 years. No formal training yet."></textarea>
+            </div>
+
+            <!-- Referral — moved to bottom, genuinely optional -->
+            <div class="field">
+              <label for="hearAbout">How did you hear about us? <span class="opt">(optional)</span></label>
+              <select id="hearAbout" name="hearAbout">
+                <option value="" disabled selected>Select one…</option>
+                <option value="whatsapp">WhatsApp</option>
+                <option value="friend">Friend or family</option>
+                <option value="social">Social media</option>
+                <option value="community">Community notice board</option>
+                <option value="radio">Radio</option>
+                <option value="gikomba">Gikomba market</option>
+                <option value="other">Other</option>
+              </select>
+            </div>
+
+            <div class="submit-area">
+              <button type="submit" class="btn-submit" id="submitBtn">
+                Send my application
+                <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h12M9 4l5 4-5 4"/></svg>
+              </button>
+              <p class="submit-note">
+                We'll follow up by WhatsApp or phone once places and dates are confirmed. Your information is never shared.
+                <a href="privacy.html">Privacy policy</a>
+              </p>
+            </div>
+
+          </div>
+        </form>
+      </div>
+
+      <!-- Sidebar -->
+      <aside class="sidebar" aria-label="Programme information">
+
+        <!-- Graduate voice -->
+        
+
+        <!-- What to expect -->
+        <div class="sidebar-card">
+          <p class="sidebar-card-label">What to expect</p>
+          <div class="expect-list">
+            <div class="expect-item">
+              <svg class="expect-icon" viewBox="0 0 16 16" aria-label="Confirmed"><circle cx="8" cy="8" r="6"/><path d="M5.5 8l2 2 3-3"/></svg>
+              <div>
+                We contact you once places are confirmed
+                <div class="expect-sub">WhatsApp or phone, whichever you prefer.</div>
+              </div>
+            </div>
+            <div class="expect-item">
+              <svg class="expect-icon" viewBox="0 0 16 16" aria-label="Confirmed"><circle cx="8" cy="8" r="6"/><path d="M5.5 8l2 2 3-3"/></svg>
+              <div>
+                No upfront commitment needed
+                <div class="expect-sub">The call is just to confirm details. No pressure.</div>
+              </div>
+            </div>
+            <div class="expect-item">
+              <svg class="expect-icon" viewBox="0 0 16 16" aria-label="Confirmed"><circle cx="8" cy="8" r="6"/><path d="M5.5 8l2 2 3-3"/></svg>
+              <div>
+                Training in Nairobi, Gikomba Hub
+                <div class="expect-sub">Monday to Friday. Start dates sent on confirmation.</div>
+              </div>
+            </div>
+            <div class="expect-item">
+              <svg class="expect-icon" viewBox="0 0 16 16" aria-label="Confirmed"><circle cx="8" cy="8" r="6"/><path d="M5.5 8l2 2 3-3"/></svg>
+              <div>
+                A planned pathway to NITA Level 3
+                <div class="expect-sub">Planned: you sit the national assessment at the end of training.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Free promise -->
+        <div class="free-card">
+          <p class="free-eyebrow">Our promise</p>
+          <p class="free-headline">"Free" means free.<br>No hidden costs. No surprises.</p>
+          <div class="free-list">
+            <div class="free-item"><span class="free-dot" aria-hidden="true"></span>Training materials included</div>
+            <div class="free-item"><span class="free-dot" aria-hidden="true"></span>Machine time included</div>
+            <div class="free-item"><span class="free-dot" aria-hidden="true"></span>Certificate fees covered</div>
+            <div class="free-item"><span class="free-dot" aria-hidden="true"></span>Job placement support included</div>
+          </div>
+        </div>
+
+      </aside>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <!-- nz:footer -->
+<footer class="nz-footer">
+  <div class="nz-foot-grid">
+    <div class="nz-foot-brand">
+      <img src="images/brand/all_white.svg" alt="Nyuzi za Fursa" width="170" height="72">
+      <p>Connecting East Africa's textile artisans to the markets and networks that unlock dignified livelihoods.</p>
+      <address>Gikomba Hub, Nairobi, Kenya<br><a href="mailto:hello@nyuzizafursa.org">hello@nyuzizafursa.org</a></address>
+    </div>
+    <div>
+      <h2>Programmes</h2>
+      <ul>
+        <li><a href="programs.html">All programmes</a></li>
+        <li><a href="program-training.html">Technical training</a></li>
+        <li><a href="program-upcycling.html">Upcycling</a></li>
+        <li><a href="program-incubator.html">Business incubator</a></li>
+        <li><a href="apply.html">Apply</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Work with us</h2>
+      <ul>
+        <li><a href="employers.html">For employers</a></li>
+        <li><a href="partners.html">Partners</a></li>
+        <li><a href="alumni.html">Alumni</a></li>
+        <li><a href="shop.html">Shop</a></li>
+        <li><a href="donate.html">Donate</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Organisation</h2>
+      <ul>
+        <li><a href="about.html">About</a></li>
+        <li><a href="team.html">Team</a></li>
+        <li><a href="theory-of-change.html">Theory of change</a></li>
+        <li><a href="impact.html">Impact report</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="nz-foot-base">
+    <span>&copy; 2026 Nyuzi za Fursa. Registered NGO, Kenya.</span>
+    <a href="privacy.html">Privacy policy</a>
+  </div>
+</footer>
+<!-- /nz:footer -->
+
+  <!-- WhatsApp FAB -->
+  <script>
+/* ── Pre-select programme from URL param e.g. apply.html?programme=upcycling-programme ── */
+    const params = new URLSearchParams(window.location.search);
+    const pre = params.get('programme');
+    if (pre) { const r = document.querySelector('input[name="programme"][value="' + pre + '"]'); if (r) r.checked = true; }
+
+    /* ── Form validation ── */
+    const form = document.getElementById('applyForm');
+    const successWrap = document.getElementById('successWrap');
+
+    function setError(inputId, errId, show) {
+      const el = document.getElementById(inputId);
+      const er = document.getElementById(errId);
+      if (!el || !er) return;
+      el.classList.toggle('has-error', show);
+      er.classList.toggle('visible', show);
+    }
+
+    function clearError(el) {
+      el.classList.remove('has-error');
+      const er = document.getElementById('err-' + el.id);
+      if (er) er.classList.remove('visible');
+    }
+
+    form.querySelectorAll('input, select, textarea').forEach(el => {
+      el.addEventListener('input', () => clearError(el));
+      el.addEventListener('change', () => clearError(el));
+    });
+
+    function validate() {
+      let ok = true;
+
+      const prog = document.querySelector('input[name="programme"]:checked');
+      const progErr = document.getElementById('err-programme');
+      if (!prog) { progErr.classList.add('visible'); ok = false; }
+      else { progErr.classList.remove('visible'); }
+
+      const fn = document.getElementById('firstName').value.trim();
+      setError('firstName', 'err-firstName', !fn); if (!fn) ok = false;
+
+      const ln = document.getElementById('lastName').value.trim();
+      setError('lastName', 'err-lastName', !ln); if (!ln) ok = false;
+
+      const ph = document.getElementById('phone').value.trim();
+      const phOk = /^[\+\d\s\-\(\)]{7,20}$/.test(ph);
+      setError('phone', 'err-phone', !phOk); if (!phOk) ok = false;
+
+      const loc = document.getElementById('location').value.trim();
+      setError('location', 'err-location', !loc); if (!loc) ok = false;
+
+      const age = parseInt(document.getElementById('age').value, 10);
+      const ageOk = !isNaN(age) && age >= 16 && age <= 65;
+      setError('age', 'err-age', !ageOk); if (!ageOk) ok = false;
+
+      const em = document.getElementById('email').value.trim();
+      if (em) { const emOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em); setError('email','err-email',!emOk); if (!emOk) ok = false; }
+
+      return ok;
+    }
+
+    form.addEventListener('submit', function(e) {
+      e.preventDefault();
+      if (!validate()) {
+        const firstErr = form.querySelector('.has-error, .field-error-msg.visible');
+        if (firstErr) firstErr.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        return;
+      }
+      const firstName = document.getElementById('firstName').value.trim();
+      const phone = document.getElementById('phone').value.trim();
+      const email = document.getElementById('email').value.trim();
+      // No server yet: open the visitor's email app with their details, so nothing is lost silently.
+      const lines = []; new FormData(form).forEach(function (v, k) { if (v) lines.push(k + ': ' + v); });
+      window.location.href = 'mailto:hello@nyuzizafursa.org?subject=' + encodeURIComponent('First cohort interest: ' + firstName) + '&body=' + encodeURIComponent(lines.join('\n'));
+      document.getElementById('successName').textContent = firstName;
+      document.getElementById('successContact').textContent = email || phone;
+      form.style.display = 'none';
+      successWrap.classList.add('visible');
+      successWrap.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      successWrap.focus();
+    });
+  </script>
+<script src="js/nyuzi.js" defer></script>
+</body>
+</html>

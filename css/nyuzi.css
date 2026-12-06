@@ -1,0 +1,284 @@
+/* ==========================================================================
+   NYUZI ZA FURSA — shared design system (v4)
+   One source of truth for colour, type, spacing, header, footer and the
+   components every page uses. Page files add only layout that is unique
+   to that page. Load this stylesheet LAST so it wins ties.
+   Brand colours are taken from images/brand/logo.svg.
+   ========================================================================== */
+
+@font-face { font-family: "Fraunces"; src: url("../fonts/fraunces.woff2") format("woff2"); font-weight: 100 900; font-style: normal; font-display: swap; }
+@font-face { font-family: "Fraunces"; src: url("../fonts/fraunces-italic.woff2") format("woff2"); font-weight: 100 900; font-style: italic; font-display: swap; }
+@font-face { font-family: "Outfit";   src: url("../fonts/outfit.woff2") format("woff2"); font-weight: 100 900; font-style: normal; font-display: swap; }
+
+:root {
+  /* ---- Brand ---- */
+  --nz-ink:        #1B1A40;   /* deepest indigo, text on paper, footer */
+  --nz-indigo:     #2B2A5E;   /* logo, primary surfaces */
+  --nz-indigo-500: #353476;   /* logo thread */
+  --nz-indigo-300: #8E8DC4;
+  --nz-indigo-100: #E6E6F3;
+  --nz-copper:     #B8653E;   /* logo spool: fills, rules, the thread */
+  --nz-copper-600: #9A4F2B;   /* copper as text on paper (AA) */
+  --nz-copper-300: #E2B49A;
+  --nz-copper-100: #F7E7DD;
+  --nz-denim:      #3F6AA2;   /* Gikomba denim: upcycling, links in data */
+  --nz-denim-100:  #E2EBF6;
+  --nz-green:      #2B7A4B;   /* success, verified */
+  --nz-green-100:  #E1F1E7;
+  --nz-red:        #B3261E;
+  --nz-red-100:    #FBE7E5;
+
+  /* ---- Paper ---- pattern-paper grey, not cream */
+  --nz-paper:      #F3F4F8;
+  --nz-paper-2:    #E9EBF2;
+  --nz-surface:    #FFFFFF;
+  --nz-text:       #1F1F33;
+  --nz-muted:      #55566E;
+  --nz-faint:      #8A8BA3;
+  --nz-rule:       rgba(43, 42, 94, 0.14);
+
+  /* ---- Type ---- */
+  --nz-serif: "Fraunces", "Iowan Old Style", Georgia, serif;
+  --nz-sans:  "Outfit", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --step--1: clamp(0.8125rem, 0.79rem + 0.1vw, 0.875rem);
+  --step-0:  clamp(1rem, 0.96rem + 0.2vw, 1.0625rem);
+  --step-1:  clamp(1.1875rem, 1.12rem + 0.35vw, 1.375rem);
+  --step-2:  clamp(1.5rem, 1.3rem + 0.9vw, 2rem);
+  --step-3:  clamp(1.875rem, 1.5rem + 1.7vw, 2.75rem);
+  --step-4:  clamp(2.25rem, 1.6rem + 3vw, 3.9rem);
+  --step-5:  clamp(2.75rem, 1.7rem + 4.8vw, 5.6rem);
+
+  /* ---- Space / layout ---- */
+  --gap-1: 0.5rem; --gap-2: 1rem; --gap-3: 1.5rem; --gap-4: 2.5rem; --gap-5: 4rem; --gap-6: 6rem;
+  --wrap: 1180px;
+  --wrap-narrow: 760px;
+  --gutter: clamp(1.25rem, 5vw, 3.5rem);
+  --header-h: 68px;
+  --r-1: 4px; --r-2: 10px; --r-3: 18px;
+  --lift: 0 1px 2px rgba(27,26,64,.06), 0 8px 24px -12px rgba(27,26,64,.18);
+  --ease: cubic-bezier(.2,.7,.2,1);
+
+  /* ====================================================================
+     ALIASES — every token name the old pages used, mapped to the one
+     palette above, so page files cannot drift again.
+     ==================================================================== */
+  --copper: var(--nz-copper); --copper-lt: var(--nz-copper-100); --copper-light: var(--nz-copper-300);
+  --copper-dk: var(--nz-copper-600); --copper-dark: var(--nz-copper-600); --copper-deep: var(--nz-copper-600);
+  --copper-pale: var(--nz-copper-100); --thread: var(--nz-copper);
+  --indigo: var(--nz-indigo); --indigo-md: var(--nz-indigo-500); --indigo-lt: var(--nz-indigo-100);
+  --indigo-light: var(--nz-indigo-100); --indigo-dk: var(--nz-ink); --indigo-dark: var(--nz-ink); --indigo-deep: var(--nz-ink);
+  --cream: var(--nz-paper); --cream-light: var(--nz-surface); --sand: var(--nz-paper-2); --sand-md: var(--nz-paper-2);
+  --sand-dark: var(--nz-rule); --linen: var(--nz-paper); --linen-mid: var(--nz-paper-2);
+  --charcoal: var(--nz-text); --ink: var(--nz-ink); --ink-mid: var(--nz-muted); --ink-light: var(--nz-faint);
+  --grey: var(--nz-muted); --grey-lt: var(--nz-faint); --muted: var(--nz-muted);
+  --text-muted: var(--nz-muted); --text-body: var(--nz-text);
+  --white: var(--nz-surface); --rule: var(--nz-rule); --border: var(--nz-rule); --border-mid: rgba(43,42,94,.26);
+  --green: var(--nz-green); --green-lt: var(--nz-green-100); --green-pale: var(--nz-green-100); --green-mid: #7FBF9A;
+  --success: var(--nz-green); --red: var(--nz-red); --red-pale: var(--nz-red-100);
+  --bark: var(--nz-ink); --bark-mid: var(--nz-indigo); --bark-light: var(--nz-copper);
+  --serif: var(--nz-serif); --sans: var(--nz-sans); --font-display: var(--nz-serif); --font-body: var(--nz-sans);
+  --max: var(--wrap); --ease-out: var(--ease);
+  --radius: var(--r-2); --radius-sm: var(--r-1); --radius-md: var(--r-2); --radius-lg: var(--r-3);
+  --r-sm: var(--r-1); --r-md: var(--r-2); --r-lg: var(--r-3); --r-xl: 24px;
+  --sh-sm: 0 1px 4px rgba(27,26,64,.07); --sh-md: var(--lift);
+  --thread-w: 3px;
+  /* legacy style.css names */
+  --col-indigo: var(--nz-indigo); --col-indigo-deep: var(--nz-ink); --green-dk: #1E5C38; --col-indigo-dark: var(--nz-ink); --col-indigo-light: var(--nz-indigo-100);
+  --col-copper: var(--nz-copper); --col-copper-light: var(--nz-copper-300); --col-copper-dark: var(--nz-copper-600);
+  --col-copper-deep: var(--nz-copper-600); --col-linen: var(--nz-paper); --col-sand: var(--nz-paper-2);
+  --col-cream: var(--nz-paper); --col-text: var(--nz-text); --col-ink: var(--nz-ink);
+  --col-grey: var(--nz-muted); --col-grey-light: var(--nz-rule); --col-white: var(--nz-surface);
+  --col-success: var(--nz-green); --col-warning: #C98A12; --col-error: var(--nz-red); --col-info: var(--nz-denim);
+  --col-sage: var(--nz-green); --col-sage-light: var(--nz-green-100); --col-textile-teal: var(--nz-denim);
+  --col-natural-wood: var(--nz-copper-300); --col-earth-brown: var(--nz-copper-600);
+  --text-xs: var(--step--1); --text-sm: var(--step--1); --text-base: var(--step-0); --text-lg: var(--step-1);
+  --text-xl: var(--step-1); --text-2xl: var(--step-2); --text-3xl: var(--step-3); --text-4xl: var(--step-4); --text-5xl: var(--step-5);
+  --space-xs: .5rem; --space-sm: 1rem; --space-md: 1.5rem; --space-lg: 2rem; --space-xl: 3rem; --space-2xl: 4rem; --space-3xl: 6rem; --space-4xl: 8rem;
+  --container: var(--wrap); --container-sm: var(--wrap-narrow); --container-lg: 1400px; --nav-height: var(--header-h);
+  --shadow-sm: var(--sh-sm); --shadow-md: var(--lift); --shadow-lg: 0 18px 40px -18px rgba(27,26,64,.28); --shadow-xl: 0 28px 60px -22px rgba(27,26,64,.34);
+  --radius-full: 9999px;
+  --duration-fast: .18s; --duration-normal: .28s; --duration-slow: .6s;
+  --ease-standard: var(--ease); --ease-bounce: var(--ease);
+}
+
+/* ---------- Base ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; scroll-padding-top: calc(var(--header-h) + 1rem); }
+body { margin: 0; font-family: var(--nz-sans); font-size: var(--step-0); line-height: 1.65; color: var(--nz-text); background: var(--nz-paper); -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; overflow-x: hidden; }
+img, svg, video { max-width: 100%; height: auto; }
+img { display: block; }
+a { color: inherit; text-decoration: none; }
+a:hover { color: var(--nz-copper-600); }
+:focus-visible { outline: 3px solid var(--nz-denim); outline-offset: 3px; border-radius: var(--r-1); }
+::selection { background: var(--nz-copper-300); color: var(--nz-ink); }
+
+h1, h2, h3, h4 { font-family: var(--nz-serif); font-weight: 600; line-height: 1.12; letter-spacing: -0.015em; color: var(--nz-indigo); text-wrap: balance; margin: 0 0 var(--gap-2); }
+h1 { font-size: var(--step-5); font-weight: 650; letter-spacing: -0.025em; line-height: 1.04; }
+h2 { font-size: var(--step-4); }
+h3 { font-size: var(--step-2); line-height: 1.2; }
+h4 { font-size: var(--step-1); line-height: 1.3; }
+h1 em, h2 em, h3 em { font-style: italic; font-weight: 500; }
+p { margin: 0 0 var(--gap-2); max-width: 66ch; text-wrap: pretty; }
+p:last-child { margin-bottom: 0; }
+ul, ol { margin: 0; padding: 0; list-style: none; }
+
+.skip-link { position: absolute; left: 1rem; top: -4rem; z-index: 2000; background: var(--nz-ink); color: #fff; padding: .6rem 1rem; border-radius: var(--r-1); transition: top .2s; }
+.skip-link:focus { top: 1rem; color: #fff; }
+.sr-only, .visually-hidden { position: absolute !important; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+/* ---------- Layout helpers (kept for pages that still use them) ---------- */
+.container { width: 100%; max-width: var(--wrap); margin-inline: auto; padding-inline: var(--gutter); }
+.container-sm { max-width: var(--wrap-narrow); }
+.section { padding-block: clamp(3.5rem, 8vw, 7rem); }
+.section-sm { padding-block: clamp(2.5rem, 5vw, 4.5rem); }
+.grid-2, .grid-3, .grid-4 { display: grid; gap: var(--gap-3); }
+.grid-2 { grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); gap: var(--gap-4); }
+.grid-3 { grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr)); }
+.grid-4 { grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); }
+.flex { display: flex; gap: var(--gap-3); align-items: center; flex-wrap: wrap; }
+.flex-between { justify-content: space-between; }
+.text-center { text-align: center; } .text-center p { margin-inline: auto; }
+.text-copper { color: var(--nz-copper-600); } .text-indigo { color: var(--nz-indigo); } .text-grey { color: var(--nz-muted); }
+.bg-white { background: var(--nz-surface); } .bg-linen, .bg-sand { background: var(--nz-paper-2); }
+.bg-indigo, .bg-gradient-indigo { background: var(--nz-indigo); color: #fff; }
+.bg-indigo :is(h1,h2,h3,h4,p), .bg-gradient-indigo :is(h1,h2,h3,h4,p) { color: #fff; }
+.mt-10 { margin-top: var(--gap-2); } .mt-20 { margin-top: var(--gap-3); } .mt-30 { margin-top: var(--gap-4); } .mt-40 { margin-top: var(--gap-5); }
+.mb-10 { margin-bottom: var(--gap-2); } .mb-20 { margin-bottom: var(--gap-3); } .mb-30 { margin-bottom: var(--gap-4); } .mb-40 { margin-bottom: var(--gap-5); }
+.hidden { display: none !important; }
+
+/* ---------- Buttons ---------- */
+.btn, .btn-hero-primary, .btn-hero-ghost, .btn-donate, .btn-apply {
+  display: inline-flex; align-items: center; justify-content: center; gap: .55rem;
+  min-height: 46px; padding: .7rem 1.5rem; border-radius: var(--r-1);
+  font: 600 var(--step-0)/1.2 var(--nz-sans); letter-spacing: .005em; white-space: nowrap;
+  border: 1.5px solid transparent; cursor: pointer; text-decoration: none;
+  transition: background-color .18s var(--ease), color .18s var(--ease), border-color .18s var(--ease), transform .18s var(--ease);
+}
+.btn-primary, .btn-hero-primary, .btn-donate { background: var(--nz-copper-600); color: #fff; }
+.btn-primary:hover, .btn-hero-primary:hover, .btn-donate:hover { background: var(--nz-ink); color: #fff; }
+.btn-secondary { background: var(--nz-indigo); color: #fff; }
+.btn-secondary:hover { background: var(--nz-ink); color: #fff; }
+.btn-outline, .btn-apply { background: transparent; color: var(--nz-indigo); border-color: var(--nz-indigo); }
+.btn-outline:hover, .btn-apply:hover { background: var(--nz-indigo); color: #fff; }
+.btn-ghost { background: transparent; color: var(--nz-indigo); }
+.btn-ghost:hover { background: var(--nz-indigo-100); color: var(--nz-indigo); }
+.btn-hero-ghost { background: transparent; color: #fff; border-color: rgba(255,255,255,.4); }
+.btn-hero-ghost:hover { border-color: #fff; background: rgba(255,255,255,.08); color: #fff; }
+.btn-sm { min-height: 40px; padding: .45rem 1.1rem; font-size: var(--step--1); }
+.btn-lg { min-height: 54px; padding: .9rem 2rem; font-size: var(--step-1); }
+.btn:active { transform: translateY(1px); }
+.btn:disabled, .btn[aria-disabled="true"] { opacity: .5; cursor: not-allowed; }
+
+/* ---------- Cards, badges, forms ---------- */
+.card { background: var(--nz-surface); border: 1px solid var(--nz-rule); border-radius: var(--r-2); padding: var(--gap-3); }
+.card-accent { border-left: 3px solid var(--nz-copper); }
+.card-flat { box-shadow: none; }
+.badge { display: inline-flex; align-items: center; gap: .4rem; padding: .2rem .75rem; border-radius: 99px; font-size: var(--step--1); font-weight: 600; background: var(--nz-paper-2); color: var(--nz-indigo); }
+.badge-copper { background: var(--nz-copper-100); color: var(--nz-copper-600); }
+.badge-indigo { background: var(--nz-indigo); color: #fff; }
+.badge-success { background: var(--nz-green-100); color: var(--nz-green); }
+
+input, select, textarea { font: inherit; color: var(--nz-text); }
+input:not([type=checkbox]):not([type=radio]):not([type=range]), select, textarea { width: 100%; padding: .75rem .9rem; border: 1.5px solid rgba(43,42,94,.28); border-radius: var(--r-1); background: var(--nz-surface); transition: border-color .15s, box-shadow .15s; }
+input:hover, select:hover, textarea:hover { border-color: var(--nz-indigo-500); }
+input:focus, select:focus, textarea:focus { outline: none; border-color: var(--nz-indigo); box-shadow: 0 0 0 3px rgba(63,106,162,.28); }
+label { font-weight: 600; font-size: var(--step--1); }
+::placeholder { color: var(--nz-faint); }
+
+/* ---------- Signature: the thread ---------- */
+/* A running stitch (dashes) means "not yet connected". A solid line means
+   "connected". Pages use these two states to carry meaning. */
+.stitch { height: 0; border: 0; border-top: 2px dashed var(--nz-copper); opacity: .8; margin: 0; }
+.stitch-solid { border-top-style: solid; }
+.on-dark .stitch, .stitch.on-dark { border-top-color: var(--nz-copper-300); }
+
+/* ==========================================================================
+   HEADER
+   ========================================================================== */
+header.nz-header { position: sticky; top: 0; z-index: 1000; background: rgba(243,244,248,.92); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); border: 0; box-shadow: none; padding: 0; }
+header.nz-header::after { content: ""; position: absolute; inset: auto 0 0 0; height: 0; border-bottom: 2px dashed rgba(184,101,62,.55); transition: border-color .2s; pointer-events: none; }
+header.nz-header.is-scrolled::after { border-bottom-style: solid; border-bottom-color: var(--nz-rule); border-bottom-width: 1px; }
+.nz-bar { max-width: var(--wrap); margin-inline: auto; padding: 0 var(--gutter); height: var(--header-h); display: flex; align-items: center; gap: var(--gap-3); }
+.nz-logo { display: flex; align-items: center; flex-shrink: 0; margin-right: auto; }
+.nz-logo img { width: 128px; height: auto; }
+.nz-nav { display: flex; align-items: center; gap: .15rem; }
+.nz-nav a { position: relative; padding: .5rem .8rem; font-size: .94rem; font-weight: 500; color: var(--nz-muted); border-radius: var(--r-1); }
+.nz-nav a::after { content: ""; position: absolute; left: .8rem; right: .8rem; bottom: .15rem; border-bottom: 2px dashed var(--nz-copper); opacity: 0; transform: scaleX(.6); transform-origin: left; transition: opacity .18s, transform .22s var(--ease); }
+.nz-nav a:hover, .nz-nav a[aria-current="page"] { color: var(--nz-indigo); }
+.nz-nav a:hover::after { opacity: 1; transform: none; }
+.nz-nav a[aria-current="page"]::after { opacity: 1; transform: none; border-bottom-style: solid; }
+.nz-actions { display: flex; align-items: center; gap: .5rem; margin-left: .75rem; }
+.nz-actions .btn { min-height: 40px; padding: .4rem 1.1rem; font-size: .92rem; }
+.nz-cart { position: relative; background: none; border: 0; padding: .5rem; cursor: pointer; color: var(--nz-indigo); border-radius: var(--r-1); }
+.nz-cart svg { width: 22px; height: 22px; display: block; }
+.nz-cart .cart-badge { position: absolute; top: 0; right: 0; min-width: 18px; height: 18px; border-radius: 9px; background: var(--nz-copper-600); color: #fff; font-size: .7rem; font-weight: 700; display: none; align-items: center; justify-content: center; padding: 0 4px; }
+.nz-burger { display: none; width: 44px; height: 44px; border: 0; background: none; cursor: pointer; padding: 0; margin-right: -10px; border-radius: var(--r-1); }
+.nz-burger span { display: block; width: 22px; height: 2px; margin: 5px auto; background: var(--nz-indigo); border-radius: 2px; transition: transform .25s var(--ease), opacity .2s; }
+.nz-burger[aria-expanded="true"] span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.nz-burger[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+.nz-burger[aria-expanded="true"] span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+.nz-drawer { position: fixed; inset: var(--header-h) 0 0 0; z-index: 999; background: var(--nz-paper); padding: var(--gap-3) var(--gutter) var(--gap-5); overflow-y: auto; transform: translateY(-8px); opacity: 0; visibility: hidden; transition: opacity .22s var(--ease), transform .22s var(--ease), visibility 0s .22s; }
+.nz-drawer.is-open { opacity: 1; transform: none; visibility: visible; transition-delay: 0s; }
+.nz-drawer nav { display: grid; }
+.nz-drawer nav a { display: block; padding: 1rem 0; font: 600 var(--step-2)/1.2 var(--nz-serif); color: var(--nz-indigo); border-bottom: 2px dashed rgba(184,101,62,.35); }
+.nz-drawer nav a[aria-current="page"] { color: var(--nz-copper-600); }
+.nz-drawer .nz-actions { margin: var(--gap-3) 0 0; display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; }
+.nz-drawer .nz-actions .btn { min-height: 52px; }
+body.nz-locked { overflow: hidden; }
+
+@media (max-width: 960px) {
+  .nz-nav, .nz-bar > .nz-actions { display: none; }
+  .nz-burger { display: block; }
+  .nz-cart-mobile { margin-left: auto; }
+}
+
+/* ==========================================================================
+   FOOTER — the thread ends on the spool
+   ========================================================================== */
+footer.nz-footer { background: var(--nz-ink); color: rgba(255,255,255,.72); padding: clamp(3rem, 6vw, 5rem) 0 var(--gap-3); margin: 0; position: relative; }
+footer.nz-footer a { color: rgba(255,255,255,.82); }
+footer.nz-footer a:hover { color: var(--nz-copper-300); }
+.nz-foot-grid { max-width: var(--wrap); margin-inline: auto; padding: 0 var(--gutter); display: grid; grid-template-columns: 1.6fr repeat(3, 1fr); gap: var(--gap-4); }
+.nz-foot-brand img { width: 170px; margin-bottom: var(--gap-3); }
+.nz-foot-brand p { font-size: .95rem; max-width: 34ch; color: rgba(255,255,255,.72); }
+.nz-foot-brand address { font-style: normal; margin-top: var(--gap-2); font-size: .95rem; color: rgba(255,255,255,.72); }
+footer.nz-footer h2 { font: 600 .8rem/1.2 var(--nz-sans); letter-spacing: .1em; text-transform: none; color: var(--nz-copper-300); margin: 0 0 var(--gap-2); }
+footer.nz-footer ul { display: grid; gap: .55rem; }
+footer.nz-footer li a { font-size: .95rem; }
+.nz-foot-base { max-width: var(--wrap); margin: var(--gap-5) auto 0; padding: var(--gap-2) var(--gutter) 0; border-top: 2px dashed rgba(226,180,154,.35); display: flex; justify-content: space-between; gap: var(--gap-2); flex-wrap: wrap; font-size: .85rem; color: rgba(255,255,255,.55); }
+.nz-foot-base a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 860px) { .nz-foot-grid { grid-template-columns: 1fr 1fr; } .nz-foot-brand { grid-column: 1 / -1; } }
+@media (max-width: 480px) { .nz-foot-grid { grid-template-columns: 1fr; } }
+
+/* ---------- WhatsApp floating action ---------- */
+.wa-fab, .whatsapp-fab, .fab-whatsapp { position: fixed; right: 1.1rem; bottom: 1.1rem; z-index: 900; width: 54px; height: 54px; border-radius: 50%; background: #1FA855; color: #fff; display: grid; place-items: center; box-shadow: 0 6px 18px rgba(0,0,0,.25); }
+.wa-fab:hover, .whatsapp-fab:hover, .fab-whatsapp:hover { background: #178a45; color: #fff; }
+
+/* ---------- Motion: respect the user ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+}
+@media print { header.nz-header, footer.nz-footer, .nz-drawer, .wa-fab, .whatsapp-fab { display: none !important; } }
+@media (max-width: 960px) { .nz-bar .nz-cart { margin-left: auto; } .nz-bar .nz-cart + .nz-burger { margin-left: 0; } }
+
+/* ==========================================================================
+   PLAIN LAYER: removes common template habits across every page
+   (tracked all-caps labels, pill badges, hover lifts, entrance fades).
+   Kept deliberately light so structure and hierarchy still read.
+   ========================================================================== */
+body :is([class*="eyebrow"], [class*="kicker"], [class*="lede"], [class*="-label"], [class*="label-"], [class*="-tag"], [class*="stage"], [class*="pn-duration"], [class*="when"], [class*="-meta"]):not(label):not(input) {
+  text-transform: none; letter-spacing: 0; font-size: var(--step--1); font-weight: 600;
+}
+body :is([class*="eyebrow"], [class*="kicker"]) { background: none; border: 0; border-radius: 0; padding-inline: 0; box-shadow: none; }
+body :is([class*="eyebrow"], [class*="kicker"])::before, body :is([class*="eyebrow"], [class*="kicker"])::after { display: none; }
+body :is([class*="eyebrow-dot"], [class*="kicker-dot"], [class*="duration-dot"], .live-dot) { display: none; }
+body :is([class*="stat-label"], [class*="-lbl"], [class*="stat-l"]) { text-transform: none; letter-spacing: 0; }
+/* no hover lift, no entrance fades or slides */
+body :is(.card, [class*="card"], [class*="-item"], [class*="tile"], .btn, [class*="btn"]):hover { transform: none; }
+body :is([class*="card"], [class*="-panel"]) { box-shadow: none; }
+body :is(.ani, .animate, .reveal, [class*="fade-"], [class*="slide-"]) { animation: none; opacity: 1; transform: none; }
+/* decorative glyph bullets become the same copper dash used elsewhere */
+body [class*="why-icon"] { font-size: 0; width: .9rem; height: 0; border-top: 2px solid var(--nz-copper); border-radius: 0; background: none; margin-top: .8em; }
+body :is([class*="icon"], [class*="emoji"], [class*="-ico"]):empty { display: none; }

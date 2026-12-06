@@ -1,377 +1,372 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Nyuzi za Fursa weaves together skilled artisans, market opportunities, and sustainable livelihoods in East Africa's textile sector.">
-    <meta name="keywords" content="textile training, artisan empowerment, East Africa, sustainable fashion, social enterprise">
-    
-    <!-- Open Graph -->
-    <meta property="og:title" content="Our Mission - Nyuzi za Fursa">
-    <meta property="og:description" content="Transforming skilled informal sector artisans through market access and sustainable livelihoods.">
-    <meta property="og:type" content="website">
-    
-    <title>About | Nyuzi za Fursa</title>
-    
-    <!-- Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Outfit:wght@400;600;700&display=swap" rel="stylesheet">
-    
-    <!-- Stylesheets -->
-    <link rel="stylesheet" href="css/style.css">
-    <link rel="stylesheet" href="css/patterns.css">
-    <link rel="stylesheet" href="css/brand-integration.css">
-    <link rel="stylesheet" href="css/whatsapp-fab.css">
-    
-    <!-- Scripts -->
-    <script src="js/app-init.js" defer></script>
-    <script src="js/api.js" defer></script>
-    <script src="js/script.js" defer></script>
-    <script src="js/brand-integration.js" defer></script>
-    <script src="js/whatsapp-integration.js" defer></script>
-    <!-- Structured Schema Data (GEO Optimization) -->
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "NonGovernmentalOrganization",
-      "name": "Nyuzi za Fursa",
-      "url": "https://nyuzizafursa.org",
-      "logo": "https://nyuzizafursa.org/images/brand/logo.svg",
-      "description": "Nyuzi za Fursa empowers textile artisans in East Africa with comprehensive training, business skills, and market access to build sustainable livelihoods.",
-      "sameAs": [
-        "https://www.facebook.com/nyuzizafursa",
-        "https://twitter.com/nyuzizafursa"
-      ],
-      "location": {
-        "@type": "Place",
-        "name": "Gikomba Hub",
-        "address": {
-          "@type": "PostalAddress",
-          "streetAddress": "Gikomba Road",
-          "addressLocality": "Nairobi",
-          "addressCountry": "KE"
-        }
-      }
-    }
-    </script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Nyuzi za Fursa connects skilled East African textile artisans to the markets and networks that unlock dignified livelihoods.">
+<title>About | Nyuzi za Fursa</title>
+<link rel="stylesheet" href="css/about.inline.css">
+<style>*,*::before,*::after{ box-sizing: border-box; margin: 0; padding: 0; }
+html{ scroll-behavior: smooth; }
+body{ font-family: var(--sans); color: var(--charcoal); background: var(--cream); font-size: 1rem; line-height: 1.7; -webkit-font-smoothing: antialiased; }
+.sr-only{ position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+.hero{ background: var(--indigo); padding: clamp(5rem, 12vw, 9rem) var(--gutter) clamp(4rem, 8vw, 7rem); position: relative; overflow: hidden; }
+.hero-grid{ max-width: var(--max); margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; }
+.hero-eyebrow{ font-size: 0.75rem; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--copper); margin-bottom: 1.5rem; display: flex; align-items: center; gap: 10px; }
+.hero-eyebrow::after{ content: ''; display: block; width: 40px; height: 1px; background: var(--copper); }
+.hero h1{ font-family: var(--serif); font-size: clamp(2.6rem, 5vw, 4rem); font-weight: 700; line-height: 1.1; color: var(--white); margin-bottom: 2rem; }
+.hero h1 em{ font-style: italic; color: var(--copper-lt); }
+.hero-lead{ font-size: 1.05rem; color: rgba(255,255,255,0.75); line-height: 1.8; max-width: 480px; }
+.hero-stat-block{ border-left: 1px solid rgba(255,255,255,0.15); padding-left: 3rem; display: flex; flex-direction: column; gap: 2.5rem; }
+.hero-stat-big{ font-family: var(--serif); font-size: 3.5rem; font-weight: 700; color: var(--white); line-height: 1; }
+.hero-stat-label{ font-size: 0.8rem; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(255,255,255,0.5); margin-top: 4px; }
+.hero-divider{ width: 1px; height: 40px; background: rgba(255,255,255,0.15); margin: 0.5rem 0; }
+.hero-bg-pattern{ position: absolute; right: -60px; top: -60px; width: 500px; height: 500px; border: 1px solid rgba(255,255,255,0.04); border-radius: 50%; pointer-events: none; }
+.hero-bg-pattern::before{ content: ''; position: absolute; inset: 40px; border: 1px solid rgba(255,255,255,0.04); border-radius: 50%; }
+.thesis{ background: var(--white); padding: clamp(4rem, 8vw, 7rem) var(--gutter); }
+.thesis-inner{ max-width: var(--max); margin: 0 auto; display: grid; grid-template-columns: 1fr 2fr; gap: 5rem; align-items: start; }
+.section-label{ font-size: 0.72rem; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: var(--grey-lt); writing-mode: vertical-rl; transform: rotate(180deg); }
+.thesis-content{}
+.kicker{ font-size: 0.8rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--copper); margin-bottom: 1.25rem; }
+blockquote.thesis-quote{ font-family: var(--serif); font-size: clamp(1.5rem, 3vw, 2.1rem); font-weight: 400; line-height: 1.45; color: var(--indigo); border-left: 3px solid var(--copper); padding-left: 2rem; margin-bottom: 2.5rem; }
+.thesis-body{ font-size: 1rem; color: var(--grey); line-height: 1.8; max-width: 620px; }
+.thesis-body p + p{ margin-top: 1.25rem; }
+.story{ background: var(--sand); padding: clamp(4rem, 8vw, 7rem) var(--gutter); }
+.story-inner{ max-width: var(--max); margin: 0 auto; }
+.story-header{ margin-bottom: 4rem; display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: end; }
+.story-h2{ font-family: var(--serif); font-size: clamp(2rem, 4vw, 3rem); font-weight: 700; line-height: 1.15; color: var(--indigo); }
+.story-h2 em{ font-style: italic; }
+.story-intro{ font-size: 1rem; color: var(--grey); line-height: 1.8; padding-top: 0.5rem; }
+.story-cards{ display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5px; }
+.story-card{ background: var(--white); padding: 2.5rem 2rem; position: relative; }
+.story-card:first-child{ border-radius: 8px 0 0 8px; }
+.story-card:last-child{ border-radius: 0 8px 8px 0; }
+.story-card-num{ font-family: var(--serif); font-size: 4rem; font-weight: 700; color: var(--copper-lt); line-height: 1; margin-bottom: 1.25rem; }
+.story-card-title{ font-size: 1rem; font-weight: 600; color: var(--indigo); margin-bottom: 0.75rem; }
+.story-card p{ font-size: 0.9rem; color: var(--grey); line-height: 1.75; }
+.values{ background: var(--cream); padding: clamp(4rem, 8vw, 7rem) var(--gutter); }
+.values-inner{ max-width: var(--max); margin: 0 auto; }
+.values-header{ display: flex; align-items: baseline; gap: 2rem; margin-bottom: 3.5rem; }
+.values-h2{ font-family: var(--serif); font-size: clamp(1.8rem, 3.5vw, 2.6rem); font-weight: 700; color: var(--indigo); }
+.values-subtitle{ font-size: 0.875rem; color: var(--grey-lt); flex: 1; border-left: 1px solid var(--rule); padding-left: 1.5rem; line-height: 1.6; }
+.values-grid{ display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; }
+.value-item{ background: var(--white); padding: 2rem 1.75rem 2.5rem; }
+.value-item:first-child{ border-radius: 8px 0 0 8px; }
+.value-item:last-child{ border-radius: 0 8px 8px 0; }
+.value-icon{ width: 36px; height: 2px; background: var(--copper); margin-bottom: 1.5rem; }
+.value-name{ font-size: 1rem; font-weight: 600; color: var(--indigo); margin-bottom: 0.75rem; }
+.value-desc{ font-size: 0.875rem; color: var(--grey); line-height: 1.8; }
+.metrics{ background: var(--indigo); padding: clamp(4rem, 8vw, 7rem) var(--gutter); }
+.metrics-inner{ max-width: var(--max); margin: 0 auto; }
+.metrics-top{ display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 4rem; gap: 2rem; flex-wrap: wrap; }
+.metrics-h2{ font-family: var(--serif); font-size: clamp(1.8rem, 3.5vw, 2.6rem); font-weight: 700; color: var(--white); }
+.metrics-note{ font-size: 0.8rem; color: rgba(255,255,255,0.4); max-width: 300px; line-height: 1.6; }
+.metrics-grid{ display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; }
+.metric-cell{ background: rgba(255,255,255,0.04); padding: 2.5rem 2rem; }
+.metric-cell:first-child{ border-radius: 8px 0 0 8px; }
+.metric-cell:last-child{ border-radius: 0 8px 8px 0; }
+.metric-num{ font-family: var(--serif); font-size: 3rem; font-weight: 700; color: var(--white); line-height: 1; margin-bottom: 0.75rem; }
+.metric-unit{ font-size: 1rem; color: var(--copper); margin-left: 4px; }
+.metric-label{ font-size: 0.8rem; font-weight: 500; color: rgba(255,255,255,0.5); line-height: 1.5; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 0.5rem; }
+.metric-context{ font-size: 0.8rem; color: rgba(255,255,255,0.35); line-height: 1.5; }
+.cta{ background: var(--sand); padding: clamp(4rem, 8vw, 7rem) var(--gutter); }
+.cta-inner{ max-width: var(--max); margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center; }
+.cta-h2{ font-family: var(--serif); font-size: clamp(2rem, 4vw, 3rem); font-weight: 700; color: var(--indigo); line-height: 1.2; margin-bottom: 1.5rem; }
+.cta-h2 em{ font-style: italic; color: var(--copper); }
+.cta-body{ font-size: 0.95rem; color: var(--grey); line-height: 1.8; margin-bottom: 2.5rem; }
+.btn-group{ display: flex; flex-wrap: wrap; gap: 1rem; }
+.btn-primary{ background: var(--copper); color: var(--white); text-decoration: none; font-size: 0.9rem; font-weight: 600; padding: 0.85rem 2rem; border-radius: 4px; letter-spacing: 0.02em; transition: background .2s; }
+.btn-primary:hover{ background: #9a5f30; }
+.btn-ghost{ background: transparent; color: var(--indigo); text-decoration: none; font-size: 0.9rem; font-weight: 600; padding: 0.85rem 2rem; border-radius: 4px; border: 1.5px solid var(--indigo); transition: all .2s; }
+.btn-ghost:hover{ background: var(--indigo); color: var(--white); }
+.cta-aside{ padding: 2.5rem; background: var(--white); border-radius: 8px; }
+.cta-aside-label{ font-size: 0.72rem; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--grey-lt); margin-bottom: 1.5rem; }
+.ways-list{ list-style: none; display: flex; flex-direction: column; gap: 1.25rem; }
+.ways-list li{ display: flex; align-items: flex-start; gap: 1rem; }
+.way-dot{ width: 6px; height: 6px; border-radius: 50%; background: var(--copper); flex-shrink: 0; margin-top: 0.65rem; }
+.way-title{ font-size: 0.9rem; font-weight: 600; color: var(--indigo); }
+.way-desc{ font-size: 0.82rem; color: var(--grey); line-height: 1.6; margin-top: 2px; }
+@media (max-width: 860px){.hero-grid{ grid-template-columns: 1fr; }
+.hero-stat-block{ flex-direction: row; border-left: none; border-top: 1px solid rgba(255,255,255,0.15); padding-left: 0; padding-top: 2.5rem; gap: 2.5rem; flex-wrap: wrap; }
+.hero-divider{ display: none; }
+.thesis-inner{ grid-template-columns: 1fr; }
+.section-label{ writing-mode: horizontal-tb; transform: none; }
+.story-header{ grid-template-columns: 1fr; }
+.story-cards{ grid-template-columns: 1fr; gap: 2px; }
+.story-card:first-child{ border-radius: 8px 8px 0 0; }
+.story-card:last-child{ border-radius: 0 0 8px 8px; }
+.values-grid{ grid-template-columns: 1fr; }
+.value-item:first-child{ border-radius: 8px 8px 0 0; }
+.value-item:last-child{ border-radius: 0 0 8px 8px; }
+.metrics-grid{ grid-template-columns: 1fr 1fr; gap: 2px; }
+.metric-cell:first-child{ border-radius: 8px 0 0 0; }
+.metric-cell:last-child{ border-radius: 0 0 8px 0; }
+.metric-cell:nth-child(2){ border-radius: 0 8px 0 0; }
+.metric-cell:nth-child(3){ border-radius: 0 0 0 8px; }
+.cta-inner{ grid-template-columns: 1fr; gap: 2.5rem; }
+.values-header{ flex-direction: column; gap: 0.75rem; }
+.values-subtitle{ border-left: none; padding-left: 0; }
+
+  }
+@keyframes fadeUp{ from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+.animate{ opacity: 0; animation: fadeUp 0.7s ease forwards; }
+.delay-1{ animation-delay: 0.1s; }
+.delay-2{ animation-delay: 0.25s; }
+.delay-3{ animation-delay: 0.4s; }
+.delay-4{ animation-delay: 0.55s; }
+.fab{ position: fixed; bottom: 1.75rem; right: 1.75rem; width: 52px; height: 52px; background: #25D366; border-radius: 50%; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 16px rgba(0,0,0,0.2); z-index: 200; transition: transform .2s; }
+.fab:hover{ transform: scale(1.08); }
+
+</style>
+<link rel="preload" href="fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/outfit.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="images/icons/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#2B2A5E">
+<link rel="stylesheet" href="css/nyuzi.css">
 </head>
-<body data-page-context="about">
-    <!-- Skip to main content for accessibility -->
-    <a href="#main-content" class="skip-to-main">Skip to main content</a>
+<body>
 
-    <!-- Header -->
-    <header>
-        <div class="container nav-inner">
-            <a href="index.html" class="logo">
-                <img src="images/brand/logo.svg" alt="Nyuzi za Fursa Logo" width="150" height="48" style="height: 48px; width: auto; margin-left: -8px;">
-            </a>
-            
-            <!-- Desktop Navigation -->
-            <nav class="nav-menu" aria-label="Main navigation">
-                <a href="programs.html" class="nav-link">Programs</a>
-                <a href="employers.html" class="nav-link">For Employers</a>
-                <a href="shop.html" class="nav-link">Shop</a>
-                <a href="impact.html" class="nav-link">Impact</a>
-                <a href="about.html" class="nav-link">About</a>
-                <a href="donate.html" class="btn btn-primary btn-sm" style="margin-left: 16px;">Donate</a>
-            </nav>
-            
-            <!-- Mobile Menu Toggle -->
-            <button class="mobile-menu-toggle" aria-label="Toggle mobile menu" aria-expanded="false">
-                <span class="hamburger-line"></span>
-                <span class="hamburger-line"></span>
-                <span class="hamburger-line"></span>
-            </button>
-        </div>
-    </header>
-
-    <!-- Main Content -->
-    <main id="main-content">
-        <!-- Hero Section -->
-        <section class="section bg-gradient-indigo animated text-center">
-            <div class="container">
-                <h1 class="text-5xl font-bold text-white" style="margin-bottom: var(--space-md);">Our Mission</h1>
-                
-                <div class="divider-thread braid" style="margin: 30px auto;"></div>
-                
-                <p class="text-xl text-white" style="max-width: 800px; margin: 0 auto var(--space-md);">
-                    Nyuzi za Fursa weaves together skilled artisans, market opportunities, and sustainable livelihoods.
-                </p>
-                
-                <div class="card" style="max-width: 900px; margin: var(--space-xl) auto 0; background: var(--col-white); border-left: 4px solid var(--col-copper); box-shadow: var(--shadow-lg);">
-                    <p class="text-lg" style="margin: 0; color: var(--col-text);">
-                        <strong style="color: var(--col-indigo); font-weight: 700; font-size: 1.25rem; display: block; margin-bottom: 8px;">The Core Hypothesis</strong> 
-                        The poverty of skilled informal sector artisans is not caused by lack of technical ability, but by systematic exclusion from profitable market networks.
-                    </p>
-                </div>
-            </div>
-        </section>
-
-        <!-- Vision & Metrics Section -->
-        <section class="section bg-kanga-pattern">
-            <div class="container">
-                <div class="grid-2" style="align-items: stretch;">
-                    <!-- Vision Card -->
-                    <div class="card card-accent-top card-interactive">
-                        <div style="text-align: center; padding: var(--space-md) 0;">
-                            <h3 class="text-copper" style="font-size: var(--text-3xl); margin-bottom: var(--space-md);">Our Vision</h3>
-                            
-                            <div class="divider-thread minimal" style="margin: var(--space-md) auto;"></div>
-                            
-                            <p style="font-size: var(--text-lg); line-height: 1.7; margin-bottom: var(--space-lg);">
-                                A thriving, inclusive East African textile sector where every artisan has the opportunity to transform their skills into a dignified, sustainable livelihood.
-                            </p>
-                            
-                            <div class="badge badge-copper" style="font-size: var(--text-sm); padding: var(--space-sm) var(--space-lg);">
-                                Vision 2030
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Impact Metrics Card -->
-                    <div class="bg-weave-copper" style="border-radius: var(--radius-md); padding: var(--space-xl); display: flex; flex-direction: column; justify-content: center;">
-                        <h3 class="text-white" style="margin: 0 0 var(--space-lg) 0; text-align: center; font-size: var(--text-3xl);">2026 Objectives</h3>
-                        
-                        <div class="grid-2" style="gap: var(--space-lg);">
-                            <div style="text-align: center;">
-                                <div class="text-3xl font-bold text-white" style="font-size: var(--text-4xl); margin-bottom: var(--space-xs);">130+</div>
-                                <div style="color: rgba(255, 255, 255, 0.9); font-size: var(--text-base);">Artisans to Train</div>
-                            </div>
-                            
-                            <div style="text-align: center;">
-                                <div class="text-3xl font-bold text-white" style="font-size: var(--text-4xl); margin-bottom: var(--space-xs);">30+</div>
-                                <div style="color: rgba(255, 255, 255, 0.9); font-size: var(--text-base);">Businesses to Launch</div>
-                            </div>
-                            
-                            <div style="text-align: center;">
-                                <div class="text-3xl font-bold text-white" style="font-size: var(--text-4xl); margin-bottom: var(--space-xs);">15+</div>
-                                <div style="color: rgba(255, 255, 255, 0.9); font-size: var(--text-base);">Tonnes to Divert</div>
-                            </div>
-                            
-                            <div style="text-align: center;">
-                                <div class="text-3xl font-bold text-white" style="font-size: var(--text-4xl); margin-bottom: var(--space-xs);">20%</div>
-                                <div style="color: rgba(255, 255, 255, 0.9); font-size: var(--text-base);">Income Growth Target</div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Values Section -->
-        <section class="section" style="background: var(--col-white);">
-            <div class="container">
-                <h2 class="text-center text-4xl font-bold" style="margin-bottom: var(--space-md);">Our Values</h2>
-                
-                <div class="divider-thread braid" style="margin: 30px auto var(--space-2xl);"></div>
-                
-                <div class="grid-3">
-                    <div class="card card-accent-corner card-interactive">
-                        <div style="width: 56px; height: 56px; background: var(--col-copper); border-radius: var(--radius-md); display: flex; align-items: center; justify-content: center; margin-bottom: var(--space-md);">
-                            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2">
-                                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
-                                <circle cx="9" cy="7" r="4"></circle>
-                                <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
-                                <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
-                            </svg>
-                        </div>
-                        
-                        <h4 class="text-copper" style="font-size: var(--text-2xl); margin-bottom: var(--space-sm);">Connection</h4>
-                        
-                        <p style="color: var(--col-grey); line-height: 1.7;">
-                            Linking tailors to markets, mentors to learners, and individuals to community. We believe in the power of networks to transform lives.
-                        </p>
-                    </div>
-
-                    <div class="card card-accent-corner card-interactive">
-                        <div style="width: 56px; height: 56px; background: var(--col-indigo); border-radius: var(--radius-md); display: flex; align-items: center; justify-content: center; margin-bottom: var(--space-md);">
-                            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2">
-                                <circle cx="12" cy="12" r="10"></circle>
-                                <polyline points="12 6 12 12 16 14"></polyline>
-                            </svg>
-                        </div>
-                        
-                        <h4 class="text-copper" style="font-size: var(--text-2xl); margin-bottom: var(--space-sm);">Transformation</h4>
-                        
-                        <p style="color: var(--col-grey); line-height: 1.7;">
-                            Turning raw thread into fabric, and fabric into sustainable livelihood. We create pathways from skill to economic independence.
-                        </p>
-                    </div>
-
-                    <div class="card card-accent-corner card-interactive">
-                        <div style="width: 56px; height: 56px; background: var(--col-textile-teal); border-radius: var(--radius-md); display: flex; align-items: center; justify-content: center; margin-bottom: var(--space-md);">
-                            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2">
-                                <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
-                            </svg>
-                        </div>
-                        
-                        <h4 class="text-copper" style="font-size: var(--text-2xl); margin-bottom: var(--space-sm);">Precision & Craft</h4>
-                        
-                        <p style="color: var(--col-grey); line-height: 1.7;">
-                            Honoring the discipline required to thread a needle and master the craft. Excellence in every stitch, dignity in every product.
-                        </p>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Story Section -->
-        <section class="section bg-sand">
-            <div class="container">
-                <div class="grid-2" style="gap: var(--space-2xl); align-items: center;">
-                    <div>
-                        <h2 class="text-4xl font-bold" style="margin-bottom: var(--space-md);">Our Story</h2>
-                        
-                        <div class="divider-thread flow" style="margin: var(--space-md) 0 var(--space-lg);"></div>
-                        
-                        <p class="text-lg" style="margin-bottom: var(--space-md); color: var(--col-grey);">
-                            Nyuzi za Fursa was born from a simple observation: talented artisans with exceptional skills were struggling economically not because they lacked ability, but because they lacked access to profitable markets.
-                        </p>
-                        
-                        <p class="text-lg" style="margin-bottom: var(--space-md); color: var(--col-grey);">
-                            We recognized that the informal textile sector was filled with skilled hands creating beautiful work, yet systematically excluded from the networks that could provide sustainable income.
-                        </p>
-                        
-                        <p class="text-lg" style="color: var(--col-grey);">
-                            Today, we're changing that narrative—one thread, one artisan, one community at a time.
-                        </p>
-                    </div>
-                    
-                    <div class="card" style="background: var(--col-white); padding: var(--space-xl);">
-                        <h3 class="text-copper" style="margin-bottom: var(--space-lg); text-align: center;">What We Do</h3>
-                        
-                        <ul style="list-style: none; padding: 0;">
-                            <li style="margin-bottom: var(--space-md); padding-left: var(--space-lg); position: relative;">
-                                <span style="position: absolute; left: 0; color: var(--col-copper); font-weight: bold;">✓</span>
-                                <strong>Training Programs:</strong> Comprehensive textile skills development
-                            </li>
-                            <li style="margin-bottom: var(--space-md); padding-left: var(--space-lg); position: relative;">
-                                <span style="position: absolute; left: 0; color: var(--col-copper); font-weight: bold;">✓</span>
-                                <strong>Market Linkages:</strong> Connecting artisans with buyers and opportunities
-                            </li>
-                            <li style="margin-bottom: var(--space-md); padding-left: var(--space-lg); position: relative;">
-                                <span style="position: absolute; left: 0; color: var(--col-copper); font-weight: bold;">✓</span>
-                                <strong>Business Incubation:</strong> Supporting entrepreneurs to launch sustainable ventures
-                            </li>
-                            <li style="margin-bottom: var(--space-md); padding-left: var(--space-lg); position: relative;">
-                                <span style="position: absolute; left: 0; color: var(--col-copper); font-weight: bold;">✓</span>
-                                <strong>Upcycling Innovation:</strong> Transforming waste into value
-                            </li>
-                            <li style="padding-left: var(--space-lg); position: relative;">
-                                <span style="position: absolute; left: 0; color: var(--col-copper); font-weight: bold;">✓</span>
-                                <strong>Community Building:</strong> Creating networks of mutual support
-                            </li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Call to Action Section -->
-        <section class="section bg-gradient-indigo text-center">
-            <div class="container">
-                <h2 class="text-3xl font-bold text-white" style="margin-bottom: var(--space-md);">Ready to Join Our Mission?</h2>
-                
-                <div class="divider-thread braid" style="margin: 30px auto;"></div>
-                
-                <p class="text-lg text-white" style="max-width: 600px; margin: 0 auto var(--space-xl);">
-                    Be part of the transformation in East African textiles. Whether you donate, volunteer, or spread the word, every action creates ripples of change.
-                </p>
-                
-                <div class="flex-center" style="gap: var(--space-md); flex-wrap: wrap; justify-content: center;">
-                    <a href="donate.html" class="btn btn-primary btn-lg" style="min-width: 200px;">Support Our Work</a>
-                    <a href="contact.html" class="btn btn-outline btn-lg" style="min-width: 200px; border-color: white; color: white;">Get Involved</a>
-                </div>
-                
-                <p style="margin-top: var(--space-xl); color: rgba(255, 255, 255, 0.8); font-size: var(--text-sm);">
-                    Questions? <a href="contact.html" style="color: var(--col-copper); text-decoration: underline;">Contact us</a> or chat with us on WhatsApp
-                </p>
-            </div>
-        </section>
-    </main>
-
-    <!-- Footer -->
-    <footer>
-        <div class="container">
-            <div class="grid-4" style="margin-bottom: var(--space-2xl);">
-                <div>
-                    <h4 class="logo" style="color: white; margin-bottom: var(--space-md);">NYUZI</h4>
-                    <p style="margin-bottom: var(--space-md); color: rgba(255, 255, 255, 0.7);">Weaving Opportunity.</p>
-                    <p style="font-size: var(--text-sm); color: rgba(255, 255, 255, 0.6);">
-                        Transforming lives through textile skills and market access.
-                    </p>
-                </div>
-                
-                <div>
-                    <h4 style="color: white; margin-bottom: var(--space-md);">Programs</h4>
-                    <ul style="display: flex; flex-direction: column; gap: var(--space-sm);">
-                        <li><a href="programs.html" style="color: rgba(255, 255, 255, 0.7);">All Programs</a></li>
-                        <li><a href="program-training.html" style="color: rgba(255, 255, 255, 0.7);">Training</a></li>
-                        <li><a href="program-upcycling.html" style="color: rgba(255, 255, 255, 0.7);">Upcycling</a></li>
-                        <li><a href="program-incubator.html" style="color: rgba(255, 255, 255, 0.7);">Incubator</a></li>
-                    </ul>
-                </div>
-                
-                <div>
-                    <h4 style="color: white; margin-bottom: var(--space-md);">Connect</h4>
-                    <ul style="display: flex; flex-direction: column; gap: var(--space-sm);">
-                        <li><a href="about.html" style="color: rgba(255, 255, 255, 0.7);">About Us</a></li>
-                        <li><a href="impact.html" style="color: rgba(255, 255, 255, 0.7);">Our Impact</a></li>
-                        <li><a href="contact.html" style="color: rgba(255, 255, 255, 0.7);">Contact</a></li>
-                        <li><a href="donate.html" style="color: rgba(255, 255, 255, 0.7);">Donate</a></li>
-                    </ul>
-                </div>
-                
-                <div>
-                    <h4 style="color: white; margin-bottom: var(--space-md);">Legal</h4>
-                    <ul style="display: flex; flex-direction: column; gap: var(--space-sm);">
-                        <li><a href="privacy.html" style="color: rgba(255, 255, 255, 0.7);">Privacy Policy</a></li>
-                        <li><a href="terms.html" style="color: rgba(255, 255, 255, 0.7);">Terms of Service</a></li>
-                    </ul>
-                </div>
-            </div>
-            
-            <div style="border-top:1px solid rgba(255,255,255,0.1); padding-top:40px; text-align:center;">
-                <div style="display:flex; align-items:center; justify-content:center; gap:12px; margin-bottom:16px;">
-                    <img src="images/icons/nyuzi_icon.svg" alt="Nyuzi za Fursa" width="28" height="28" style="height: 28px; width: auto;">
-                    <h4 class="font-bold" style="color:white; margin:0;">NYUZI ZA FURSA</h4>
-                </div>
-                <p style="color:rgba(255,255,255,0.7); margin:0;">Weaving Opportunity. Threads of economic transformation.</p>
-                <p style="color:rgba(255,255,255,0.5); font-size:0.875rem; margin-top:16px;">© 2026 Nyuzi za Fursa. All rights reserved.</p>
-            </div>
-        </div>
-    </footer>
-
-    <!-- WhatsApp FAB -->
-    <a href="https://wa.me/254712345678" 
-       class="fab-whatsapp" 
-       target="_blank" 
-       rel="noopener noreferrer"
-       aria-label="Chat with us on WhatsApp"
-       title="Chat with Nyuzi za Fursa on WhatsApp">
-        <svg width="28" height="28" viewBox="0 0 24 24" fill="white">
-            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/>
-        </svg>
+<!-- NAV -->
+<!-- nz:header -->
+<a class="skip-link" href="#main-content">Skip to main content</a>
+<header class="nz-header" id="nzHeader">
+  <div class="nz-bar">
+    <a class="nz-logo" href="index.html" aria-label="Nyuzi za Fursa, home">
+      <img src="images/brand/logo.svg" alt="" width="128" height="54">
     </a>
-
-    <!-- Mobile Menu Overlay -->
-    <div class="mobile-menu-overlay"></div>
-    
-    <!-- Mobile Menu Panel -->
-    <div class="mobile-menu">
-        <div class="mobile-menu-header">
-            <a href="index.html" class="logo">
-                <img src="images/brand/logo.svg" alt="Nyuzi za Fursa Logo" style="height: 32px; width: auto;">
-            </a>
-            <button class="mobile-menu-close" aria-label="Close mobile menu">×</button>
-        </div>
-        <nav class="mobile-menu-nav" aria-label="Mobile navigation">
-            <a href="about.html">About</a>
-            <a href="impact.html">Impact</a>
-            <a href="programs.html">Programs</a>
-            <a href="employers.html">Hire Talent</a>
-            <a href="shop.html">Shop</a>
-            <a href="donate.html" class="btn btn-primary">Donate</a>
-        </nav>
+    <nav class="nz-nav" aria-label="Main">
+      <a href="programs.html" data-nav="programmes">Programmes</a>
+      <a href="employers.html" data-nav="employers">For employers</a>
+      <a href="impact.html" data-nav="impact">Impact</a>
+      <a href="shop.html" data-nav="shop">Shop</a>
+      <a href="about.html" data-nav="about">About</a>
+    </nav>
+    <div class="nz-actions">
+      <a class="btn btn-outline" href="apply.html">Apply</a>
+      <a class="btn btn-primary" href="donate.html">Donate</a>
     </div>
+    <button class="nz-burger" id="nzBurger" type="button" aria-expanded="false" aria-controls="nzDrawer" aria-label="Menu"><span></span><span></span><span></span></button>
+  </div>
+  <div class="nz-drawer" id="nzDrawer">
+    <nav aria-label="Mobile">
+      <a href="programs.html" data-nav="programmes">Programmes</a>
+      <a href="employers.html" data-nav="employers">For employers</a>
+      <a href="impact.html" data-nav="impact">Impact</a>
+      <a href="shop.html" data-nav="shop">Shop</a>
+      <a href="about.html" data-nav="about">About</a>
+      <a href="contact.html" data-nav="contact">Contact</a>
+    </nav>
+    <div class="nz-actions">
+      <a class="btn btn-outline" href="apply.html">Apply</a>
+      <a class="btn btn-primary" href="donate.html">Donate</a>
+    </div>
+  </div>
+</header>
+<!-- /nz:header -->
+<main id="main-content">
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg-pattern"></div>
+  <div class="hero-grid">
+    <div>
+      <p class="hero-eyebrow animate">Who We Are</p>
+      <h1 class="animate delay-1">The problem was never <em>skill.</em> It was always access.</h1>
+      <p class="hero-lead animate delay-2">
+        In Gikomba and workshops across East Africa, some of the most talented tailors alive are earning below subsistence wages, not because their work is poor, but because the profitable market networks were built without them. We exist to change the architecture.
+      </p>
+    </div>
+    <div class="hero-stat-block animate delay-3"><div><div class="hero-stat-big">12<span style="font-size:1.75rem;color:var(--copper);"> wk</span></div><div class="hero-stat-label">Technical training</div></div><div class="hero-divider"></div><div><div class="hero-stat-big">6<span style="font-size:1.75rem;color:var(--copper);"> mo</span></div><div class="hero-stat-label">Business incubator</div></div><div class="hero-divider"></div><div><div class="hero-stat-big">0<span style="font-size:1.75rem;color:var(--copper);"> KES</span></div><div class="hero-stat-label">Cost to artisans</div></div></div>
+  </div>
+</section>
+
+<!-- THESIS -->
+<section class="thesis">
+  <div class="thesis-inner">
+    <div style="display:flex;align-items:flex-start;padding-top:0.5rem;">
+      <span class="section-label">Our position</span>
+    </div>
+    <div class="thesis-content">
+      <p class="kicker">The founding insight</p>
+      <blockquote class="thesis-quote">
+        "Skilled informal sector artisans are poor not because of what they lack in ability, but because of who they've been excluded from."
+      </blockquote>
+      <div class="thesis-body">
+        <p>
+          East Africa's textile economy runs on two parallel tracks. On one, brands, exporters, and formal retailers move premium goods into global markets. On the other, talented artisans, many with decades of expertise, earn a fraction of their potential because they have no bridge to the first track.
+        </p>
+        <p>
+          That bridge is what Nyuzi za Fursa builds: not through charity, but through deliberate market architecture. We connect skilled hands to profitable buyers, wrap artisans in business knowledge, and create the institutional trust that unlocks doors previously closed to them.
+        </p>
+        <p>
+          The artisan already knows how to thread the needle. Our job is to put the right fabric in front of them.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STORY -->
+<section class="story">
+  <div class="story-inner">
+    <div class="story-header">
+      <div>
+        <p class="kicker">How we got here</p>
+        <h2 class="story-h2">Born in Gikomba. <em>Built for scale.</em></h2>
+      </div>
+      <p class="story-intro">
+        We started with a simple question: if the skill is already here, why isn't the income? Three years later that question has become a programme, and a movement.
+      </p>
+    </div>
+
+    <div class="story-cards">
+      <div class="story-card">
+        <div class="story-card-num">01</div>
+        <div class="story-card-title">The observation</div>
+        <p>Walking through Gikomba market, the largest second-hand textile hub in East Africa, we found world-class craftsmanship priced like scrap. Tailors earning KSh 300 a day for work that, in the right market, commands ten times that. The problem wasn't quality. It was visibility and access.</p>
+      </div>
+      <div class="story-card">
+        <div class="story-card-num">02</div>
+        <div class="story-card-title">The model</div>
+        <p>We built a three-track programme, technical training to elevate craft to export standards; market linkages to connect artisans directly with premium buyers; and a business incubator that turns individual skill into durable enterprise. Each track reinforces the others.</p>
+      </div>
+      <div class="story-card">
+        <div class="story-card-num">03</div>
+        <div class="story-card-title">The ambition</div>
+        <p>We intend to prove, cohort by cohort, that systemic exclusion is not inevitable. By 2030, we aim to be the defining institution connecting East Africa's textile artisans to regional and global markets, and the model other sectors study when they ask how informal workers claim their rightful share.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VALUES -->
+<section class="values">
+  <div class="values-inner">
+    <div class="values-header">
+      <h2 class="values-h2">What guides us</h2>
+      <p class="values-subtitle">These aren't aspirations on a wall. They're the operating logic behind every decision we make.</p>
+    </div>
+    <div class="values-grid">
+      <div class="value-item">
+        <div class="value-icon"></div>
+        <div class="value-name">Craft is the starting point, not the ceiling</div>
+        <p class="value-desc">We take existing mastery seriously. Our programmes don't teach artisans from scratch, they amplify skills already honed over years and place them where the market can see and reward them properly.</p>
+      </div>
+      <div class="value-item">
+        <div class="value-icon"></div>
+        <div class="value-name">Access over aid</div>
+        <p class="value-desc">We are not a welfare organisation. We are an access institution. The difference matters: we hold artisans to high standards because we believe they can meet them, and we hold markets to account when they don't show up.</p>
+      </div>
+      <div class="value-item">
+        <div class="value-icon"></div>
+        <div class="value-name">Proof over promises</div>
+        <p class="value-desc">Every claim we make is backed by a number, a name, or an outcome we can point to. We track income change, business survival rates, and tonnes of textile diverted, because vague impact is no impact at all.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- METRICS -->
+
+
+<!-- CTA -->
+<section class="cta">
+  <div class="cta-inner">
+    <div>
+      <h2 class="cta-h2">The thread is already there. Help us <em>weave it.</em></h2>
+      <p class="cta-body">
+        Every connection we make, between an artisan and a buyer, between a skill and a market, between a person and a dignified income, begins with someone deciding to back this work. That someone could be you.
+      </p>
+      <div class="btn-group">
+        <a href="donate.html" class="btn-primary">Support the mission</a>
+        <a href="contact.html" class="btn-ghost">Get involved</a>
+      </div>
+    </div>
+    <div class="cta-aside">
+      <p class="cta-aside-label">Ways to contribute</p>
+      <ul class="ways-list">
+        <li>
+          <div class="way-dot"></div>
+          <div>
+            <div class="way-title">Fund a cohort</div>
+            <div class="way-desc">Sponsor a training cycle for a cohort of artisans, with outcomes measured and published</div>
+          </div>
+        </li>
+        <li>
+          <div class="way-dot"></div>
+          <div>
+            <div class="way-title">Open your supply chain</div>
+            <div class="way-desc">If you source textiles or uniforms, you could be sourcing from our future graduates</div>
+          </div>
+        </li>
+        <li>
+          <div class="way-dot"></div>
+          <div>
+            <div class="way-title">Volunteer expertise</div>
+            <div class="way-desc">Business development, marketing, finance, our artisans need mentors, not just money</div>
+          </div>
+        </li>
+        <li>
+          <div class="way-dot"></div>
+          <div>
+            <div class="way-title">Buy from the collective</div>
+            <div class="way-desc">Every purchase through our shop is a direct wage for an artisan in the programme</div>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+</main>
+<!-- nz:footer -->
+<footer class="nz-footer">
+  <div class="nz-foot-grid">
+    <div class="nz-foot-brand">
+      <img src="images/brand/all_white.svg" alt="Nyuzi za Fursa" width="170" height="72">
+      <p>Connecting East Africa's textile artisans to the markets and networks that unlock dignified livelihoods.</p>
+      <address>Gikomba Hub, Nairobi, Kenya<br><a href="mailto:hello@nyuzizafursa.org">hello@nyuzizafursa.org</a></address>
+    </div>
+    <div>
+      <h2>Programmes</h2>
+      <ul>
+        <li><a href="programs.html">All programmes</a></li>
+        <li><a href="program-training.html">Technical training</a></li>
+        <li><a href="program-upcycling.html">Upcycling</a></li>
+        <li><a href="program-incubator.html">Business incubator</a></li>
+        <li><a href="apply.html">Apply</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Work with us</h2>
+      <ul>
+        <li><a href="employers.html">For employers</a></li>
+        <li><a href="partners.html">Partners</a></li>
+        <li><a href="alumni.html">Alumni</a></li>
+        <li><a href="shop.html">Shop</a></li>
+        <li><a href="donate.html">Donate</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Organisation</h2>
+      <ul>
+        <li><a href="about.html">About</a></li>
+        <li><a href="team.html">Team</a></li>
+        <li><a href="theory-of-change.html">Theory of change</a></li>
+        <li><a href="impact.html">Impact report</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="nz-foot-base">
+    <span>&copy; 2026 Nyuzi za Fursa. Registered NGO, Kenya.</span>
+    <a href="privacy.html">Privacy policy</a>
+  </div>
+</footer>
+<!-- /nz:footer -->
+
+<!-- WhatsApp FAB -->
+<script src="js/nyuzi.js" defer></script>
 </body>
 </html>

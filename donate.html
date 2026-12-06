@@ -1,372 +1,102 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Invest in potential with Nyuzi za Fursa. Your donation creates sustainable livelihoods. 100% transparent impact.">
-    <title>Donate | Nyuzi za Fursa</title>
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Outfit:wght@400;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="css/style.css">
-    <link rel="stylesheet" href="css/patterns.css">
-    <link rel="stylesheet" href="css/brand-integration.css">
-    <link rel="stylesheet" href="css/whatsapp-fab.css">
-    <link rel="stylesheet" href="css/donate.css">
-    <style>
-        .visually-hidden {
-            position: absolute;
-            width: 1px;
-            height: 1px;
-            margin: -1px;
-            padding: 0;
-            overflow: hidden;
-            clip: rect(0, 0, 0, 0);
-            white-space: nowrap;
-            border: 0;
-        }
-    </style>
-    <!-- Scripts -->
-    <script src="js/app-init.js" defer></script>
-    <script src="js/brand-integration.js" defer></script>
-    <script src="js/api.js" defer></script>
-    <script src="js/script.js" defer></script>
-    <script src="js/whatsapp-integration.js" defer></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Support the first cohort | Nyuzi za Fursa</title>
+<meta name="description" content="Nyuzi za Fursa is pre-launch. Online giving is not open yet; this page explains what support would fund and how to get in touch.">
+<link rel="preload" href="fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/outfit.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="images/icons/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#2B2A5E">
+<link rel="stylesheet" href="css/nyuzi.css">
+<link rel="stylesheet" href="css/pages.css">
 </head>
 <body>
-    <!-- Skip to main content for accessibility -->
-    <a href="#main-content" class="skip-to-main">Skip to main content</a>
-    
-    <header>
-        <div class="container nav-inner">
-            <a href="index.html" class="logo">
-                <img src="images/brand/logo.svg" alt="Nyuzi za Fursa Logo" width="150" height="48" style="height: 48px; width: auto; margin-left: -8px;">
-            </a>
-            <nav class="nav-menu" aria-label="Main navigation">
-                <a href="programs.html" class="nav-link">Programs</a>
-                <a href="employers.html" class="nav-link">For Employers</a>
-                <a href="shop.html" class="nav-link">Shop</a>
-                <a href="impact.html" class="nav-link">Impact</a>
-                <a href="about.html" class="nav-link">About</a>
-                <a href="donate.html" class="btn btn-primary btn-sm" style="margin-left: 16px;">Donate</a>
-            </nav>
-            <button class="mobile-menu-toggle" aria-label="Toggle mobile menu">
-                <span class="hamburger-line"></span>
-                <span class="hamburger-line"></span>
-                <span class="hamburger-line"></span>
-            </button>
-        </div>
-    </header>
-    
-    <main id="main-content">
-        <section class="section bg-gradient-indigo animated text-center">
-            <div class="container">
-                <h1 class="text-5xl font-bold text-white">Invest in Potential</h1>
-                <div class="divider-thread braid" style="margin: 30px auto;"></div>
-                <p class="text-xl text-white" style="margin-bottom: 15px;">Nyuzi is not a charity; it's an opportunity accelerator.</p>
-                <p class="text-lg text-white" style="margin-bottom: 30px;"><strong>Your investment creates sustainable livelihoods and transforms entire communities.</strong></p>
-                <div class="badge badge-copper" style="margin-top: 20px; display: inline-block;">100% Transparent Impact</div>
-            </div>
-        </section>
-
-        <section class="section">
-            <div class="container grid-2">
-                <div>
-                    <h2 class="text-3xl font-bold text-copper">Impact Calculator</h2>
-                    <p class="text-lg mt-20">See exactly what your donation provides to our artisans.</p>
-                    
-                    <div class="card card-accent-top mt-30">
-                        <!-- Currency Selector -->
-                        <div class="currency-selector" role="group" aria-label="Currency selection">
-                            <button class="currency-btn active" onclick="setCurrency(event, 'USD', 1)" aria-pressed="true">USD ($)</button>
-                            <button class="currency-btn" onclick="setCurrency(event, 'KES', 130)" aria-pressed="false">KES (KSh)</button>
-                            <button class="currency-btn" onclick="setCurrency(event, 'EUR', 0.92)" aria-pressed="false">EUR (€)</button>
-                        </div>
-                        
-                        <h3 class="text-copper">Your Impact</h3>
-                        <div class="text-center mt-20 mb-20 impact-amount-section">
-                            <h2 class="text-4xl font-bold text-copper">
-                                <span id="currency-symbol">$</span><span id="impact-amount">100</span>
-                            </h2>
-                            <p class="text-grey" id="donation-frequency">One-Time Donation</p>
-                        </div>
-                        
-                        <label for="impact-slider" class="visually-hidden">Donation amount slider</label>
-                        <input type="range" 
-                               id="impact-slider" 
-                               min="10" 
-                               max="500" 
-                               value="100"
-                               aria-valuemin="10"
-                               aria-valuemax="500"
-                               aria-valuenow="100"
-                               aria-label="Donation amount">
-                        
-                        <div class="flex gap-xs mb-20 amount-buttons">
-                            <button class="amount-btn btn btn-outline btn-sm w-100" onclick="setAmount(event, 25)">
-                                <span class="amount-value">$25</span>
-                            </button>
-                            <button class="amount-btn btn btn-outline btn-sm w-100" onclick="setAmount(event, 50)">
-                                <span class="amount-value">$50</span>
-                            </button>
-                            <button class="amount-btn btn btn-primary btn-sm w-100" onclick="setAmount(event, 100)">
-                                <span class="amount-value">$100</span>
-                            </button>
-                            <button class="amount-btn btn btn-outline btn-sm w-100" onclick="setAmount(event, 200)">
-                                <span class="amount-value">$200</span>
-                            </button>
-                            <button class="amount-btn btn btn-outline btn-sm w-100" onclick="setAmount(event, 500)">
-                                <span class="amount-value">$500</span>
-                            </button>
-                        </div>
-                        
-                        <!-- Frequency Toggle -->
-                        <div class="flex gap-xs mb-20 frequency-toggle" role="group" aria-label="Donation frequency">
-                            <button class="btn btn-primary w-100" onclick="setFrequency(event, 'one-time')" aria-pressed="true">One-Time</button>
-                            <button class="btn btn-outline w-100" onclick="setFrequency(event, 'monthly')" aria-pressed="false">Monthly</button>
-                        </div>
-                        
-                        <ul id="impact-list" class="impact-list" aria-live="polite">
-                            <li>1 Month Training Program</li>
-                            <li>Personal Sewing Kit</li>
-                            <li>Business Mentorship</li>
-                        </ul>
-                        
-                        <!-- Payment Method Selection -->
-                        <div class="payment-tabs" role="tablist" aria-label="Payment method regions">
-                            <button class="payment-tab active" 
-                                    onclick="showPaymentTab(event, 'local')"
-                                    role="tab"
-                                    aria-selected="true"
-                                    aria-controls="local-payment">
-                                <img src="images/icons/map-pin.svg" alt="" style="width: 18px; height: 18px; vertical-align: middle; margin-right: 6px; filter: grayscale(1);"> <span style="vertical-align: middle;">Local (KE)</span>
-                            </button>
-                            <button class="payment-tab" 
-                                    onclick="showPaymentTab(event, 'international')"
-                                    role="tab"
-                                    aria-selected="false"
-                                    aria-controls="international-payment">
-                                <img src="images/icons/global.svg" alt="" style="width: 18px; height: 18px; vertical-align: middle; margin-right: 6px; filter: grayscale(1);"> <span style="vertical-align: middle;">International</span>
-                            </button>
-                        </div>
-                        
-                        <!-- Local Payment Methods -->
-                        <div id="local-payment" class="payment-content active" role="tabpanel">
-                            <fieldset class="fieldset-reset">
-                                <legend class="visually-hidden">Select local payment method</legend>
-                                
-                                <label class="payment-method">
-                                    <input type="radio" name="payment" value="mpesa" checked>
-                                    <div>
-                                        <strong>M-Pesa</strong>
-                                        <p class="payment-description">Pay with M-Pesa (Instant)</p>
-                                    </div>
-                                </label>
-                                
-                                <label class="payment-method">
-                                    <input type="radio" name="payment" value="airtel">
-                                    <div>
-                                        <strong>Airtel Money</strong>
-                                        <p class="payment-description">Pay with Airtel Money</p>
-                                    </div>
-                                </label>
-                                
-                                <label class="payment-method">
-                                    <input type="radio" name="payment" value="bank">
-                                    <div>
-                                        <strong>Bank Transfer (KES)</strong>
-                                        <p class="payment-description">Direct bank deposit</p>
-                                    </div>
-                                </label>
-                            </fieldset>
-                        </div>
-                        
-                        <!-- International Payment Methods -->
-                        <div id="international-payment" class="payment-content" role="tabpanel">
-                            <fieldset class="fieldset-reset">
-                                <legend class="visually-hidden">Select international payment method</legend>
-                                
-                                <label class="payment-method">
-                                    <input type="radio" name="payment" value="card">
-                                    <div>
-                                        <strong>Credit/Debit Card</strong>
-                                        <p class="payment-description">Visa, Mastercard, Amex</p>
-                                    </div>
-                                </label>
-                                
-                                <label class="payment-method">
-                                    <input type="radio" name="payment" value="paypal">
-                                    <div>
-                                        <strong>PayPal</strong>
-                                        <p class="payment-description">Pay securely with PayPal</p>
-                                    </div>
-                                </label>
-                                
-                                <label class="payment-method">
-                                    <input type="radio" name="payment" value="wire">
-                                    <div>
-                                        <strong>Wire Transfer (USD/EUR)</strong>
-                                        <p class="payment-description">International bank transfer</p>
-                                    </div>
-                                </label>
-                            </fieldset>
-                        </div>
-                        
-                        <button class="btn btn-primary btn-lg w-100 mt-20" onclick="processDonation()">
-                            Donate Now
-                        </button>
-                        
-                        <p class="text-xs text-grey donation-security mt-10">
-                            <img src="images/icons/lock.svg" alt="Secure" style="width: 16px; height: 16px; display: inline-block; margin-right: 4px; vertical-align: middle;" /> Secure payment • Tax receipt provided
-                        </p>
-                    </div>
-                </div>
-                
-                <div>
-                    <h2 class="text-3xl font-bold text-indigo">Where Your Money Goes</h2>
-                    <div class="divider-thread mt-20 mb-20 mx-auto"></div>
-                    
-                    <div class="card mb-20">
-                        <h3 class="text-copper">Training Materials - 45%</h3>
-                        <div class="progress-bar">
-                            <div class="progress-fill" style="width: 45%;"></div>
-                        </div>
-                        <p class="text-grey">Fabric, patterns, tools, and consumables for hands-on learning</p>
-                    </div>
-                    
-                    <div class="card mb-20">
-                        <h3 class="text-copper">Instructor Salaries - 35%</h3>
-                        <div class="progress-bar">
-                            <div class="progress-fill" style="width: 35%;"></div>
-                        </div>
-                        <p class="text-grey">Expert trainers with industry experience and NITA certification</p>
-                    </div>
-                    
-                    <div class="card mb-20">
-                        <h3 class="text-copper">Certification & Assessment - 12%</h3>
-                        <div class="progress-bar">
-                            <div class="progress-fill" style="width: 12%;"></div>
-                        </div>
-                        <p class="text-grey">NITA examination fees and official certification costs</p>
-                    </div>
-                    
-                    <div class="card">
-                        <h3 class="text-copper">Mentorship & Placement - 8%</h3>
-                        <div class="progress-bar">
-                            <div class="progress-fill" style="width: 8%;"></div>
-                        </div>
-                        <p class="text-grey">Career guidance, employer matching, and post-graduation support</p>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <section class="section bg-kanga-pattern">
-            <div class="container text-center">
-                <h2 class="text-3xl font-bold text-indigo">Donor Testimonials</h2>
-                <div class="divider-thread mt-30 mb-20 mx-auto"></div>
-                
-                <div class="grid-2" style="margin-top: 40px;">
-                    <div class="card testimonial-card">
-                        <blockquote class="testimonial-quote">
-                            "Transparent reporting, measurable impact, and a team that truly cares. This is where my donations go to work."
-                        </blockquote>
-                        <p class="testimonial-author mt-20 mb-10">Dr. Rachel Mwangi</p>
-                        <p class="text-sm text-grey">Impact Investor & Monthly Donor</p>
-                        <p class="text-xs text-copper mt-10">
-                            Donating since 2023 • Supports 3 artisans monthly
-                        </p>
-                    </div>
-                    
-                    <div class="card testimonial-card">
-                        <blockquote class="testimonial-quote">
-                            "I can see exactly how my contribution is used. The impact reports show real lives being changed."
-                        </blockquote>
-                        <p class="testimonial-author mt-20 mb-10">James Karanja</p>
-                        <p class="text-sm text-grey">Business Owner & Annual Supporter</p>
-                        <p class="text-xs text-copper mt-10">
-                            Donating since 2024 • Sponsored 2 full cohorts
-                        </p>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <section class="section">
-            <div class="container">
-                <div class="grid-2" style="align-items: center;">
-                    <div>
-                        <h2 class="text-3xl font-bold text-copper">Other Ways to Give</h2>
-                        <div class="divider-thread mt-20 mb-20 mx-auto"></div>
-                        
-                        <div class="giving-option">
-                            <h3>🎁 Corporate Sponsorship</h3>
-                            <p class="text-grey">Partner with us to sponsor entire cohorts or specific programs. Get brand visibility and ESG reporting benefits.</p>
-                        </div>
-                        
-                        <div class="giving-option">
-                            <h3>🏭 Equipment Donation</h3>
-                            <p class="text-grey">Donate industrial sewing machines, cutting tables, or fabric. We handle logistics and provide tax receipts.</p>
-                        </div>
-                        
-                        <div class="giving-option">
-                            <h3><img src="images/icons/handshake.svg" alt="Skills" style="width: 20px; height: 20px; display: inline-block; margin-right: 6px; vertical-align: middle;" /> Skills Volunteering</h3>
-                            <p class="text-grey">Share your business expertise as a guest speaker or mentor. Flexible time commitment.</p>
-                        </div>
-                        
-                        <div class="giving-option">
-                            <h3>🛍️ Shop for Impact</h3>
-                            <p class="text-grey">Purchase artisan-made products. 100% of profits return to the program.</p>
-                        </div>
-                    </div>
-                    
-                    <div class="bg-linen p-40 text-center giving-circle-card">
-                        <h3 class="text-copper">Monthly Giving Circle</h3>
-                        <p class="mt-10 mb-20">Join our community of monthly donors. Get exclusive updates and direct connection to the artisans you support.</p>
-                        <div class="mb-20">
-                            <div class="text-4xl font-bold text-copper">250+</div>
-                            <p class="text-grey">Monthly Donors</p>
-                        </div>
-                        <a href="contact.html" class="btn btn-primary w-100">Join the Circle</a>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <section class="section bg-indigo">
-            <div class="container text-center">
-                <h2 class="text-3xl font-bold text-white">Ready to Make an Impact?</h2>
-                <p class="text-lg text-white mt-20 mb-30 cta-subtitle">
-                    Your donation doesn't just help one person—it creates a ripple effect of opportunity that transforms entire communities.
-                </p>
-                <div class="flex-center gap-lg cta-buttons">
-                    <a href="contact.html" class="btn btn-primary btn-lg">Contact Us</a>
-                    <a href="impact.html" class="btn btn-outline btn-lg btn-white-outline">See Impact Reports</a>
-                </div>
-            </div>
-        </section>
-    </main>
-
-    <footer>
-        <div class="container" style="padding:60px 20px;">
-            <div style="border-top:1px solid var(--col-grey-light); padding-top:40px; text-align:center;">
-                <div style="display:flex; align-items:center; justify-content:center; gap:10px; margin-bottom:8px;">
-                    <img src="images/icons/nyuzi_icon.svg" alt="Nyuzi za Fursa" width="28" height="28" style="height: 28px; width: auto;">
-                    <h4 class="font-bold" style="color:var(--col-copper); margin:0;">NYUZI ZA FURSA</h4>
-                </div>
-                <p style="color:var(--col-grey); margin:0;">Weaving Opportunity. Threads of economic transformation.</p>
-                <p style="color:var(--col-grey-light); font-size:0.875rem; margin-top:16px;">© 2026 Nyuzi za Fursa. All rights reserved.</p>
-            </div>
-        </div>
-    <a href="https://wa.me/254712345678?text=Hi%20Nyuzi%20za%20Fursa!%20I'd%20like%20to%20learn%20more." 
-       class="fab-whatsapp" 
-       target="_blank"
-       rel="noopener noreferrer"
-       aria-label="Chat with us on WhatsApp"
-       title="Chat with Nyuzi za Fursa on WhatsApp">
-        <svg width="28" height="28" viewBox="0 0 24 24" fill="white">
-            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/>
-        </svg>
+<!-- nz:header -->
+<a class="skip-link" href="#main-content">Skip to main content</a>
+<header class="nz-header" id="nzHeader">
+  <div class="nz-bar">
+    <a class="nz-logo" href="index.html" aria-label="Nyuzi za Fursa, home">
+      <img src="images/brand/logo.svg" alt="" width="128" height="54">
     </a>
-
-    <script src="js/donate.js" defer></script>
+    <nav class="nz-nav" aria-label="Main">
+      <a href="programs.html" data-nav="programmes">Programmes</a>
+      <a href="employers.html" data-nav="employers">For employers</a>
+      <a href="impact.html" data-nav="impact">Impact</a>
+      <a href="shop.html" data-nav="shop">Shop</a>
+      <a href="about.html" data-nav="about">About</a>
+    </nav>
+    <div class="nz-actions">
+      <a class="btn btn-outline" href="apply.html">Apply</a>
+      <a class="btn btn-primary" href="donate.html">Donate</a>
+    </div>
+    <button class="nz-burger" id="nzBurger" type="button" aria-expanded="false" aria-controls="nzDrawer" aria-label="Menu"><span></span><span></span><span></span></button>
+  </div>
+  <div class="nz-drawer" id="nzDrawer">
+    <nav aria-label="Mobile">
+      <a href="programs.html" data-nav="programmes">Programmes</a>
+      <a href="employers.html" data-nav="employers">For employers</a>
+      <a href="impact.html" data-nav="impact">Impact</a>
+      <a href="shop.html" data-nav="shop">Shop</a>
+      <a href="about.html" data-nav="about">About</a>
+      <a href="contact.html" data-nav="contact">Contact</a>
+    </nav>
+    <div class="nz-actions">
+      <a class="btn btn-outline" href="apply.html">Apply</a>
+      <a class="btn btn-primary" href="donate.html">Donate</a>
+    </div>
+  </div>
+</header>
+<!-- /nz:header -->
+<main id="main-content" class="pg">
+<header class="pg-head"><div class="pg-wrap"><h1>Help us launch the first cohort.</h1><p>We are pre-launch and we are not yet taking donations online. If you would like to fund the first cohort, or just understand where the money would go, write to us and we will talk it through.</p></div></header><section class="pg-section"><div class="pg-wrap"><h2>What support would pay for</h2><p class=pg-intro>We will publish a budget before accepting funds, and we will report spending against it.</p><div class="pg-rows"><div class="pg-row"><h3>Training materials and machine time</h3><p>Fabric, patterns and consumables, and access to industrial machines for the twelve weeks.</p></div><div class="pg-row"><h3>Instructors</h3><p>Experienced trainers who can teach industrial machine work and finishing.</p></div><div class="pg-row"><h3>Assessment and certification</h3><p>Fees for the NITA Level 3 assessment, so that no artisan pays to be assessed.</p></div><div class="pg-row"><h3>Follow-up and measurement</h3><p>The interviews and records that let us report honestly on what happened afterwards.</p></div></div></div></section><section class="pg-section"><div class="pg-wrap"><h2>How to give, for now</h2><div class="pg-cols"><div><ol class="pg-steps"><li><h3>Write to us</h3><p>Email <a class="hm-link" href="mailto:hello@nyuzizafursa.org">hello@nyuzizafursa.org</a> with what you have in mind.</p></li><li><h3>We agree it in writing</h3><p>What the money is for, how it will be spent and when you will hear from us.</p></li><li><h3>You see the results</h3><p>We share outcomes using the method on our <a class="hm-link" href="impact.html">impact page</a>, including anything that went badly.</p></li></ol></div><div class="pg-note"><p>There is no payment link or account number on this site yet, on purpose. We will add secure giving once the organisation is ready to receive funds properly.</p></div></div></div></section><section class="pg-end"><div class="pg-wrap"><h2>Prefer to start with a conversation?</h2><p>Tell us who you are and what you would like to support.</p><div class="pg-actions"><a class="btn btn-primary btn-lg" href="mailto:hello@nyuzizafursa.org">Email us</a><a class="btn btn-outline btn-lg" href="contact.html">Contact page</a></div></div></section>
+</main>
+<!-- nz:footer -->
+<footer class="nz-footer">
+  <div class="nz-foot-grid">
+    <div class="nz-foot-brand">
+      <img src="images/brand/all_white.svg" alt="Nyuzi za Fursa" width="170" height="72">
+      <p>Connecting East Africa's textile artisans to the markets and networks that unlock dignified livelihoods.</p>
+      <address>Gikomba Hub, Nairobi, Kenya<br><a href="mailto:hello@nyuzizafursa.org">hello@nyuzizafursa.org</a></address>
+    </div>
+    <div>
+      <h2>Programmes</h2>
+      <ul>
+        <li><a href="programs.html">All programmes</a></li>
+        <li><a href="program-training.html">Technical training</a></li>
+        <li><a href="program-upcycling.html">Upcycling</a></li>
+        <li><a href="program-incubator.html">Business incubator</a></li>
+        <li><a href="apply.html">Apply</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Work with us</h2>
+      <ul>
+        <li><a href="employers.html">For employers</a></li>
+        <li><a href="partners.html">Partners</a></li>
+        <li><a href="alumni.html">Alumni</a></li>
+        <li><a href="shop.html">Shop</a></li>
+        <li><a href="donate.html">Donate</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Organisation</h2>
+      <ul>
+        <li><a href="about.html">About</a></li>
+        <li><a href="team.html">Team</a></li>
+        <li><a href="theory-of-change.html">Theory of change</a></li>
+        <li><a href="impact.html">Impact report</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="nz-foot-base">
+    <span>&copy; 2026 Nyuzi za Fursa. Registered NGO, Kenya.</span>
+    <a href="privacy.html">Privacy policy</a>
+  </div>
+</footer>
+<!-- /nz:footer -->
+<script src="js/nyuzi.js" defer></script>
 </body>
 </html>

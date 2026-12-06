@@ -3,270 +3,393 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Nyuzi za Fursa Business Incubator - 6-month mentorship program for textile entrepreneurs.">
+    <meta name="description" content="Nyuzi za Fursa Business Incubator — 6-month mentorship programme turning textile skills into registered, profitable businesses.">
     <title>Business Incubator | Nyuzi za Fursa</title>
-    
-    <!-- Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Outfit:wght@400;600;700&display=swap" rel="stylesheet">
-    
-    <!-- Stylesheets -->
-    <link rel="stylesheet" href="css/style.css">
-    <link rel="stylesheet" href="css/patterns.css">
-    <link rel="stylesheet" href="css/brand-integration.css">
-    <link rel="stylesheet" href="css/whatsapp-fab.css">
-    
-    <!-- Scripts -->
-    <script src="js/app-init.js" defer></script>
-    <script src="js/api.js" defer></script>
-    <script src="js/script.js" defer></script>
-    <script src="js/brand-integration.js" defer></script>
-    <script src="js/whatsapp-integration.js" defer></script>
+    <link rel="stylesheet" href="css/program-incubator.inline.css">
+    <style>*,*::before,*::after{ box-sizing: border-box; margin: 0; padding: 0; }
+body{ font-family: var(--nz-sans); background: #fff; color: var(--ink); -webkit-font-smoothing: antialiased; }
+.hero{ display: grid; grid-template-columns: 1fr 1fr; min-height: 520px; }
+.hero-text-panel{
+            background: var(--indigo-dk);
+            padding: 80px 48px 80px 24px;
+            display: flex; flex-direction: column; justify-content: center;
+        }
+.hero-text-inner{ max-width: 520px; margin-left: auto; }
+.hero-path{
+            display: flex; align-items: center; gap: 8px; margin-bottom: 28px;
+        }
+.hp-step{ font-size: 11px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; padding: 4px 12px; border-radius: 20px; }
+.hp-step.done{ background: rgba(255,255,255,.1); color: rgba(255,255,255,.4); }
+.hp-step.here{ background: rgba(255,255,255,.15); color: #fff; border: 1px solid rgba(255,255,255,.3); }
+.hp-arrow{ color: rgba(255,255,255,.2); font-size: 12px; }
+.hero-title{ font-family: var(--nz-serif); font-size: clamp(34px,4vw,52px); font-weight: 700; line-height: 1.1; color: #fff; margin-bottom: 20px; }
+.hero-title em{ color: #A8BBE8; font-style: italic; }
+.hero-subtitle{ font-size: 16px; font-weight: 300; line-height: 1.75; color: rgba(255,255,255,.7); margin-bottom: 32px; }
+.hero-gate{
+            background: rgba(201,106,31,.15); border: 1px solid rgba(201,106,31,.3);
+            padding: 14px 18px; border-radius: 8px; margin-bottom: 32px;
+            font-size: 13px; color: rgba(255,255,255,.8); line-height: 1.6;
+        }
+.hero-gate strong{ color: #F2A96A; font-weight: 600; }
+.hero-cta{ display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+.btn-white{ font-size: 15px; font-weight: 600; font-family: var(--nz-sans); background: #fff; color: var(--indigo-dk); padding: 12px 28px; border-radius: 8px; text-decoration: none; transition: opacity .15s; }
+.btn-white:hover{ opacity: .9; }
+.btn-ghost-white{ font-size: 14px; font-weight: 500; color: rgba(255,255,255,.6); text-decoration: none; display: inline-flex; align-items: center; gap: 4px; padding: 12px 0; font-family: var(--nz-sans); transition: color .15s; }
+.btn-ghost-white:hover{ color: #fff; }
+.hero-stats-panel{
+            background: var(--indigo);
+            padding: 60px 48px;
+            display: grid;
+            grid-template-rows: 1fr 1fr;
+            grid-template-columns: 1fr 1fr;
+            gap: 2px;
+        }
+.hs{ display: flex; flex-direction: column; justify-content: flex-end; padding: 32px; background: rgba(255,255,255,.06); }
+.hs-val{ font-family: var(--nz-serif); font-size: 48px; font-weight: 700; color: #fff; line-height: 1; }
+.hs-lbl{ font-size: 13px; color: rgba(255,255,255,.55); margin-top: 8px; line-height: 1.4; }
+.section{ padding: 80px 24px; }
+.section-inner{ max-width: 1180px; margin: 0 auto; }
+.section-label{ font-size: 11px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin-bottom: 12px; }
+.section-title{ font-family: var(--nz-serif); font-size: clamp(28px,3.5vw,40px); font-weight: 700; line-height: 1.15; color: var(--ink); margin-bottom: 16px; }
+.section-body{ font-size: 16px; line-height: 1.7; color: var(--muted); }
+.pillars-grid{ display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 48px; }
+.pillar-card{ border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
+.pillar-top{ padding: 28px 24px; border-bottom: 1px solid var(--border); }
+.pillar-icon{ width: 44px; height: 44px; border-radius: 10px; background: var(--indigo-lt); display: flex; align-items: center; justify-content: center; margin-bottom: 16px; font-size: 20px; }
+.pillar-duration{ font-size: 11px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--indigo); margin-bottom: 8px; }
+.pillar-title{ font-family: var(--nz-serif); font-size: 22px; font-weight: 700; color: var(--ink); margin-bottom: 10px; }
+.pillar-body{ font-size: 14px; line-height: 1.65; color: var(--muted); }
+.pillar-list{ list-style: none; padding: 20px 24px; }
+.pillar-list li{ font-size: 13px; color: var(--muted); padding: 7px 0; border-bottom: 1px solid var(--border); display: flex; gap: 10px; align-items: baseline; }
+.pillar-list li:last-child{ border-bottom: none; }
+.pillar-list li::before{ content: '→'; color: var(--indigo); font-weight: 700; font-size: 11px; flex-shrink: 0; }
+.gain-section{ background: var(--linen); padding: 80px 24px; }
+.gain-grid{ display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: start; margin-top: 48px; }
+.gain-list{ list-style: none; }
+.gain-list li{ display: grid; grid-template-columns: 32px 1fr; gap: 16px; padding: 20px 0; border-bottom: 1px solid var(--border); align-items: start; }
+.gain-list li:first-child{ border-top: 1px solid var(--border); }
+.gain-num{ font-family: var(--nz-serif); font-size: 20px; font-weight: 700; color: var(--indigo); opacity: .4; }
+.gain-title{ font-size: 15px; font-weight: 600; color: var(--ink); margin-bottom: 4px; }
+.gain-body{ font-size: 14px; color: var(--muted); line-height: 1.6; }
+.mentor-card{ background: var(--indigo-dk); border-radius: 16px; padding: 36px; color: #fff; }
+.mc-label{ font-size: 11px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: rgba(255,255,255,.4); margin-bottom: 20px; }
+.mc-quote{ font-family: var(--nz-serif); font-size: 19px; font-style: italic; line-height: 1.55; color: #fff; margin-bottom: 24px; }
+.mc-attr{ display: flex; gap: 12px; align-items: center; margin-bottom: 32px; }
+.mc-avatar{ width: 44px; height: 44px; border-radius: 50%; background: var(--indigo-md); color: #fff; font-weight: 700; font-size: 15px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.mc-name{ font-size: 14px; font-weight: 600; color: #fff; }
+.mc-role{ font-size: 13px; color: rgba(255,255,255,.5); }
+.mc-divider{ border: none; border-top: 1px solid rgba(255,255,255,.1); margin-bottom: 28px; }
+.mc-stats{ display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.mc-stat-val{ font-family: var(--nz-serif); font-size: 32px; font-weight: 700; color: #A8BBE8; line-height: 1; }
+.mc-stat-lbl{ font-size: 12px; color: rgba(255,255,255,.5); margin-top: 4px; line-height: 1.4; }
+.next-section{ padding: 80px 24px; border-top: 1px solid var(--border); }
+.next-grid{ display: grid; grid-template-columns: 1fr 1fr; gap: 24px; max-width: 1180px; margin: 48px auto 0; }
+.next-card{ border-radius: 12px; padding: 32px; border: 1px solid var(--border); }
+.next-card.active{ background: var(--indigo); color: #fff; border-color: transparent; }
+.next-card.muted-card{ background: var(--linen); }
+.nc-eyebrow{ font-size: 11px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; margin-bottom: 16px; }
+.next-card.active .nc-eyebrow{ color: rgba(255,255,255,.5); }
+.next-card.muted-card .nc-eyebrow{ color: var(--muted); }
+.nc-title{ font-family: var(--nz-serif); font-size: 26px; font-weight: 700; margin-bottom: 12px; line-height: 1.2; }
+.next-card.active .nc-title{ color: #fff; }
+.next-card.muted-card .nc-title{ color: var(--ink); }
+.nc-body{ font-size: 14px; line-height: 1.7; margin-bottom: 24px; }
+.next-card.active .nc-body{ color: rgba(255,255,255,.7); }
+.next-card.muted-card .nc-body{ color: var(--muted); }
+.btn-primary-indigo{ font-size: 14px; font-weight: 600; font-family: var(--nz-sans); text-decoration: none; padding: 10px 24px; border-radius: 8px; display: inline-block; transition: opacity .15s; background: #fff; color: var(--indigo); }
+.btn-primary-indigo:hover{ opacity: .9; }
+.btn-outline-indigo{ font-size: 14px; font-weight: 600; font-family: var(--nz-sans); text-decoration: none; padding: 10px 24px; border-radius: 8px; display: inline-block; transition: opacity .15s; border: 1.5px solid var(--indigo); color: var(--indigo); background: transparent; }
+.btn-outline-indigo:hover{ background: var(--indigo-lt); }
+.cta-section{ background: var(--indigo); padding: 80px 24px; text-align: center; }
+.cta-inner{ max-width: 620px; margin: 0 auto; }
+.cta-eyebrow{ font-size: 11px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: rgba(255,255,255,.5); margin-bottom: 16px; }
+.cta-title{ font-family: var(--nz-serif); font-size: clamp(30px,4vw,44px); font-weight: 700; line-height: 1.15; color: #fff; margin-bottom: 16px; }
+.cta-body{ font-size: 16px; color: rgba(255,255,255,.75); margin-bottom: 36px; line-height: 1.65; }
+.cta-actions{ display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+.btn-cta-white{ font-size: 15px; font-weight: 600; font-family: var(--nz-sans); background: #fff; color: var(--indigo); padding: 12px 28px; border-radius: 8px; text-decoration: none; transition: opacity .15s; }
+.btn-cta-white:hover{ opacity: .9; }
+.btn-cta-ghost{ font-size: 15px; font-weight: 500; font-family: var(--nz-sans); background: transparent; color: rgba(255,255,255,.75); border: 1.5px solid rgba(255,255,255,.35); padding: 12px 28px; border-radius: 8px; text-decoration: none; }
+.btn-cta-ghost:hover{ border-color: rgba(255,255,255,.7); }
+.fab-whatsapp{ position: fixed; bottom: 24px; right: 24px; z-index: 200; width: 52px; height: 52px; border-radius: 50%; background: #25D366; color: #fff; display: flex; align-items: center; justify-content: center; text-decoration: none; box-shadow: 0 4px 16px rgba(37,211,102,.4); transition: transform .2s; }
+.fab-whatsapp:hover{ transform: scale(1.05); }
+@media (max-width: 900px){.hero{ grid-template-columns: 1fr; }
+.hero-stats-panel{ grid-template-columns: 1fr 1fr; grid-template-rows: auto; min-height: 280px; }
+.hero-text-panel{ padding: 60px 24px 40px; }
+.hero-text-inner{ margin: 0; }
+.pillars-grid{ grid-template-columns: 1fr; }
+.gain-grid{ grid-template-columns: 1fr; gap: 40px; }
+.next-grid{ grid-template-columns: 1fr; }
+
+        }
+@media (max-width: 600px){.hero-stats-panel{ grid-template-columns: 1fr 1fr; }
+
+        }
+
+    </style>
+<link rel="preload" href="fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/outfit.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="images/icons/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#2B2A5E">
+<link rel="stylesheet" href="css/nyuzi.css">
 </head>
 <body>
-    <!-- Skip to main content for accessibility -->
-    <a href="#main-content" class="skip-to-main">Skip to main content</a>
 
-    <!-- Header -->
-    <header>
-        <div class="container nav-inner">
-            <a href="index.html" class="logo">
-                <img src="images/brand/logo.svg" alt="Nyuzi za Fursa Logo" width="150" height="48" style="height: 48px; width: auto; margin-left: -8px;">
-            </a>
-            <nav class="nav-menu" aria-label="Main navigation">
-                <a href="programs.html" class="nav-link">Programs</a>
-                <a href="employers.html" class="nav-link">For Employers</a>
-                <a href="shop.html" class="nav-link">Shop</a>
-                <a href="impact.html" class="nav-link">Impact</a>
-                <a href="about.html" class="nav-link">About</a>
-                <a href="donate.html" class="btn btn-primary btn-sm" style="margin-left: 16px;">Donate</a>
-            </nav>
-            <button class="mobile-menu-toggle" aria-label="Toggle mobile menu" aria-expanded="false">
-                <span class="hamburger-line"></span>
-                <span class="hamburger-line"></span>
-                <span class="hamburger-line"></span>
-            </button>
-        </div>
-    </header>
-
-    <!-- Mobile Menu Overlay -->
-    <div class="mobile-menu-overlay"></div>
-    
-    <!-- Mobile Menu Panel -->
-    <div class="mobile-menu">
-        <div class="mobile-menu-header">
-            <a href="index.html" class="logo">
-                <img src="images/brand/logo.svg" alt="Nyuzi za Fursa Logo" style="height: 48px; width: auto;">
-            </a>
-            <button class="mobile-menu-close" aria-label="Close mobile menu">×</button>
-        </div>
-        <nav class="mobile-menu-nav" aria-label="Mobile navigation">
-            <a href="about.html">About</a>
-            <a href="impact.html">Impact</a>
-            <a href="programs.html">Programs</a>
-            <a href="employers.html">Hire Talent</a>
-            <a href="shop.html">Shop</a>
-            <a href="donate.html" class="btn btn-primary">Donate</a>
-        </nav>
-    </div>
-
-    <!-- Main Content -->
-    <main id="main-content">
-        <!-- Hero Section -->
-        <section class="section text-center" style="position: relative; padding: 100px 0; overflow: hidden;">
-            <div style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 1;">
-                <div style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: linear-gradient(135deg, rgba(58, 78, 122, 0.65) 0%, rgba(58, 78, 122, 0.75) 100%);"></div>
-                <img src="images/hero/incubator.png" alt="Business Incubator" style="width: 100%; height: 100%; object-fit: cover;">
-            </div>
-            <div class="container" style="position: relative; z-index: 2;">
-                <div class="badge badge-white" style="margin-bottom: 20px;">6-Month Program</div>
-                <h1 class="text-5xl font-bold">Business Incubator</h1>
-                <div class="divider-thread flow" style="margin: 30px auto;"></div>
-                <p class="text-xl text-white" style="max-width: 800px; margin: 0 auto; line-height: 1.5;">
-                    Launch Your Fashion Brand.<br>
-                    <span style="font-weight: 300; opacity: 0.9; font-size: 0.9em;">Transforming tailoring skills into sustainable, scalable businesses.</span>
-                </p>
-            </div>
-        </section>
-
-        <!-- Incubator Pillars -->
-        <section class="section">
-            <div class="container">
-                <h2 class="text-3xl font-bold text-center text-copper" style="margin-bottom: 40px;">Incubator Pillars</h2>
-                <div class="grid-3" style="gap: 30px;">
-                    <div class="card card-interactive text-center">
-                        <div style="width: 70px; height: 70px; background: var(--col-copper); border-radius: 50%; margin: 0 auto 20px; display: flex; align-items: center; justify-content: center;">
-                            <span style="font-size: 1.8rem;">📊</span>
-                        </div>
-                        <div class="badge badge-copper" style="margin-bottom: 15px;">6-Week Intensive</div>
-                        <h3 class="text-copper">Business Fundamentals</h3>
-                        <p class="text-grey" style="margin-top: 10px;">
-                            Financial literacy, pricing models, cost analysis, and marketing strategies for textile businesses.
-                        </p>
-                    </div>
-                    
-                    <div class="card card-interactive text-center">
-                        <div style="width: 70px; height: 70px; background: var(--col-indigo); border-radius: 50%; margin: 0 auto 20px; display: flex; align-items: center; justify-content: center;">
-                            <img src="images/icons/people.svg" alt="Mentorship" style="width: 36px; height: 36px; filter: brightness(0) invert(1);">
-                        </div>
-                        <div class="badge badge-indigo" style="margin-bottom: 15px;">6 Months</div>
-                        <h3 class="text-indigo">One-on-One Mentorship</h3>
-                        <p class="text-grey" style="margin-top: 10px;">
-                            Personal coaching from experienced business owners and industry experts throughout your journey.
-                        </p>
-                    </div>
-                    
-                    <div class="card card-interactive text-center">
-                        <div style="width: 70px; height: 70px; background: var(--col-success); border-radius: 50%; margin: 0 auto 20px; display: flex; align-items: center; justify-content: center;">
-                            <img src="images/icons/handshake.svg" alt="Market Linkage" style="width: 36px; height: 36px; filter: brightness(0) invert(1);">
-                        </div>
-                        <div class="badge badge-success" style="margin-bottom: 15px;">Ongoing</div>
-                        <h3 class="text-success">Market Linkage</h3>
-                        <p class="text-grey" style="margin-top: 10px;">
-                            Access to Nyuzi's wholesale contracts, trade fairs, and direct connections to buyers.
-                        </p>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- What You'll Gain -->
-        <section class="section bg-linen">
-            <div class="container">
-                <div class="grid-2" style="gap: 60px; align-items: center;">
-                    <div>
-                        <h2 class="text-3xl font-bold text-indigo" style="margin-bottom: 20px;">What You'll Gain</h2>
-                        <ul style="list-style: none; padding: 0;">
-                            <li style="display: flex; align-items: start; gap: 12px; margin-bottom: 20px;">
-                                <span style="color: var(--col-copper); font-weight: bold; font-size: 1.2rem;">✓</span>
-                                <div>
-                                    <strong class="text-copper">Business Registration Support</strong>
-                                    <p class="text-grey" style="margin-top: 5px;">Guidance through the registration process with all legal requirements.</p>
-                                </div>
-                            </li>
-                            <li style="display: flex; align-items: start; gap: 12px; margin-bottom: 20px;">
-                                <span style="color: var(--col-copper); font-weight: bold; font-size: 1.2rem;">✓</span>
-                                <div>
-                                    <strong class="text-copper">Financial Management Tools</strong>
-                                    <p class="text-grey" style="margin-top: 5px;">Bookkeeping, expense tracking, and profit calculation templates.</p>
-                                </div>
-                            </li>
-                            <li style="display: flex; align-items: start; gap: 12px; margin-bottom: 20px;">
-                                <span style="color: var(--col-copper); font-weight: bold; font-size: 1.2rem;">✓</span>
-                                <div>
-                                    <strong class="text-copper">Marketing & Branding</strong>
-                                    <p class="text-grey" style="margin-top: 5px;">Create your brand identity, business cards, and social media presence.</p>
-                                </div>
-                            </li>
-                            <li style="display: flex; align-items: start; gap: 12px; margin-bottom: 20px;">
-                                <span style="color: var(--col-copper); font-weight: bold; font-size: 1.2rem;">✓</span>
-                                <div>
-                                    <strong class="text-copper">Seed Capital Access</strong>
-                                    <p class="text-grey" style="margin-top: 5px;">Connect with microfinance partners and grant opportunities.</p>
-                                </div>
-                            </li>
-                        </ul>
-                    </div>
-                    
-                    <div class="card bg-indigo text-center" style="color: white;">
-                        <h3 style="color: white; margin-bottom: 30px;">Incubator Impact</h3>
-                        <div class="grid-2" style="gap: 20px;">
-                            <div>
-                                <div style="font-size: 2.5rem; font-weight: 700; color: var(--col-warning);">60%</div>
-                                <p style="opacity: 0.9; margin: 0;">Start Own Business</p>
-                            </div>
-                            <div>
-                                <div style="font-size: 2.5rem; font-weight: 700; color: var(--col-warning);">150%</div>
-                                <p style="opacity: 0.9; margin: 0;">Avg Income Increase</p>
-                            </div>
-                            <div>
-                                <div style="font-size: 2.5rem; font-weight: 700; color: var(--col-warning);">45</div>
-                                <p style="opacity: 0.9; margin: 0;">Businesses Incubated</p>
-                            </div>
-                            <div>
-                                <div style="font-size: 2.5rem; font-weight: 700; color: var(--col-warning);">85%</div>
-                                <p style="opacity: 0.9; margin: 0;">Still Operating</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- CTA Section -->
-        <section class="section text-center">
-            <div class="container">
-                <h2 class="text-3xl font-bold text-copper" style="margin-bottom: 20px;">Ready to Build Your Business?</h2>
-                <p class="text-lg text-grey" style="max-width: 600px; margin: 0 auto 30px;">
-                    Applications are open for graduates of our Technical Training program. 
-                    Take the next step in your entrepreneurship journey.
-                </p>
-                <div style="display: flex; flex-wrap: wrap; gap: 15px; justify-content: center;">
-                    <a href="contact.html" class="btn btn-primary btn-lg">Apply for Incubator</a>
-                    <a href="program-training.html" class="btn btn-outline btn-lg">View Training Program</a>
-                </div>
-            </div>
-        </section>
-    </main>
-
-    <!-- Footer -->
-    <footer>
-        <div class="container" style="padding: 60px 20px;">
-            <div class="grid-4" style="margin-bottom: 60px; gap: 40px;">
-                <div>
-                    <h4 class="font-bold" style="margin-bottom: 16px; color: var(--col-copper);">Get Started</h4>
-                    <ul style="list-style: none; padding: 0;">
-                        <li style="margin-bottom: 8px;"><a href="program-training.html" style="color: var(--col-grey); text-decoration: none;">Apply for Training</a></li>
-                        <li style="margin-bottom: 8px;"><a href="program-incubator.html" style="color: var(--col-grey); text-decoration: none;">Join Incubator</a></li>
-                        <li style="margin-bottom: 8px;"><a href="program-upcycling.html" style="color: var(--col-grey); text-decoration: none;">Browse Upcycling</a></li>
-                    </ul>
-                </div>
-                <div>
-                    <h4 class="font-bold" style="margin-bottom: 16px; color: var(--col-copper);">For Employers</h4>
-                    <ul style="list-style: none; padding: 0;">
-                        <li style="margin-bottom: 8px;"><a href="employers.html" style="color: var(--col-grey); text-decoration: none;">Find Talent</a></li>
-                        <li style="margin-bottom: 8px;"><a href="employers.html" style="color: var(--col-grey); text-decoration: none;">Post a Job</a></li>
-                        <li style="margin-bottom: 8px;"><a href="contact.html" style="color: var(--col-grey); text-decoration: none;">Contact Us</a></li>
-                    </ul>
-                </div>
-                <div>
-                    <h4 class="font-bold" style="margin-bottom: 16px; color: var(--col-copper);">Company</h4>
-                    <ul style="list-style: none; padding: 0;">
-                        <li style="margin-bottom: 8px;"><a href="about.html" style="color: var(--col-grey); text-decoration: none;">About Us</a></li>
-                        <li style="margin-bottom: 8px;"><a href="impact.html" style="color: var(--col-grey); text-decoration: none;">Impact Report</a></li>
-                        <li style="margin-bottom: 8px;"><a href="team.html" style="color: var(--col-grey); text-decoration: none;">Our Team</a></li>
-                    </ul>
-                </div>
-                <div>
-                    <h4 class="font-bold" style="margin-bottom: 16px; color: var(--col-copper);">Legal</h4>
-                    <ul style="list-style: none; padding: 0;">
-                        <li style="margin-bottom: 8px;"><a href="privacy.html" style="color: var(--col-grey); text-decoration: none;">Privacy Policy</a></li>
-                        <li style="margin-bottom: 8px;"><a href="contact.html" style="color: var(--col-grey); text-decoration: none;">Contact</a></li>
-                        <li style="margin-bottom: 8px;"><a href="donate.html" style="color: var(--col-grey); text-decoration: none;">Support Us</a></li>
-                    </ul>
-                </div>
-            </div>
-
-            <div style="border-top: 1px solid var(--col-grey-light); padding-top: 40px; text-align: center;">
-                <div style="display: flex; align-items: center; justify-content: center; gap: 10px; margin-bottom: 8px;">
-                    <img src="images/icons/nyuzi_icon.svg" alt="Nyuzi za Fursa" width="28" height="28" style="height: 28px; width: auto;">
-                    <h4 class="font-bold" style="color: var(--col-copper); margin: 0;">NYUZI ZA FURSA</h4>
-                </div>
-                <p style="color: var(--col-grey); margin: 0;">Weaving Opportunity. Threads of economic transformation.</p>
-                <p style="color: var(--col-grey-light); font-size: 0.875rem; margin-top: 16px;">© 2026 Nyuzi za Fursa. All rights reserved.</p>
-            </div>
-        </div>
-    </footer>
-
-    <!-- WhatsApp FAB -->
-    <a href="https://wa.me/254712345678?text=Hi%20Nyuzi%20za%20Fursa!%20I%27d%20like%20to%20learn%20about%20the%20Business%20Incubator." 
-       class="fab fab-whatsapp" 
-       target="_blank" 
-       rel="noopener noreferrer"
-       aria-label="Chat with us on WhatsApp"
-       title="Chat with Nyuzi za Fursa on WhatsApp">
-        <svg width="28" height="28" viewBox="0 0 24 24" fill="white">
-            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/>
-        </svg>
+<!-- nz:header -->
+<a class="skip-link" href="#main-content">Skip to main content</a>
+<header class="nz-header" id="nzHeader">
+  <div class="nz-bar">
+    <a class="nz-logo" href="index.html" aria-label="Nyuzi za Fursa, home">
+      <img src="images/brand/logo.svg" alt="" width="128" height="54">
     </a>
+    <nav class="nz-nav" aria-label="Main">
+      <a href="programs.html" data-nav="programmes">Programmes</a>
+      <a href="employers.html" data-nav="employers">For employers</a>
+      <a href="impact.html" data-nav="impact">Impact</a>
+      <a href="shop.html" data-nav="shop">Shop</a>
+      <a href="about.html" data-nav="about">About</a>
+    </nav>
+    <div class="nz-actions">
+      <a class="btn btn-outline" href="apply.html">Apply</a>
+      <a class="btn btn-primary" href="donate.html">Donate</a>
+    </div>
+    <button class="nz-burger" id="nzBurger" type="button" aria-expanded="false" aria-controls="nzDrawer" aria-label="Menu"><span></span><span></span><span></span></button>
+  </div>
+  <div class="nz-drawer" id="nzDrawer">
+    <nav aria-label="Mobile">
+      <a href="programs.html" data-nav="programmes">Programmes</a>
+      <a href="employers.html" data-nav="employers">For employers</a>
+      <a href="impact.html" data-nav="impact">Impact</a>
+      <a href="shop.html" data-nav="shop">Shop</a>
+      <a href="about.html" data-nav="about">About</a>
+      <a href="contact.html" data-nav="contact">Contact</a>
+    </nav>
+    <div class="nz-actions">
+      <a class="btn btn-outline" href="apply.html">Apply</a>
+      <a class="btn btn-primary" href="donate.html">Donate</a>
+    </div>
+  </div>
+</header>
+<!-- /nz:header -->
+<main id="main-content">
+
+<!-- HERO -->
+<section class="hero">
+    <div class="hero-text-panel">
+        <div class="hero-text-inner">
+            <div class="hero-path">
+                <span class="hp-step done">01, Skill</span>
+                <span class="hp-arrow">›</span>
+                <span class="hp-step here">02, Business</span>
+                <span class="hp-arrow">›</span>
+                <span class="hp-step done" style="opacity:.3;">03, Market</span>
+            </div>
+            <h1 class="hero-title">You can sew.<br>Now learn to <em>run</em><br>a business.</h1>
+            <p class="hero-subtitle">Six months of mentorship, financial training, and direct buyer introductions, designed specifically for textile entrepreneurs in Nairobi.</p>
+            <div class="hero-gate">
+                <strong>Entry requirement:</strong> This programme is open to graduates of our Technical Training track, or applicants with an equivalent garment manufacturing qualification. <a href="program-training.html" style="color:#F2A96A;">Learn about Stage 01 →</a>
+            </div>
+            <div class="hero-cta">
+                <a href="apply.html?program=incubator-program" class="btn-white">Apply for Incubator</a>
+                <a href="program-training.html" class="btn-ghost-white">Not yet qualified? Start here →</a>
+            </div>
+        </div>
+    </div>
+    <div class="hero-stats-panel"><div class="hs"><div class="hs-val">6 months</div><div class="hs-lbl">Mentorship and market access</div></div><div class="hs"><div class="hs-val">6 weeks</div><div class="hs-lbl">Opening intensive on finance, pricing and costing</div></div><div class="hs"><div class="hs-val">3 pillars</div><div class="hs-lbl">Business fundamentals, mentorship, market linkage</div></div><div class="hs"><div class="hs-val">KES 0</div><div class="hs-lbl">Cost to participants</div></div></div>
+</section>
+
+<!-- THREE PILLARS -->
+<section class="section">
+    <div class="section-inner">
+        <p class="section-label">How the programme works</p>
+        <h2 class="section-title">Three pillars.<br>Six months. One registered business.</h2>
+        <p class="section-body" style="max-width:560px; margin-top:16px;">Most artisans know how to produce. The gap is almost always pricing, paperwork, and finding customers. This programme closes all three, simultaneously.</p>
+
+        <div class="pillars-grid">
+            <div class="pillar-card">
+                <div class="pillar-top">
+                    <div class="pillar-icon"></div>
+                    <div class="pillar-duration">Weeks 1 – 6, Intensive</div>
+                    <div class="pillar-title">Business Fundamentals</div>
+                    <p class="pillar-body">The intensive phase that most participants say changes how they see their work entirely, before you pitch a client, you know your numbers.</p>
+                </div>
+                <ul class="pillar-list">
+                    <li>Financial literacy: income, expenses, profit, in practice</li>
+                    <li>Pricing models that reflect real cost of production</li>
+                    <li>Business registration walkthrough, KRA PIN, business permit</li>
+                    <li>Bookkeeping templates you can use from day one</li>
+                    <li>Marketing strategy for textile and fashion businesses</li>
+                </ul>
+            </div>
+            <div class="pillar-card">
+                <div class="pillar-top">
+                    <div class="pillar-icon" style="background: var(--indigo-lt);"></div>
+                    <div class="pillar-duration">Months 2 – 5, Ongoing</div>
+                    <div class="pillar-title">One-on-One Mentorship</div>
+                    <p class="pillar-body">Every participant is matched with an active Nairobi entrepreneur. Not a consultant, someone running a business today, with the same challenges you face.</p>
+                </div>
+                <ul class="pillar-list">
+                    <li>Fortnightly 1-on-1 sessions with your assigned mentor</li>
+                    <li>Monthly cohort workshops on real case studies</li>
+                    <li>Brand identity: logo, business cards, social media kit</li>
+                    <li>Pitch coaching for wholesale and institutional buyers</li>
+                    <li>Introductions to legal and accounting advisers</li>
+                </ul>
+            </div>
+            <div class="pillar-card">
+                <div class="pillar-top">
+                    <div class="pillar-icon" style="background: var(--green-lt);"></div>
+                    <div class="pillar-duration">Month 6, Graduation + Beyond</div>
+                    <div class="pillar-title">Market Linkage</div>
+                    <p class="pillar-body">We are building relationships with buyers who are looking for exactly what our graduates will produce, so that introductions at graduation can be real ones.</p>
+                </div>
+                <ul class="pillar-list">
+                    <li>Access to Nyuzi's active wholesale contracts and RFQs</li>
+                    <li>Introductions to microfinance and grant funders</li>
+                    <li>Invitation to Nyuzi trade fairs and pop-up markets</li>
+                    <li>Ongoing alumni network, peer support after graduation</li>
+                    <li>Priority listing in Nyuzi's employer referral directory</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- WHAT YOU GAIN -->
+<section class="gain-section">
+    <div style="max-width:1180px; margin:0 auto;">
+        <p class="section-label">Tangible outcomes</p>
+        <h2 class="section-title">What you leave with.</h2>
+        <div class="gain-grid">
+            <ul class="gain-list">
+                <li>
+                    <div class="gain-num">01</div>
+                    <div>
+                        <div class="gain-title">A registered, legal business</div>
+                        <div class="gain-body">We walk you through every step, KRA PIN, county business permit, and if eligible, company registration. You leave with paperwork, not promises.</div>
+                    </div>
+                </li>
+                <li>
+                    <div class="gain-num">02</div>
+                    <div>
+                        <div class="gain-title">A working brand identity</div>
+                        <div class="gain-body">Logo, business card, and at least one social media channel set up and styled, designed to communicate the quality of what you produce.</div>
+                    </div>
+                </li>
+                <li>
+                    <div class="gain-num">03</div>
+                    <div>
+                        <div class="gain-title">Financial management tools</div>
+                        <div class="gain-body">Bookkeeping templates, job-costing spreadsheets, and the habit of tracking.</div>
+                    </div>
+                </li>
+                <li>
+                    <div class="gain-num">04</div>
+                    <div>
+                        <div class="gain-title">Your first buyer introduction</div>
+                        <div class="gain-body">The aim is a real introduction, not a cold lead. What happens next is up to you.</div>
+                    </div>
+                </li>
+                <li>
+                    <div class="gain-num">05</div>
+                    <div>
+                        <div class="gain-title">Access to seed capital pathways</div>
+                        <div class="gain-body">We don't fund businesses directly, but we aim to introduce graduates to microfinance providers and active grant programmes in Kenya's creative economy.</div>
+                    </div>
+                </li>
+            </ul>
+
+            <div class="mentor-card"><div class="mc-label">At a glance</div><p class="mc-quote">Six months of structured mentorship, a costed business plan you can show a buyer, and introductions to wholesale buyers as they come on board.</p><hr class="mc-divider"><div class="mc-stats"><div><div class="mc-stat-val">6 months</div><div class="mc-stat-lbl">Duration</div></div><div><div class="mc-stat-val">KES 0</div><div class="mc-stat-lbl">Cost to participants</div></div></div></div>
+        </div>
+    </div>
+</section>
+
+<!-- NEXT STEP -->
+<section class="next-section">
+    <div style="max-width:1180px; margin:0 auto;">
+        <p class="section-label">The pathway</p>
+        <h2 class="section-title">Before and after<br>the Incubator.</h2>
+        <div class="next-grid">
+            <div class="next-card muted-card">
+                <div class="nc-eyebrow">Stage 01, Prerequisite</div>
+                <div class="nc-title">Technical Training Track</div>
+                <p class="nc-body">Don't have a garment manufacturing qualification yet? The planned 12-week NITA Training programme is the direct pathway in, and it's free. Training graduates can move straight into the Incubator.</p>
+                <a href="program-training.html" class="btn-outline-indigo">View Technical Training</a>
+            </div>
+            <div class="next-card active">
+                <div class="nc-eyebrow">Stage 03, After Incubator</div>
+                <div class="nc-title">Gikomba Upcycling Programme</div>
+                <p class="nc-body">Once your business is running, the Upcycling programme gives you a new product line and a direct sales channel, sourcing from Gikomba's weekly textile waste.</p>
+                <a href="program-upcycling.html" class="btn-primary-indigo">Explore Upcycling</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+    <div class="cta-inner">
+        <p class="cta-eyebrow">Applications open, August 2026 intake</p>
+        <h2 class="cta-title">Six months from now, you could be running a registered business.</h2>
+        <p class="cta-body">Applications are reviewed within 5 working days. If you hold a garment manufacturing qualification, you're eligible to apply now.</p>
+        <div class="cta-actions">
+            <a href="apply.html?program=incubator-program" class="btn-cta-white">Apply for Incubator</a>
+            <a href="program-training.html" class="btn-cta-ghost">Need the Training first?</a>
+        </div>
+    </div>
+</section>
+
+</main>
+<!-- nz:footer -->
+<footer class="nz-footer">
+  <div class="nz-foot-grid">
+    <div class="nz-foot-brand">
+      <img src="images/brand/all_white.svg" alt="Nyuzi za Fursa" width="170" height="72">
+      <p>Connecting East Africa's textile artisans to the markets and networks that unlock dignified livelihoods.</p>
+      <address>Gikomba Hub, Nairobi, Kenya<br><a href="mailto:hello@nyuzizafursa.org">hello@nyuzizafursa.org</a></address>
+    </div>
+    <div>
+      <h2>Programmes</h2>
+      <ul>
+        <li><a href="programs.html">All programmes</a></li>
+        <li><a href="program-training.html">Technical training</a></li>
+        <li><a href="program-upcycling.html">Upcycling</a></li>
+        <li><a href="program-incubator.html">Business incubator</a></li>
+        <li><a href="apply.html">Apply</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Work with us</h2>
+      <ul>
+        <li><a href="employers.html">For employers</a></li>
+        <li><a href="partners.html">Partners</a></li>
+        <li><a href="alumni.html">Alumni</a></li>
+        <li><a href="shop.html">Shop</a></li>
+        <li><a href="donate.html">Donate</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Organisation</h2>
+      <ul>
+        <li><a href="about.html">About</a></li>
+        <li><a href="team.html">Team</a></li>
+        <li><a href="theory-of-change.html">Theory of change</a></li>
+        <li><a href="impact.html">Impact report</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="nz-foot-base">
+    <span>&copy; 2026 Nyuzi za Fursa. Registered NGO, Kenya.</span>
+    <a href="privacy.html">Privacy policy</a>
+  </div>
+</footer>
+<!-- /nz:footer -->
+
+<script>
+    document.querySelector('.mobile-menu-toggle')?.addEventListener('click', function() {
+        this.setAttribute('aria-expanded', this.getAttribute('aria-expanded') !== 'true');
+    });
+</script>
+<script src="js/nyuzi.js" defer></script>
 </body>
 </html>

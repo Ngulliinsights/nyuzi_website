@@ -1,0 +1,71 @@
+  /* Skip Link - Visible on focus only */
+  .skip-link {
+    position: absolute;
+    top: -40px;
+    left: 0;
+    background: var(--col-indigo);
+    color: white;
+    padding: 8px 12px;
+    text-decoration: none;
+    z-index: 1000;
+    border-radius: 0 0 4px 0;
+  }
+
+  .skip-link:focus {
+    top: 0;
+  }
+
+  /* Breadcrumbs */
+  .breadcrumb-nav a {
+    color: var(--col-indigo);
+    text-decoration: none;
+    transition: color 0.2s ease;
+  }
+
+  .breadcrumb-nav a:hover {
+    color: var(--col-copper);
+    text-decoration: underline;
+  }
+
+  .breadcrumb-nav a:focus {
+    outline: 2px solid var(--col-copper);
+    outline-offset: 2px;
+    border-radius: 2px;
+  }
+
+  /* Search styles */
+  .search-input {
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .search-input:focus {
+    outline: none;
+    border-color: var(--col-copper);
+    box-shadow: 0 0 0 3px rgba(212, 119, 43, 0.1);
+  }
+
+  .search-button {
+    transition: all 0.2s ease;
+  }
+
+  .search-button:hover {
+    background: var(--col-indigo-dark);
+  }
+
+  .search-button:focus {
+    outline: 2px solid var(--col-copper);
+    outline-offset: 2px;
+  }
+
+  /* Mobile search */
+  @media (max-width: 768px) {
+    .search-container {
+      width: 100%;
+      margin-left: 0;
+      margin-top: 8px;
+    }
+
+    .search-input {
+      flex-grow: 1;
+    }
+  }

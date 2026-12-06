@@ -1,266 +1,102 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Nyuzi za Fursa Theory of Change - Our intervention logic addresses the Missing Middle in East Africa's textile value chain.">
-    <title>Theory of Change | Nyuzi za Fursa</title>
-    
-    <!-- Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Outfit:wght@400;600;700&display=swap" rel="stylesheet">
-    
-    <!-- Stylesheets -->
-    <link rel="stylesheet" href="css/style.css">
-    <link rel="stylesheet" href="css/patterns.css">
-    <link rel="stylesheet" href="css/brand-integration.css">
-    <link rel="stylesheet" href="css/whatsapp-fab.css">
-    
-    <!-- Scripts -->
-    <script src="js/app-init.js" defer></script>
-    <script src="js/api.js" defer></script>
-    <script src="js/script.js" defer></script>
-    <script src="js/brand-integration.js" defer></script>
-    <script src="js/whatsapp-integration.js" defer></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Theory of change | Nyuzi za Fursa</title>
+<meta name="description" content="Why Nyuzi za Fursa believes certification, business skills and buyer access together can raise artisans' incomes, and what we still have to prove.">
+<link rel="preload" href="fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/outfit.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="images/icons/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#2B2A5E">
+<link rel="stylesheet" href="css/nyuzi.css">
+<link rel="stylesheet" href="css/pages.css">
 </head>
 <body>
-    <!-- Skip to main content for accessibility -->
-    <a href="#main-content" class="skip-to-main">Skip to main content</a>
-
-    <!-- Header -->
-    <header>
-        <div class="container nav-inner">
-            <a href="index.html" class="logo">
-                <img src="images/brand/logo.svg" alt="Nyuzi za Fursa Logo" style="height: 48px; width: auto; margin-left: -8px;">
-            </a>
-            
-            <!-- Desktop Navigation -->
-            <nav class="nav-menu" aria-label="Main navigation">
-                <a href="about.html">About</a>
-                <a href="impact.html">Impact</a>
-                <a href="programs.html">Programs</a>
-                <a href="employers.html">Hire Talent</a>
-                <a href="shop.html">Shop</a>
-                <a href="donate.html" class="btn btn-primary">Donate</a>
-            </nav>
-            
-            <!-- Mobile Menu Toggle -->
-            <button class="mobile-menu-toggle" aria-label="Open mobile menu" aria-expanded="false">
-                <span class="hamburger-line"></span>
-                <span class="hamburger-line"></span>
-                <span class="hamburger-line"></span>
-            </button>
-        </div>
-    </header>
-
-    <!-- Mobile Menu Overlay -->
-    <div class="mobile-menu-overlay"></div>
-    
-    <!-- Mobile Menu Panel -->
-    <div class="mobile-menu">
-        <div class="mobile-menu-header">
-            <a href="index.html" class="logo">
-                <img src="images/brand/logo.svg" alt="Nyuzi za Fursa Logo" style="height: 48px; width: auto;">
-            </a>
-            <button class="mobile-menu-close" aria-label="Close mobile menu">×</button>
-        </div>
-        <nav class="mobile-menu-nav" aria-label="Mobile navigation">
-            <a href="about.html">About</a>
-            <a href="impact.html">Impact</a>
-            <a href="programs.html">Programs</a>
-            <a href="employers.html">Hire Talent</a>
-            <a href="shop.html">Shop</a>
-            <a href="donate.html" class="btn btn-primary">Donate</a>
-        </nav>
-    </div>
-
-    <!-- Main Content -->
-    <main id="main-content">
-        <!-- Hero Section -->
-        <section class="section bg-gradient-indigo text-center">
-            <div class="container">
-                <div class="badge badge-white" style="margin-bottom: 20px;">Impact Framework</div>
-                <h1 class="text-5xl font-bold">Theory of Change</h1>
-                <div class="divider-thread braid" style="margin: 30px auto;"></div>
-                <p class="text-xl text-white">Our intervention logic addresses the "Missing Middle" in East Africa's textile value chain</p>
-            </div>
-        </section>
-
-        <!-- Problem & Solution -->
-        <section class="section">
-            <div class="container">
-                <div class="grid-2" style="gap: 40px;">
-                    <!-- The Problem -->
-                    <div class="card" style="border-left: 4px solid var(--col-copper);">
-                        <h2 class="text-2xl font-bold text-copper" style="margin-bottom: 20px;">The Problem</h2>
-                        <ul style="list-style: none; padding: 0;">
-                            <li style="margin-bottom: 20px;">
-                                <strong class="text-indigo">Skills Variance</strong>
-                                <p class="text-grey" style="margin-top: 5px;">No universal quality benchmark for informal tailors. Buyers cannot verify skill levels before hiring.</p>
-                            </li>
-                            <li style="margin-bottom: 20px;">
-                                <strong class="text-indigo">Business Gap</strong>
-                                <p class="text-grey" style="margin-top: 5px;">Technical skills exist, but business and pricing skills are absent. Many skilled artisans undercharge or fail to scale.</p>
-                            </li>
-                            <li style="margin-bottom: 20px;">
-                                <strong class="text-indigo">Market Exclusion</strong>
-                                <p class="text-grey" style="margin-top: 5px;">High-value buyers cannot efficiently find quality producers. The informal sector remains invisible to formal markets.</p>
-                            </li>
-                        </ul>
-                        <div class="badge badge-copper" style="margin-top: 10px;">Identified Gaps</div>
-                    </div>
-
-                    <!-- The Solution -->
-                    <div class="card bg-indigo" style="color: white;">
-                        <h2 class="text-2xl font-bold" style="margin-bottom: 20px; color: white;">The Solution</h2>
-                        <ul style="list-style: none; padding: 0;">
-                            <li style="margin-bottom: 20px;">
-                                <strong style="color: var(--col-warning);">Certification</strong>
-                                <p style="margin-top: 5px; opacity: 0.9;">NITA Level 3 + Nyuzi Quality Seal provides standardized verification of skills.</p>
-                            </li>
-                            <li style="margin-bottom: 20px;">
-                                <strong style="color: var(--col-warning);">Business Incubator</strong>
-                                <p style="margin-top: 5px; opacity: 0.9;">6-month mentorship and coaching transforms technical workers into entrepreneurs.</p>
-                            </li>
-                            <li style="margin-bottom: 20px;">
-                                <strong style="color: var(--col-warning);">Market Access</strong>
-                                <p style="margin-top: 5px; opacity: 0.9;">Aggregated brokerage for wholesale contracts connects artisans to serious buyers.</p>
-                            </li>
-                        </ul>
-                        <div class="badge badge-white" style="margin-top: 10px;">Strategic Interventions</div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- The If-Then Logic -->
-        <section class="section bg-linen">
-            <div class="container text-center">
-                <h2 class="text-3xl font-bold text-indigo" style="margin-bottom: 30px;">The "If-Then" Logic</h2>
-                <div class="divider-thread minimal" style="margin: 0 auto 30px;"></div>
-                
-                <div style="max-width: 800px; margin: 0 auto;">
-                    <div class="card" style="margin-bottom: 20px; border-left: 4px solid var(--col-copper);">
-                        <p class="text-lg">
-                            <strong class="text-copper">IF</strong> we provide quality-certified skills training 
-                            <strong>AND</strong> create direct market linkages...
-                        </p>
-                    </div>
-                    
-                    <div style="font-size: 2rem; color: var(--col-copper); margin: 20px 0;">↓</div>
-                    
-                    <div class="card bg-copper" style="color: white;">
-                        <p class="text-lg" style="color: white;">
-                            <strong>THEN</strong> women and youth can establish sustainable textile businesses 
-                            generating livable incomes that break cycles of poverty.
-                        </p>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Impact Pathway -->
-        <section class="section">
-            <div class="container">
-                <h2 class="text-3xl font-bold text-center text-copper" style="margin-bottom: 40px;">Impact Pathway</h2>
-                <div class="grid-4" style="gap: 20px;">
-                    <div class="card text-center">
-                        <div style="width: 50px; height: 50px; background: var(--col-copper); border-radius: 50%; margin: 0 auto 15px; display: flex; align-items: center; justify-content: center; color: white; font-weight: bold;">1</div>
-                        <h4 class="text-copper">Input</h4>
-                        <p class="text-sm text-grey">Funding, equipment, trainers, curriculum</p>
-                    </div>
-                    <div class="card text-center">
-                        <div style="width: 50px; height: 50px; background: var(--col-indigo); border-radius: 50%; margin: 0 auto 15px; display: flex; align-items: center; justify-content: center; color: white; font-weight: bold;">2</div>
-                        <h4 class="text-indigo">Activities</h4>
-                        <p class="text-sm text-grey">Training, incubation, market linkage</p>
-                    </div>
-                    <div class="card text-center">
-                        <div style="width: 50px; height: 50px; background: var(--col-success); border-radius: 50%; margin: 0 auto 15px; display: flex; align-items: center; justify-content: center; color: white; font-weight: bold;">3</div>
-                        <h4 class="text-success">Outputs</h4>
-                        <p class="text-sm text-grey">Certified artisans, businesses, products</p>
-                    </div>
-                    <div class="card text-center">
-                        <div style="width: 50px; height: 50px; background: var(--col-warning); border-radius: 50%; margin: 0 auto 15px; display: flex; align-items: center; justify-content: center; color: white; font-weight: bold;">4</div>
-                        <h4 style="color: var(--col-warning);">Outcomes</h4>
-                        <p class="text-sm text-grey">Income growth, employment, waste reduction</p>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- CTA Section -->
-        <section class="section bg-indigo text-center">
-            <div class="container">
-                <h2 class="text-3xl font-bold text-white" style="margin-bottom: 20px;">See Our Impact in Action</h2>
-                <p class="text-lg text-white" style="opacity: 0.9; margin-bottom: 30px; max-width: 600px; margin-left: auto; margin-right: auto;">
-                    View our latest metrics and learn how your support creates lasting change.
-                </p>
-                <div style="display: flex; flex-wrap: wrap; gap: 15px; justify-content: center;">
-                    <a href="impact.html" class="btn btn-primary btn-lg">View Impact Metrics</a>
-                    <a href="donate.html" class="btn btn-outline btn-lg" style="border-color: white; color: white;">Support Our Work</a>
-                </div>
-            </div>
-        </section>
-    </main>
-
-    <!-- Footer -->
-    <footer>
-        <div class="container" style="padding: 60px 20px;">
-            <div class="grid-4" style="margin-bottom: 60px; gap: 40px;">
-                <div>
-                    <h4 class="font-bold" style="margin-bottom: 16px; color: var(--col-copper);">Get Started</h4>
-                    <ul style="list-style: none; padding: 0;">
-                        <li style="margin-bottom: 8px;"><a href="program-training.html" style="color: var(--col-grey); text-decoration: none;">Apply for Training</a></li>
-                        <li style="margin-bottom: 8px;"><a href="program-incubator.html" style="color: var(--col-grey); text-decoration: none;">Join Incubator</a></li>
-                        <li style="margin-bottom: 8px;"><a href="program-upcycling.html" style="color: var(--col-grey); text-decoration: none;">Browse Upcycling</a></li>
-                    </ul>
-                </div>
-                <div>
-                    <h4 class="font-bold" style="margin-bottom: 16px; color: var(--col-copper);">For Employers</h4>
-                    <ul style="list-style: none; padding: 0;">
-                        <li style="margin-bottom: 8px;"><a href="employers.html" style="color: var(--col-grey); text-decoration: none;">Find Talent</a></li>
-                        <li style="margin-bottom: 8px;"><a href="employers.html" style="color: var(--col-grey); text-decoration: none;">Post a Job</a></li>
-                        <li style="margin-bottom: 8px;"><a href="contact.html" style="color: var(--col-grey); text-decoration: none;">Contact Us</a></li>
-                    </ul>
-                </div>
-                <div>
-                    <h4 class="font-bold" style="margin-bottom: 16px; color: var(--col-copper);">Company</h4>
-                    <ul style="list-style: none; padding: 0;">
-                        <li style="margin-bottom: 8px;"><a href="about.html" style="color: var(--col-grey); text-decoration: none;">About Us</a></li>
-                        <li style="margin-bottom: 8px;"><a href="impact.html" style="color: var(--col-grey); text-decoration: none;">Impact Report</a></li>
-                        <li style="margin-bottom: 8px;"><a href="team.html" style="color: var(--col-grey); text-decoration: none;">Our Team</a></li>
-                    </ul>
-                </div>
-                <div>
-                    <h4 class="font-bold" style="margin-bottom: 16px; color: var(--col-copper);">Legal</h4>
-                    <ul style="list-style: none; padding: 0;">
-                        <li style="margin-bottom: 8px;"><a href="privacy.html" style="color: var(--col-grey); text-decoration: none;">Privacy Policy</a></li>
-                        <li style="margin-bottom: 8px;"><a href="contact.html" style="color: var(--col-grey); text-decoration: none;">Contact</a></li>
-                        <li style="margin-bottom: 8px;"><a href="donate.html" style="color: var(--col-grey); text-decoration: none;">Support Us</a></li>
-                    </ul>
-                </div>
-            </div>
-
-            <div style="border-top: 1px solid var(--col-grey-light); padding-top: 40px; text-align: center;">
-                <div style="display: flex; align-items: center; justify-content: center; gap: 10px; margin-bottom: 8px;">
-                    <img src="images/icons/nyuzi_icon.svg" alt="Nyuzi za Fursa" style="height: 28px; width: auto;">
-                    <h4 class="font-bold" style="color: var(--col-copper); margin: 0;">NYUZI ZA FURSA</h4>
-                </div>
-                <p style="color: var(--col-grey); margin: 0;">Weaving Opportunity. Threads of economic transformation.</p>
-                <p style="color: var(--col-grey-light); font-size: 0.875rem; margin-top: 16px;">© 2026 Nyuzi za Fursa. All rights reserved.</p>
-            </div>
-        </div>
-    </footer>
-
-    <!-- WhatsApp FAB -->
-    <a href="https://wa.me/254712345678?text=Hi%20Nyuzi%20za%20Fursa!%20I%27d%20like%20to%20learn%20more%20about%20your%20impact." 
-       class="fab fab-whatsapp" 
-       target="_blank" 
-       rel="noopener noreferrer"
-       aria-label="Chat with us on WhatsApp"
-       title="Chat with Nyuzi za Fursa on WhatsApp">
-        <svg width="28" height="28" viewBox="0 0 24 24" fill="white">
-            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/>
-        </svg>
+<!-- nz:header -->
+<a class="skip-link" href="#main-content">Skip to main content</a>
+<header class="nz-header" id="nzHeader">
+  <div class="nz-bar">
+    <a class="nz-logo" href="index.html" aria-label="Nyuzi za Fursa, home">
+      <img src="images/brand/logo.svg" alt="" width="128" height="54">
     </a>
+    <nav class="nz-nav" aria-label="Main">
+      <a href="programs.html" data-nav="programmes">Programmes</a>
+      <a href="employers.html" data-nav="employers">For employers</a>
+      <a href="impact.html" data-nav="impact">Impact</a>
+      <a href="shop.html" data-nav="shop">Shop</a>
+      <a href="about.html" data-nav="about">About</a>
+    </nav>
+    <div class="nz-actions">
+      <a class="btn btn-outline" href="apply.html">Apply</a>
+      <a class="btn btn-primary" href="donate.html">Donate</a>
+    </div>
+    <button class="nz-burger" id="nzBurger" type="button" aria-expanded="false" aria-controls="nzDrawer" aria-label="Menu"><span></span><span></span><span></span></button>
+  </div>
+  <div class="nz-drawer" id="nzDrawer">
+    <nav aria-label="Mobile">
+      <a href="programs.html" data-nav="programmes">Programmes</a>
+      <a href="employers.html" data-nav="employers">For employers</a>
+      <a href="impact.html" data-nav="impact">Impact</a>
+      <a href="shop.html" data-nav="shop">Shop</a>
+      <a href="about.html" data-nav="about">About</a>
+      <a href="contact.html" data-nav="contact">Contact</a>
+    </nav>
+    <div class="nz-actions">
+      <a class="btn btn-outline" href="apply.html">Apply</a>
+      <a class="btn btn-primary" href="donate.html">Donate</a>
+    </div>
+  </div>
+</header>
+<!-- /nz:header -->
+<main id="main-content" class="pg">
+<header class="pg-head"><div class="pg-wrap"><h1>Why skill alone is never enough.</h1><p>This is the argument behind Nyuzi za Fursa. It is a set of hypotheses, not a set of results: we have not yet run a cohort, and we have listed below what would show us we are wrong.</p></div></header><section class="pg-section"><div class="pg-wrap"><h2>The problem as we see it</h2><div class="pg-cols"><div><p>In Gikomba and across East Africa's informal textile markets, a tailor who produces work of export quality can earn a fraction of what that work would command through a formal buyer. We believe this is mostly not a question of quality.</p><p>The barriers we think matter are a recognised credential, a way to reach buyers, and the business habits that make an order profitable. Our founders' observation that skilled tailors in Gikomba earn very little for good work is the starting point, and we will test it at intake.</p></div><div class="pg-note"><p>If most applicants turn out to be well below the standard, the case for starting with market access weakens and we will say so.</p></div></div></div></section><section class="pg-section"><div class="pg-wrap"><h2>Three explanations we have to rule out</h2><div class="pg-rows"><div class="pg-row"><h3>Not enough technical skill</h3><p>If this were the main cause, more training would be enough. We will assess every applicant at intake to see how many are already close to industry standard.</p></div><div class="pg-row"><h3>Not enough capital</h3><p>Money matters, but a loan to someone with no buyer does not create demand. We will not fund businesses directly at first.</p></div><div class="pg-row"><h3>Not enough demand</h3><p>If formal buyers will not hire or buy from artisans however well prepared, our model fails. This is the assumption we most need to test with employers.</p></div></div></div></section><section class="pg-section"><div class="pg-wrap"><h2>What we plan to do about it</h2><div class="pg-rows"><div class="pg-row"><h3>1. Certification</h3><p>Train to NITA Level 3 standard so that formal employers can read the credential without having to judge the person from scratch.</p></div><div class="pg-row"><h3>2. Business skills and mentorship</h3><p>Pricing, costing, contracts and a mentor for graduates who want to run their own business.</p></div><div class="pg-row"><h3>3. Buyer access</h3><p>Build relationships with employers and buyers before the first cohort graduates, and sell finished upcycled goods through a collective shop.</p></div></div></div></section><section class="pg-section"><div class="pg-wrap"><h2>What we have not tested</h2><p class=pg-intro>Each of these is an open question until the evidence exists.</p><div class="pg-rows"><div class="pg-row"><h3>Do buyers value the credential?</h3><p>We need real conversations with employers and, later, hiring data.</p></div><div class="pg-row"><h3>Do income gains last?</h3><p>Six-month follow-up is our first measure. We will not call the model proven without data from a year or more after graduation.</p></div><div class="pg-row"><h3>Is there enough demand?</h3><p>Employer interest has to turn into actual hires. We do not yet know how many graduates the market can absorb.</p></div><div class="pg-row"><h3>Does it work outside Gikomba?</h3><p>Gikomba has a dense market and many experienced artisans. Other places may differ.</p></div></div></div></section><section class="pg-end"><div class="pg-wrap"><h2>How we will find out.</h2><p>Our measurement method is published in advance so the results, good or bad, can be checked against it.</p><div class="pg-actions"><a class="btn btn-primary btn-lg" href="impact.html">How we will measure impact</a><a class="btn btn-outline btn-lg" href="apply.html">Register your interest</a></div></div></section>
+</main>
+<!-- nz:footer -->
+<footer class="nz-footer">
+  <div class="nz-foot-grid">
+    <div class="nz-foot-brand">
+      <img src="images/brand/all_white.svg" alt="Nyuzi za Fursa" width="170" height="72">
+      <p>Connecting East Africa's textile artisans to the markets and networks that unlock dignified livelihoods.</p>
+      <address>Gikomba Hub, Nairobi, Kenya<br><a href="mailto:hello@nyuzizafursa.org">hello@nyuzizafursa.org</a></address>
+    </div>
+    <div>
+      <h2>Programmes</h2>
+      <ul>
+        <li><a href="programs.html">All programmes</a></li>
+        <li><a href="program-training.html">Technical training</a></li>
+        <li><a href="program-upcycling.html">Upcycling</a></li>
+        <li><a href="program-incubator.html">Business incubator</a></li>
+        <li><a href="apply.html">Apply</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Work with us</h2>
+      <ul>
+        <li><a href="employers.html">For employers</a></li>
+        <li><a href="partners.html">Partners</a></li>
+        <li><a href="alumni.html">Alumni</a></li>
+        <li><a href="shop.html">Shop</a></li>
+        <li><a href="donate.html">Donate</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Organisation</h2>
+      <ul>
+        <li><a href="about.html">About</a></li>
+        <li><a href="team.html">Team</a></li>
+        <li><a href="theory-of-change.html">Theory of change</a></li>
+        <li><a href="impact.html">Impact report</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="nz-foot-base">
+    <span>&copy; 2026 Nyuzi za Fursa. Registered NGO, Kenya.</span>
+    <a href="privacy.html">Privacy policy</a>
+  </div>
+</footer>
+<!-- /nz:footer -->
+<script src="js/nyuzi.js" defer></script>
 </body>
 </html>

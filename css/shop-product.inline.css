@@ -1,0 +1,62 @@
+/* ── Quantity stepper ── */
+        .qty-stepper {
+            display: flex;
+            align-items: center;
+            gap: 0;
+            border: 2px solid var(--col-grey-light);
+            border-radius: 8px;
+            overflow: hidden;
+            width: fit-content;
+        }
+        .qty-stepper button {
+            background: none;
+            border: none;
+            width: 44px;
+            height: 44px;
+            font-size: 1.4rem;
+            cursor: pointer;
+            color: var(--col-indigo);
+            transition: background .15s;
+        }
+        .qty-stepper button:hover  { background: var(--col-linen); }
+        .qty-stepper input {
+            width: 56px;
+            height: 44px;
+            border: none;
+            border-left: 2px solid var(--col-grey-light);
+            border-right: 2px solid var(--col-grey-light);
+            text-align: center;
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--col-indigo);
+        }
+        .qty-stepper input:focus { outline: none; }
+
+        /* ── Product skeleton ── */
+        .product-skeleton { display: contents; }
+
+        /* ── Back-to-top ── */
+        #back-to-top {
+            position: fixed; bottom: 100px; right: 24px;
+            width: 50px; height: 50px;
+            background: var(--col-copper); color: white;
+            border: none; border-radius: 50%;
+            font-size: 1.5rem; cursor: pointer;
+            box-shadow: var(--shadow-lg);
+            opacity: 0; visibility: hidden;
+            transition: opacity .3s, visibility .3s, transform .2s;
+            z-index: 998;
+        }
+        #back-to-top.visible { opacity: 1; visibility: visible; }
+        #back-to-top:hover   { transform: scale(1.1) translateY(-4px); }
+
+        /* ── Material tags ── */
+        .material-tag {
+            display: inline-block;
+            padding: 4px 12px;
+            background: var(--col-linen);
+            border-radius: 20px;
+            font-size: .85rem;
+            color: var(--col-indigo);
+            margin: 4px 4px 4px 0;
+        }

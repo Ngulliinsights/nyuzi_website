@@ -3,20 +3,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Get in touch with Nyuzi za Fursa. Ready to weave opportunity? Let's connect.">
+    <meta name="description" content="Start a conversation with Nyuzi za Fursa. Whether you're seeking training, hiring talent, or ready to invest in change — this is where it begins.">
     <title>Contact | Nyuzi za Fursa</title>
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Outfit:wght@400;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="css/style.css">
-    <link rel="stylesheet" href="css/patterns.css">
-    <link rel="stylesheet" href="css/brand-integration.css">
-    <link rel="stylesheet" href="css/whatsapp-fab.css">
     <script src="js/app-init.js" defer></script>
-    <!-- Brand Integration Utilities -->
     <script src="js/brand-integration.js" defer></script>
     <script src="js/api.js" defer></script>
     <script src="js/script.js" defer></script>
-    <script src="js/whatsapp-integration.js" defer></script>
-    <!-- Structured Schema Data (GEO Optimization) -->
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -31,330 +23,907 @@
       ],
       "location": {
         "@type": "Place",
-        "name": "Gikomba Hub",
+        "name": "Nyuzi Production Hub",
         "address": {
           "@type": "PostalAddress",
-          "streetAddress": "Gikomba Road",
+          "streetAddress": "Jogoo Road",
           "addressLocality": "Nairobi",
           "addressCountry": "KE"
         }
       }
     }
     </script>
+
+<link rel="stylesheet" href="css/contact.inline.css">
+    <style>.contact-hero{
+            background: var(--indigo);
+            position: relative;
+            overflow: hidden;
+            padding: 96px 0 112px;
+        }
+.contact-hero::before{
+            content: '';
+            position: absolute;
+            inset: 0;
+            background-image:
+                repeating-linear-gradient(45deg,
+                    rgba(181,98,42,.055) 0, rgba(181,98,42,.055) 1px,
+                    transparent 1px, transparent 14px),
+                repeating-linear-gradient(-45deg,
+                    rgba(181,98,42,.055) 0, rgba(181,98,42,.055) 1px,
+                    transparent 1px, transparent 14px);
+            pointer-events: none;
+        }
+.hero-bg-glyph{
+            position: absolute;
+            right: -24px;
+            bottom: -80px;
+            font-family: var(--nz-serif);
+            font-size: clamp(260px, 30vw, 420px);
+            font-weight: 700;
+            font-style: italic;
+            color: rgba(181,98,42,.07);
+            line-height: 1;
+            user-select: none;
+            pointer-events: none;
+        }
+.hero-inner{
+            position: relative;
+            z-index: 1;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 32px;
+        }
+.hero-eyebrow{
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin-bottom: 24px;
+        }
+.hero-eyebrow-line{
+            width: 36px;
+            height: 2px;
+            background: var(--copper);
+        }
+.hero-eyebrow-text{
+            font-family: var(--nz-sans);
+            font-size: .75rem;
+            font-weight: 500;
+            letter-spacing: .22em;
+            text-transform: uppercase;
+            color: var(--copper);
+        }
+.hero-headline{
+            font-family: var(--nz-serif);
+            font-size: clamp(2.6rem, 5.2vw, 4.75rem);
+            font-weight: 700;
+            color: var(--cream);
+            line-height: 1.06;
+            max-width: 740px;
+            margin-bottom: 28px;
+        }
+.hero-headline em{
+            font-style: italic;
+            color: var(--copper);
+        }
+.hero-sub{
+            font-family: var(--nz-sans);
+            font-size: 1.1rem;
+            font-weight: 300;
+            color: rgba(247,241,232,.68);
+            max-width: 500px;
+            line-height: 1.75;
+            margin-bottom: 44px;
+        }
+.hero-actions{
+            display: flex;
+            gap: 14px;
+            flex-wrap: wrap;
+        }
+.btn-copper{
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 14px 30px;
+            background: var(--copper);
+            color: white;
+            border-radius: 3px;
+            font-family: var(--nz-sans);
+            font-weight: 600;
+            font-size: .9rem;
+            text-decoration: none;
+            letter-spacing: .05em;
+            transition: background .2s;
+        }
+.btn-copper:hover{ background: var(--copper-light); }
+.btn-ghost-cream{
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 14px 30px;
+            background: transparent;
+            color: var(--cream);
+            border: 1.5px solid rgba(247,241,232,.35);
+            border-radius: 3px;
+            font-family: var(--nz-sans);
+            font-weight: 600;
+            font-size: .9rem;
+            text-decoration: none;
+            letter-spacing: .05em;
+            transition: border-color .2s, background .2s;
+        }
+.btn-ghost-cream:hover{
+            border-color: rgba(247,241,232,.8);
+            background: rgba(247,241,232,.06);
+        }
+.contact-body{
+            background: var(--cream);
+            padding: 80px 0;
+        }
+.contact-grid{
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 32px;
+            display: grid;
+            grid-template-columns: 1fr 1.4fr;
+            gap: 32px;
+            align-items: start;
+        }
+.info-card{
+            background: white;
+            border-radius: 4px;
+            padding: 48px 40px;
+            border-top: 3px solid var(--copper);
+        }
+.info-card-heading{
+            font-family: var(--nz-serif);
+            font-size: 1.7rem;
+            font-weight: 700;
+            color: var(--indigo);
+            margin-bottom: 8px;
+        }
+.info-card-sub{
+            font-family: var(--nz-sans);
+            font-size: .9rem;
+            color: var(--text-muted);
+            line-height: 1.6;
+            margin-bottom: 40px;
+        }
+.contact-item{
+            display: flex;
+            gap: 16px;
+            align-items: flex-start;
+            margin-bottom: 28px;
+        }
+.contact-icon-wrap{
+            width: 42px;
+            height: 42px;
+            background: var(--cream);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+.contact-icon-wrap svg{
+            width: 18px;
+            height: 18px;
+            stroke: var(--copper);
+            fill: none;
+            stroke-width: 1.75;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+.contact-label{
+            font-family: var(--nz-sans);
+            font-size: .7rem;
+            font-weight: 600;
+            letter-spacing: .15em;
+            text-transform: uppercase;
+            color: var(--copper);
+            margin-bottom: 5px;
+        }
+.contact-value{
+            font-family: var(--nz-sans);
+            font-size: .975rem;
+            color: var(--indigo);
+            line-height: 1.55;
+        }
+.contact-value a{
+            color: var(--indigo);
+            text-decoration: none;
+            border-bottom: 1px solid transparent;
+            transition: border-color .2s;
+        }
+.contact-value a:hover{ border-color: var(--copper); }
+.hours-pill{
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 7px 14px;
+            background: var(--indigo);
+            color: var(--cream);
+            border-radius: 100px;
+            font-family: var(--nz-sans);
+            font-size: .78rem;
+            font-weight: 500;
+            margin-top: 4px;
+        }
+.live-dot{
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: #4ade80;
+            flex-shrink: 0;
+            animation: pulse-dot 2s ease-in-out infinite;
+        }
+@keyframes pulse-dot{
+            0%, 100% { opacity: 1; }
+            50%       { opacity: .4; }
+        }
+.social-strip{
+            display: flex;
+            gap: 10px;
+            margin-top: 36px;
+            padding-top: 32px;
+            border-top: 1px solid var(--sand);
+        }
+.social-btn{
+            width: 38px;
+            height: 38px;
+            border: 1px solid var(--sand-dark);
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            transition: all .18s;
+        }
+.social-btn svg{
+            width: 16px;
+            height: 16px;
+            fill: var(--indigo);
+            transition: fill .18s;
+        }
+.social-btn:hover{
+            background: var(--indigo);
+            border-color: var(--indigo);
+        }
+.social-btn:hover svg{ fill: white; }
+.form-card{
+            background: white;
+            border-radius: 4px;
+            padding: 48px 44px;
+            border-top: 3px solid var(--indigo);
+        }
+.form-heading{
+            font-family: var(--nz-serif);
+            font-size: 1.7rem;
+            font-weight: 700;
+            color: var(--indigo);
+            margin-bottom: 8px;
+        }
+.form-intro-text{
+            font-family: var(--nz-sans);
+            font-size: .9rem;
+            color: var(--text-muted);
+            line-height: 1.7;
+            margin-bottom: 36px;
+        }
+.form-row-2{
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+.form-group{
+            margin-bottom: 20px;
+        }
+.form-group label{
+            display: block;
+            font-family: var(--nz-sans);
+            font-size: .73rem;
+            font-weight: 600;
+            letter-spacing: .12em;
+            text-transform: uppercase;
+            color: var(--indigo);
+            margin-bottom: 8px;
+        }
+.form-group input,.form-group select,.form-group textarea{
+            width: 100%;
+            padding: 13px 16px;
+            background: var(--cream);
+            border: 1.5px solid var(--sand);
+            border-radius: 3px;
+            font-family: var(--nz-sans);
+            font-size: .95rem;
+            color: var(--indigo);
+            transition: border-color .2s, background .2s;
+            box-sizing: border-box;
+            appearance: none;
+            -webkit-appearance: none;
+        }
+.form-group input::placeholder,.form-group textarea::placeholder{
+            color: #A9A09A;
+            font-style: italic;
+        }
+.form-group input:focus,.form-group select:focus,.form-group textarea:focus{
+            outline: none;
+            border-color: var(--copper);
+            background: white;
+        }
+.form-group textarea{
+            resize: vertical;
+            min-height: 126px;
+        }
+.select-wrap{
+            position: relative;
+        }
+.select-wrap::after{
+            content: '';
+            position: absolute;
+            right: 16px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 0;
+            height: 0;
+            border-left: 5px solid transparent;
+            border-right: 5px solid transparent;
+            border-top: 5px solid var(--copper);
+            pointer-events: none;
+        }
+.btn-submit{
+            width: 100%;
+            padding: 16px;
+            background: var(--indigo);
+            color: white;
+            border: none;
+            border-radius: 3px;
+            font-family: var(--nz-sans);
+            font-size: 1rem;
+            font-weight: 600;
+            letter-spacing: .08em;
+            cursor: pointer;
+            margin-top: 8px;
+            transition: background .2s, transform .1s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+.btn-submit:hover{ background: var(--copper); }
+.btn-submit:active{ transform: scale(.99); }
+.form-privacy{
+            margin-top: 14px;
+            font-family: var(--nz-sans);
+            font-size: .78rem;
+            color: #9CA3AF;
+            text-align: center;
+            line-height: 1.6;
+        }
+.process-section{
+            background: white;
+            padding: 88px 0;
+        }
+.section-eyebrow{
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin-bottom: 20px;
+        }
+.eyebrow-line{
+            width: 32px;
+            height: 2px;
+            background: var(--copper);
+        }
+.eyebrow-text{
+            font-family: var(--nz-sans);
+            font-size: .73rem;
+            font-weight: 600;
+            letter-spacing: .2em;
+            text-transform: uppercase;
+            color: var(--copper);
+        }
+.section-heading{
+            font-family: var(--nz-serif);
+            font-size: clamp(1.75rem, 3vw, 2.4rem);
+            font-weight: 700;
+            color: var(--indigo);
+            margin-bottom: 14px;
+        }
+.section-sub{
+            font-family: var(--nz-sans);
+            font-size: 1rem;
+            color: var(--text-muted);
+            max-width: 520px;
+            line-height: 1.7;
+            margin-bottom: 56px;
+        }
+.process-grid{
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 0;
+        }
+.process-step{
+            padding: 40px 36px;
+            border-right: 1px solid var(--sand);
+            position: relative;
+        }
+.process-step:last-child{ border-right: none; }
+.step-num{
+            font-family: var(--nz-serif);
+            font-size: 3.5rem;
+            font-weight: 700;
+            color: var(--sand);
+            line-height: 1;
+            margin-bottom: 20px;
+            display: block;
+        }
+.step-title{
+            font-family: var(--nz-serif);
+            font-size: 1.125rem;
+            font-weight: 700;
+            color: var(--indigo);
+            margin-bottom: 12px;
+        }
+.step-body{
+            font-family: var(--nz-sans);
+            font-size: .925rem;
+            color: var(--text-muted);
+            line-height: 1.75;
+        }
+.wa-strip{
+            background: var(--indigo-dark);
+            padding: 72px 0;
+        }
+.wa-inner{
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 32px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 40px;
+        }
+.wa-text{}
+.wa-text h2{
+            font-family: var(--nz-serif);
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--cream);
+            margin-bottom: 12px;
+        }
+.wa-text p{
+            font-family: var(--nz-sans);
+            font-size: .975rem;
+            color: rgba(247,241,232,.62);
+            max-width: 480px;
+            line-height: 1.75;
+        }
+.btn-wa{
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            padding: 16px 34px;
+            background: #25D366;
+            color: white;
+            border-radius: 3px;
+            font-family: var(--nz-sans);
+            font-weight: 600;
+            font-size: .95rem;
+            text-decoration: none;
+            letter-spacing: .05em;
+            white-space: nowrap;
+            flex-shrink: 0;
+            transition: background .2s, transform .1s;
+        }
+.btn-wa:hover{ background: #1ebe5a; }
+.btn-wa:active{ transform: scale(.99); }
+.container-xl{
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 32px;
+        }
+.form-status{
+            display: none;
+            margin-top: 16px;
+            padding: 12px 16px;
+            border-radius: 3px;
+            font-family: var(--nz-sans);
+            font-size: .9rem;
+            text-align: center;
+        }
+.form-status.success{
+            background: #D1FAE5;
+            color: #065F46;
+            border: 1px solid #A7F3D0;
+        }
+.form-status.error{
+            background: #FEE2E2;
+            color: #991B1B;
+            border: 1px solid #FECACA;
+        }
+.form-status.loading{
+            background: var(--cream);
+            color: var(--indigo);
+            border: 1px solid var(--sand);
+        }
+@media (max-width: 900px){.contact-grid{
+                grid-template-columns: 1fr;
+            }
+
+        }
+@media (max-width: 768px){.contact-hero{ padding: 72px 0 88px; }
+.hero-inner{ padding: 0 20px; }
+.hero-bg-glyph{ display: none; }
+.contact-grid{ padding: 0 20px; }
+.info-card,.form-card{ padding: 32px 24px; }
+.form-row-2{ grid-template-columns: 1fr; }
+.process-grid{ grid-template-columns: 1fr; }
+.process-step{ border-right: none; border-bottom: 1px solid var(--sand); padding: 32px 0; }
+.process-step:last-child{ border-bottom: none; }
+.wa-inner{ flex-direction: column; text-align: center; }
+.wa-text p{ max-width: 100%; }
+.section-sub{ max-width: 100%; }
+
+        }
+
+    </style>
+<link rel="preload" href="fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/outfit.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="images/icons/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#2B2A5E">
+<link rel="stylesheet" href="css/nyuzi.css">
 </head>
 <body>
-    <a href="#main-content" class="skip-to-main">Skip to main content</a>
-    
-    <header>
-        <div class="container nav-inner">
-            <a href="index.html" class="logo">
-                <img src="images/brand/logo.svg" alt="Nyuzi za Fursa Logo" width="150" height="48" style="height: 48px; width: auto; margin-left: -8px;">
-            </a>
-            <nav class="nav-menu" aria-label="Main navigation">
-                <a href="programs.html" class="nav-link">Programs</a>
-                <a href="employers.html" class="nav-link">For Employers</a>
-                <a href="shop.html" class="nav-link">Shop</a>
-                <a href="impact.html" class="nav-link">Impact</a>
-                <a href="about.html" class="nav-link">About</a>
-                <a href="donate.html" class="btn btn-primary btn-sm" style="margin-left: 16px;">Donate</a>
-            </nav>
-            <button class="mobile-menu-toggle" aria-label="Toggle mobile menu" aria-expanded="false">
-                <span class="hamburger-line"></span>
-                <span class="hamburger-line"></span>
-                <span class="hamburger-line"></span>
-            </button>
-        </div>
-    </header>
-
-    <div class="mobile-menu-overlay"></div>
-    
-    <div class="mobile-menu">
-        <div class="mobile-menu-header">
-            <a href="index.html" class="logo">
-                <img src="images/brand/logo.svg" alt="Nyuzi za Fursa Logo" style="height: 48px; width: auto; margin-left: -8px;">
-            </a>
-            <button class="mobile-menu-close" aria-label="Close mobile menu">×</button>
-        </div>
-        <nav class="mobile-menu-nav" aria-label="Mobile navigation">
-            <a href="about.html">About</a>
-            <a href="impact.html">Impact</a>
-            <a href="programs.html">Programs</a>
-            <a href="employers.html">Hire Talent</a>
-            <a href="shop.html">Shop</a>
-            <a href="donate.html" class="btn btn-primary">Donate</a>
-        </nav>
+    <!-- nz:header -->
+<a class="skip-link" href="#main-content">Skip to main content</a>
+<header class="nz-header" id="nzHeader">
+  <div class="nz-bar">
+    <a class="nz-logo" href="index.html" aria-label="Nyuzi za Fursa, home">
+      <img src="images/brand/logo.svg" alt="" width="128" height="54">
+    </a>
+    <nav class="nz-nav" aria-label="Main">
+      <a href="programs.html" data-nav="programmes">Programmes</a>
+      <a href="employers.html" data-nav="employers">For employers</a>
+      <a href="impact.html" data-nav="impact">Impact</a>
+      <a href="shop.html" data-nav="shop">Shop</a>
+      <a href="about.html" data-nav="about">About</a>
+    </nav>
+    <div class="nz-actions">
+      <a class="btn btn-outline" href="apply.html">Apply</a>
+      <a class="btn btn-primary" href="donate.html">Donate</a>
     </div>
+    <button class="nz-burger" id="nzBurger" type="button" aria-expanded="false" aria-controls="nzDrawer" aria-label="Menu"><span></span><span></span><span></span></button>
+  </div>
+  <div class="nz-drawer" id="nzDrawer">
+    <nav aria-label="Mobile">
+      <a href="programs.html" data-nav="programmes">Programmes</a>
+      <a href="employers.html" data-nav="employers">For employers</a>
+      <a href="impact.html" data-nav="impact">Impact</a>
+      <a href="shop.html" data-nav="shop">Shop</a>
+      <a href="about.html" data-nav="about">About</a>
+      <a href="contact.html" data-nav="contact">Contact</a>
+    </nav>
+    <div class="nz-actions">
+      <a class="btn btn-outline" href="apply.html">Apply</a>
+      <a class="btn btn-primary" href="donate.html">Donate</a>
+    </div>
+  </div>
+</header>
+<!-- /nz:header -->
 
+    
+    
+
+    <!-- ═══════════════════════════════════════════════════════
+         HERO
+    ════════════════════════════════════════════════════════════ -->
     <main id="main-content">
-        <div style="background: var(--col-indigo); padding: 20px 0; border-bottom: 2px solid var(--col-copper);">
-            <div class="container">
-                <h1 class="text-2xl font-bold text-white">Get in Touch</h1>
-            </div>
-        </div>
-
-        <section class="section">
-            <div class="container grid-2">
-                <div class="card card-accent-top card-interactive">
-                    <h3 class="text-copper">Visit Our Hub</h3>
-                    <div class="text-lg" style="margin: 20px 0;">
-                        <p style="margin-bottom: 15px;">
-                            <strong>📍 Location:</strong><br>
-                            Nyuzi Production Hub<br>
-                            Jogoo Road, Nairobi<br>
-                            Kenya
-                        </p>
-                        <p style="margin-bottom: 15px;">
-                            <strong>📧 Email:</strong><br>
-                            <a href="mailto:hello@nyuzizafursa.org" style="color: var(--col-indigo);">hello@nyuzizafursa.org</a>
-                        </p>
-                        <p style="margin-bottom: 15px;">
-                            <strong><img src="images/icons/phone.svg" alt="Phone" style="width: 18px; height: 18px; display: inline-block; margin-right: 6px; vertical-align: middle;" /> Phone:</strong><br>
-                            <a href="tel:+254700000000" style="color: var(--col-indigo);">+254 700 000 000</a>
-                        </p>
-                        <p style="margin-bottom: 15px;">
-                            <strong><img src="images/icons/phone.svg" alt="WhatsApp" style="width: 18px; height: 18px; display: inline-block; margin-right: 6px; vertical-align: middle;" /> WhatsApp:</strong><br>
-                            <a href="https://wa.me/254712345678" style="color: var(--col-indigo);">+254 712 345 678</a>
-                        </p>
-                    </div>
-                    <div class="badge badge-indigo">Open Daily 8AM-6PM</div>
-                    
-                    <div style="margin-top: 30px; padding-top: 20px; border-top: 1px solid var(--col-grey-light);">
-                        <h4 style="color: var(--col-indigo); margin-bottom: 10px;">Follow Us</h4>
-                        <div style="display: flex; gap: 15px;">
-                            <a href="https://www.facebook.com/nyuzizafursa" target="_blank" rel="noopener noreferrer" style="color: var(--col-copper); text-decoration: none; font-size: 1.2rem;">Facebook</a>
-                            <a href="https://www.instagram.com/nyuzizafursa" target="_blank" rel="noopener noreferrer" style="color: var(--col-copper); text-decoration: none; font-size: 1.2rem;">Instagram</a>
-                            <a href="https://twitter.com/nyuzizafursa" target="_blank" rel="noopener noreferrer" style="color: var(--col-copper); text-decoration: none; font-size: 1.2rem;">Twitter</a>
-                            <a href="https://www.linkedin.com/company/nyuzizafursa" target="_blank" rel="noopener noreferrer" style="color: var(--col-copper); text-decoration: none; font-size: 1.2rem;">LinkedIn</a>
-                        </div>
-                    </div>
+        <section class="contact-hero" aria-label="Contact page hero">
+            <div class="hero-bg-glyph" aria-hidden="true">N</div>
+            <div class="hero-inner">
+                <div class="hero-eyebrow">
+                    <span class="hero-eyebrow-line" aria-hidden="true"></span>
+                    <span class="hero-eyebrow-text">Nairobi, Kenya, Open Daily</span>
                 </div>
-                
-                <div class="card card-accent-corner">
-                    <h3 class="text-copper">Send us a Message</h3>
-                    <form id="contact-form" style="margin-top: 20px;">
-                        <div style="margin-bottom: 16px;">
-                            <label for="name" class="text-sm font-semibold">Full Name *</label>
-                            <input type="text" id="name" name="name" placeholder="Your full name" required 
-                                   style="width: 100%; padding: 12px; border: 1px solid var(--col-grey-light); border-radius: 4px; margin-top: 5px;">
-                        </div>
-                        
-                        <div style="margin-bottom: 16px;">
-                            <label for="email" class="text-sm font-semibold">Email Address *</label>
-                            <input type="email" id="email" name="email" placeholder="your@email.com" required 
-                                   style="width: 100%; padding: 12px; border: 1px solid var(--col-grey-light); border-radius: 4px; margin-top: 5px;">
-                        </div>
-                        
-                        <div style="margin-bottom: 16px;">
-                            <label for="phone" class="text-sm font-semibold">Phone Number</label>
-                            <input type="tel" id="phone" name="phone" placeholder="+254 XXX XXX XXX" 
-                                   style="width: 100%; padding: 12px; border: 1px solid var(--col-grey-light); border-radius: 4px; margin-top: 5px;">
-                        </div>
-                        
-                        <div style="margin-bottom: 16px;">
-                            <label for="subject" class="text-sm font-semibold">Subject *</label>
-                            <select id="subject" name="subject" required 
-                                    style="width: 100%; padding: 12px; border: 1px solid var(--col-grey-light); border-radius: 4px; margin-top: 5px;">
-                                <option value="">Select a topic...</option>
-                                <option value="training">Apply for Training</option>
-                                <option value="hire">Hire Talent</option>
-                                <option value="donate">Donation Inquiry</option>
-                                <option value="partnership">Partnership</option>
-                                <option value="custom-order">Custom Order</option>
-                                <option value="general">General Inquiry</option>
-                            </select>
-                        </div>
-                        
-                        <div style="margin-bottom: 20px;">
-                            <label for="message" class="text-sm font-semibold">Message *</label>
-                            <textarea id="message" name="message" rows="5" placeholder="Tell us how we can help..." required 
-                                      style="width: 100%; padding: 12px; border: 1px solid var(--col-grey-light); border-radius: 4px; margin-top: 5px; resize: vertical;"></textarea>
-                        </div>
-                        
-                        <button type="submit" class="btn btn-primary" style="width: 100%; padding: 14px;">
-                            Send Message
-                        </button>
-                        
-                        <div id="form-status" style="margin-top: 15px; text-align: center; display: none;"></div>
-                    </form>
-                </div>
+                <h1 class="hero-headline">
+                    Every great thing begins<br>
+                    with <em>one conversation.</em>
+                </h1>
+                <p class="hero-sub">
+                    Whether you're a woman seeking a new skill, an employer looking for exceptional talent, or someone ready to invest in change, we'd love to hear from you.
+                </p>
+                <div class="hero-actions">
+                    <a href="#contact-form-section" class="btn-copper">
+                        Send us a message
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                    </a>
+                    </div>
             </div>
         </section>
 
-        <section class="section bg-kanga-pattern">
-            <div class="container">
-                <h2 class="text-center text-3xl font-bold text-indigo" style="margin-bottom: 40px;">What Happens Next?</h2>
-                
-                <div class="grid-3">
-                    <div class="card text-center">
-                        <div class="text-4xl" style="margin-bottom: 15px;">📧</div>
-                        <h3 class="text-copper">We Respond Quickly</h3>
-                        <p class="text-grey">Most inquiries receive a response within 24 hours during business days.</p>
-                    </div>
-                    
-                    <div class="card text-center">
-                        <div class="text-4xl" style="margin-bottom: 15px;"><img src="images/icons/handshake.svg" alt="Support" style="width: 36px; height: 36px; display: inline-block; color: var(--col-copper);"/></div>
-                        <h3 class="text-copper">Personalized Support</h3>
-                        <p class="text-grey">You'll be connected with the right team member for your specific needs.</p>
-                    </div>
-                    
-                    <div class="card text-center">
-                        <div class="text-4xl" style="margin-bottom: 15px;">📋</div>
-                        <h3 class="text-copper">Clear Next Steps</h3>
-                        <p class="text-grey">We'll outline exactly what to expect and how to move forward.</p>
-                    </div>
-                </div>
-            </div>
-        </section>
+        <!-- ═══════════════════════════════════════════════════
+             CONTACT BODY
+        ════════════════════════════════════════════════════════ -->
+        <section id="contact-form-section" class="contact-body" aria-label="Contact information and form">
+            <div class="contact-grid">
 
-        <section class="section bg-indigo">
-            <div class="container">
-                <div class="grid-2" style="align-items: center;">
-                    <div>
-                        <h2 class="text-3xl font-bold text-white">Prefer WhatsApp?</h2>
-                        <p class="text-lg text-white" style="margin: 20px 0; opacity: 0.9;">
-                            For quick questions or if you prefer messaging, reach us directly on WhatsApp. We're usually available during business hours.
-                        </p>
-                        <a href="https://wa.me/254712345678?text=Hi%20Nyuzi%20za%20Fursa!%20I%27d%20like%20to%20learn%20more." 
-                           class="btn btn-outline" style="border-color: white; color: white;">
-                           Chat on WhatsApp
+                <!-- Left: Info card -->
+                <div class="info-card">
+                    <h2 class="info-card-heading">Find us here.</h2>
+                    <p class="info-card-sub">
+                        We're based in Nairobi and work with artisans, employers, and partners across East Africa. Write to us and we will reply.
+                    </p>
+
+                    <div class="contact-item">
+                        <div class="contact-icon-wrap" aria-hidden="true">
+                            <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                        </div>
+                        <div>
+                            <p class="contact-label">Our Hub</p>
+                            <p class="contact-value">Jogoo Road, Nairobi<br>Kenya</p>
+                            <div class="hours-pill" style="margin-top:10px;">
+                                
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="contact-item">
+                        <div class="contact-icon-wrap" aria-hidden="true">
+                            <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                        </div>
+                        <div>
+                            <p class="contact-label">Email</p>
+                            <p class="contact-value">
+                                <a href="mailto:hello@nyuzizafursa.org">hello@nyuzizafursa.org</a>
+                            </p>
+                        </div>
+                    </div>
+
+                    
+
+                    <div class="social-strip" aria-label="Social media links">
+                        <!-- Facebook -->
+                        <a href="https://www.facebook.com/nyuzizafursa" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="Nyuzi za Fursa on Facebook">
+                            <svg viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg>
+                        </a>
+                        <!-- Instagram -->
+                        <a href="https://www.instagram.com/nyuzizafursa" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="Nyuzi za Fursa on Instagram">
+                            <svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+                        </a>
+                        <!-- Twitter/X -->
+                        <a href="https://twitter.com/nyuzizafursa" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="Nyuzi za Fursa on Twitter">
+                            <svg viewBox="0 0 24 24"><path d="M23 3a10.9 10.9 0 01-3.14 1.53 4.48 4.48 0 00-7.86 3v1A10.66 10.66 0 013 4s-4 9 5 13a11.64 11.64 0 01-7 2c9 5 20 0 20-11.5a4.5 4.5 0 00-.08-.83A7.72 7.72 0 0023 3z"/></svg>
+                        </a>
+                        <!-- LinkedIn -->
+                        <a href="https://www.linkedin.com/company/nyuzizafursa" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="Nyuzi za Fursa on LinkedIn">
+                            <svg viewBox="0 0 24 24"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
                         </a>
                     </div>
-                    <div style="text-align: center;">
-                        <div style="background: rgba(255,255,255,0.1); padding: 40px; border-radius: 8px;">
-                            <div class="text-6xl" style="margin-bottom: 20px;"><svg width="48" height="48" viewBox="0 0 24 24" fill="var(--col-copper)" style="display: inline-block;">
-                                <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/>
-                            </svg></div>
-                            <h3 class="text-copper">Instant Support</h3>
-                            <p style="margin: 15px 0; opacity: 0.9;">Quick responses for general inquiries and program information.</p>
+                </div>
+
+                <!-- Right: Form card -->
+                <div class="form-card">
+                    <h2 class="form-heading">Tell us what's on your mind.</h2>
+                    <p class="form-intro-text">
+                        We read every message ourselves. Tell us who you are and what you're hoping for, we'll make sure it reaches the right person.
+                    </p>
+
+                    <form id="contact-form" novalidate>
+                        <div class="form-row-2">
+                            <div class="form-group">
+                                <label for="name">Full Name <span aria-hidden="true">*</span></label>
+                                <input type="text" id="name" name="name" placeholder="e.g. Wanjiku Mwangi" required autocomplete="name">
+                            </div>
+                            <div class="form-group">
+                                <label for="phone">Phone Number</label>
+                                <input type="tel" id="phone" name="phone" placeholder="+254 7XX XXX XXX" autocomplete="tel">
+                            </div>
                         </div>
+
+                        <div class="form-group">
+                            <label for="email">Email Address <span aria-hidden="true">*</span></label>
+                            <input type="email" id="email" name="email" placeholder="your@email.com" required autocomplete="email">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="subject">I'm reaching out about <span aria-hidden="true">*</span></label>
+                            <div class="select-wrap">
+                                <select id="subject" name="subject" required>
+                                    <option value="">Choose one&hellip;</option>
+                                    <option value="training">I want to apply for training</option>
+                                    <option value="hire">I want to hire a skilled artisan</option>
+                                    <option value="donate">I'm interested in donating</option>
+                                    <option value="partnership">I'd like to explore a partnership</option>
+                                    <option value="custom-order">I'd like to place a custom order</option>
+                                    <option value="media">Press or media enquiry</option>
+                                    <option value="general">Something else entirely</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="message">Your Message <span aria-hidden="true">*</span></label>
+                            <textarea id="message" name="message" rows="5" placeholder="Tell us your story, your question, or what you'd like to see happen…" required></textarea>
+                        </div>
+
+                        <button type="submit" class="btn-submit" id="submit-btn">
+                            <span id="submit-label">Send my message</span>
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+                        </button>
+
+                        <p class="form-privacy">
+                            We respect your privacy. Your details will never be shared without your consent.
+                        </p>
+
+                        <div id="form-status" class="form-status" role="status" aria-live="polite"></div>
+                    </form>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ═══════════════════════════════════════════════════
+             PROCESS
+        ════════════════════════════════════════════════════════ -->
+        <section class="process-section" aria-label="What happens after you write to us">
+            <div class="container-xl">
+                <div class="section-eyebrow">
+                    <span class="eyebrow-line" aria-hidden="true"></span>
+                    <span class="eyebrow-text">After you write</span>
+                </div>
+                <h2 class="section-heading">The thread continues.</h2>
+                <p class="section-sub">
+                    We're a small team, not a ticketing system. Here's exactly what happens when your message lands with us.
+                </p>
+
+                <div class="process-grid" role="list">
+                    <div class="process-step" role="listitem">
+                        <span class="step-num" aria-hidden="true">01</span>
+                        <h3 class="step-title">We read it carefully.</h3>
+                        <p class="step-body">
+                            Every message is read by a real person, usually within a few hours on business days. We take the time to understand what you're actually asking before we respond.
+                        </p>
+                    </div>
+
+                    <div class="process-step" role="listitem">
+                        <span class="step-num" aria-hidden="true">02</span>
+                        <h3 class="step-title">We route it to the right person.</h3>
+                        <p class="step-body">
+                            Training inquiries go to our programme coordinators. Employer enquiries go to our talent team. You'll always hear from someone who genuinely knows the answer.
+                        </p>
+                    </div>
+
+                    <div class="process-step" role="listitem">
+                        <span class="step-num" aria-hidden="true">03</span>
+                        <h3 class="step-title">We give you a clear next step.</h3>
+                        <p class="step-body">
+                            No vague replies. No black holes. We'll tell you exactly what to do, what to expect, and when. We will reply as soon as we can.
+                        </p>
                     </div>
                 </div>
             </div>
         </section>
+
+        <!-- ═══════════════════════════════════════════════════
+             WHATSAPP STRIP
+        ════════════════════════════════════════════════════════ -->
+        
     </main>
 
-    <footer>
-        <div class="container" style="padding:60px 20px;">
-            <div class="grid-4" style="margin-bottom:60px; gap:40px;">
-                <div>
-                    <h4 class="font-bold" style="margin-bottom:16px; color:var(--col-copper);">Get Started</h4>
-                    <ul style="list-style:none; padding:0;">
-                        <li style="margin-bottom:8px;"><a href="programs.html" style="color:var(--col-grey); text-decoration:none;">Apply for Training</a></li>
-                        <li style="margin-bottom:8px;"><a href="programs.html" style="color:var(--col-grey); text-decoration:none;">Join Incubator</a></li>
-                        <li style="margin-bottom:8px;"><a href="programs.html" style="color:var(--col-grey); text-decoration:none;">Browse Upcycling</a></li>
-                    </ul>
-                </div>
-                <div>
-                    <h4 class="font-bold" style="margin-bottom:16px; color:var(--col-copper);">For Employers</h4>
-                    <ul style="list-style:none; padding:0;">
-                        <li style="margin-bottom:8px;"><a href="employers.html" style="color:var(--col-grey); text-decoration:none;">Find Talent</a></li>
-                        <li style="margin-bottom:8px;"><a href="employers.html" style="color:var(--col-grey); text-decoration:none;">Post a Job</a></li>
-                        <li style="margin-bottom:8px;"><a href="contact.html" style="color:var(--col-grey); text-decoration:none;">Contact Us</a></li>
-                    </ul>
-                </div>
-                <div>
-                    <h4 class="font-bold" style="margin-bottom:16px; color:var(--col-copper);">Company</h4>
-                    <ul style="list-style:none; padding:0;">
-                        <li style="margin-bottom:8px;"><a href="about.html" style="color:var(--col-grey); text-decoration:none;">About Us</a></li>
-                        <li style="margin-bottom:8px;"><a href="impact.html" style="color:var(--col-grey); text-decoration:none;">Impact Report</a></li>
-                        <li style="margin-bottom:8px;"><a href="team.html" style="color:var(--col-grey); text-decoration:none;">Our Team</a></li>
-                    </ul>
-                </div>
-                <div>
-                    <h4 class="font-bold" style="margin-bottom:16px; color:var(--col-copper);">Legal</h4>
-                    <ul style="list-style:none; padding:0;">
-                        <li style="margin-bottom:8px;"><a href="privacy.html" style="color:var(--col-grey); text-decoration:none;">Privacy Policy</a></li>
-                        <li style="margin-bottom:8px;"><a href="contact.html" style="color:var(--col-grey); text-decoration:none;">Contact</a></li>
-                        <li style="margin-bottom:8px;"><a href="donate.html" style="color:var(--col-grey); text-decoration:none;">Support Us</a></li>
-                    </ul>
-                </div>
-            </div>
+    <!-- ═══════════════════════════════════════════════════════
+         FOOTER (unchanged from brand template)
+    ════════════════════════════════════════════════════════════ -->
+    <!-- nz:footer -->
+<footer class="nz-footer">
+  <div class="nz-foot-grid">
+    <div class="nz-foot-brand">
+      <img src="images/brand/all_white.svg" alt="Nyuzi za Fursa" width="170" height="72">
+      <p>Connecting East Africa's textile artisans to the markets and networks that unlock dignified livelihoods.</p>
+      <address>Gikomba Hub, Nairobi, Kenya<br><a href="mailto:hello@nyuzizafursa.org">hello@nyuzizafursa.org</a></address>
+    </div>
+    <div>
+      <h2>Programmes</h2>
+      <ul>
+        <li><a href="programs.html">All programmes</a></li>
+        <li><a href="program-training.html">Technical training</a></li>
+        <li><a href="program-upcycling.html">Upcycling</a></li>
+        <li><a href="program-incubator.html">Business incubator</a></li>
+        <li><a href="apply.html">Apply</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Work with us</h2>
+      <ul>
+        <li><a href="employers.html">For employers</a></li>
+        <li><a href="partners.html">Partners</a></li>
+        <li><a href="alumni.html">Alumni</a></li>
+        <li><a href="shop.html">Shop</a></li>
+        <li><a href="donate.html">Donate</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Organisation</h2>
+      <ul>
+        <li><a href="about.html">About</a></li>
+        <li><a href="team.html">Team</a></li>
+        <li><a href="theory-of-change.html">Theory of change</a></li>
+        <li><a href="impact.html">Impact report</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="nz-foot-base">
+    <span>&copy; 2026 Nyuzi za Fursa. Registered NGO, Kenya.</span>
+    <a href="privacy.html">Privacy policy</a>
+  </div>
+</footer>
+<!-- /nz:footer -->
 
-            <div style="border-top:1px solid var(--col-grey-light); padding-top:40px; text-align:center;">
-                <div style="display:flex; align-items:center; justify-content:center; gap:10px; margin-bottom:8px;">
-                    <img src="images/icons/nyuzi_icon.svg" alt="Nyuzi za Fursa" width="28" height="28" style="height: 28px; width: auto;">
-                    <h4 class="font-bold" style="color:var(--col-copper); margin:0;">NYUZI ZA FURSA</h4>
-                </div>
-                <p style="color:var(--col-grey); margin:0;">Weaving Opportunity. Threads of economic transformation.</p>
-                <p style="color:var(--col-grey-light); font-size:0.875rem; margin-top:16px;">© 2026 Nyuzi za Fursa. All rights reserved.</p>
-            </div>
-        </div>
-    </footer>
-
-    <a href="https://wa.me/254712345678?text=Hi%20Nyuzi%20za%20Fursa!%20I%27d%20like%20to%20learn%20more." 
-       class="fab fab-whatsapp" 
-       target="_blank" 
-       rel="noopener noreferrer"
-       aria-label="Chat with us on WhatsApp"
-       title="Chat with Nyuzi za Fursa on WhatsApp">
-        <svg width="28" height="28" viewBox="0 0 24 24" fill="white">
-            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/>
-        </svg>
-    </a>
-
+    <!-- Floating WhatsApp button -->
     <script>
-        // Contact form functionality
-        document.addEventListener('DOMContentLoaded', function() {
-            const contactForm = document.getElementById('contact-form');
-            const formStatus = document.getElementById('form-status');
-            
-            if (contactForm) {
-                contactForm.addEventListener('submit', function(e) {
-                    e.preventDefault();
-                    
-                    // Get form data
-                    const formData = new FormData(contactForm);
-                    const data = Object.fromEntries(formData);
-                    
-                    // Basic validation
-                    if (!data.name || !data.email || !data.subject || !data.message) {
-                        showStatus('Please fill in all required fields.', 'error');
-                        return;
-                    }
-                    
-                    // Simulate form submission
-                    showStatus('Sending your message...', 'loading');
-                    
-                    // Simulate network delay
-                    setTimeout(() => {
-                        // In production, this would be an actual API call
-                        console.log('Contact form submitted:', data);
-                        showStatus('Thank you for your message! We will get back to you within 24 hours.', 'success');
-                        contactForm.reset();
-                    }, 1500);
-                });
-            }
-            
-            function showStatus(message, type) {
-                if (!formStatus) return;
-                
-                formStatus.style.display = 'block';
-                formStatus.textContent = message;
-                formStatus.style.padding = '10px';
-                formStatus.style.borderRadius = '4px';
-                formStatus.style.marginTop = '15px';
-                
-                if (type === 'success') {
-                    formStatus.style.background = 'var(--col-success)';
-                    formStatus.style.color = 'white';
-                } else if (type === 'error') {
-                    formStatus.style.background = 'var(--col-error)';
-                    formStatus.style.color = 'white';
-                } else if (type === 'loading') {
-                    formStatus.style.background = 'var(--col-info)';
-                    formStatus.style.color = 'white';
+        document.addEventListener('DOMContentLoaded', function () {
+            const form       = document.getElementById('contact-form');
+            const status     = document.getElementById('form-status');
+            const submitBtn  = document.getElementById('submit-btn');
+            const submitLabel = document.getElementById('submit-label');
+
+            if (!form) return;
+
+            form.addEventListener('submit', function (e) {
+                e.preventDefault();
+
+                const data = Object.fromEntries(new FormData(form));
+
+                if (!data.name || !data.email || !data.subject || !data.message) {
+                    showStatus('Please fill in all required fields before sending.', 'error');
+                    return;
                 }
+
+                if (!isValidEmail(data.email)) {
+                    showStatus('Please enter a valid email address.', 'error');
+                    return;
+                }
+
+                // No server yet: open the visitor's email app with the message ready to send.
+                window.location.href = 'mailto:hello@nyuzizafursa.org?subject=' + encodeURIComponent(data.subject + ' (from ' + data.name + ')') + '&body=' + encodeURIComponent(data.message + '
+
+Reply to: ' + data.email);
+                showStatus('Your email app should open with the message ready. If it does not, write to hello@nyuzizafursa.org.', 'success');
+            });
+
+            function showStatus(message, type) {
+                status.textContent  = message;
+                status.className    = 'form-status ' + type;
+                status.style.display = 'block';
+                status.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
             }
-            
-            // Auto-resize textarea
-            const messageTextarea = document.getElementById('message');
-            if (messageTextarea) {
-                messageTextarea.addEventListener('input', function() {
+
+            function isValidEmail(email) {
+                return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+            }
+
+            // Smooth anchor scroll for hero CTA
+            document.querySelectorAll('a[href^="#"]').forEach(function (anchor) {
+                anchor.addEventListener('click', function (e) {
+                    const target = document.querySelector(this.getAttribute('href'));
+                    if (target) {
+                        e.preventDefault();
+                        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    }
+                });
+            });
+
+            // Auto-grow textarea
+            const textarea = document.getElementById('message');
+            if (textarea) {
+                textarea.addEventListener('input', function () {
                     this.style.height = 'auto';
                     this.style.height = this.scrollHeight + 'px';
                 });
             }
         });
     </script>
+<script src="js/nyuzi.js" defer></script>
 </body>
 </html>
