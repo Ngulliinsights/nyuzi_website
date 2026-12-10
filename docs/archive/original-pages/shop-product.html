@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Title and description are overwritten by ProductDetail._render() -->
+    <meta name="description" content="Shop handcrafted products from Nyuzi za Fursa artisans – ethically made, supporting women entrepreneurs.">
+    <title>Product | Nyuzi za Fursa</title>
+
+    <link rel="stylesheet" href="css/shop.css">
+
+    <link rel="stylesheet" href="css/shop-product.inline.css">
+<link rel="preload" href="fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/outfit.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="images/icons/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#2B2A5E">
+<link rel="stylesheet" href="css/nyuzi.css">
+</head>
+<body data-cart>
+    <!-- ═══════════════════════════════════════════════
+         HEADER
+    ════════════════════════════════════════════════ -->
+    <!-- nz:header -->
+<a class="skip-link" href="#main-content">Skip to main content</a>
+<header class="nz-header" id="nzHeader">
+  <div class="nz-bar">
+    <a class="nz-logo" href="index.html" aria-label="Nyuzi za Fursa, home">
+      <img src="images/brand/logo.svg" alt="" width="128" height="54">
+    </a>
+    <nav class="nz-nav" aria-label="Main">
+      <a href="programs.html" data-nav="programmes">Programmes</a>
+      <a href="employers.html" data-nav="employers">For employers</a>
+      <a href="impact.html" data-nav="impact">Impact</a>
+      <a href="shop.html" data-nav="shop">Shop</a>
+      <a href="about.html" data-nav="about">About</a>
+    </nav>
+    <div class="nz-actions">
+      <a class="btn btn-outline" href="apply.html">Apply</a>
+      <a class="btn btn-primary" href="donate.html">Donate</a>
+    </div>
+    <button class="nz-burger" id="nzBurger" type="button" aria-expanded="false" aria-controls="nzDrawer" aria-label="Menu"><span></span><span></span><span></span></button>
+  </div>
+  <div class="nz-drawer" id="nzDrawer">
+    <nav aria-label="Mobile">
+      <a href="programs.html" data-nav="programmes">Programmes</a>
+      <a href="employers.html" data-nav="employers">For employers</a>
+      <a href="impact.html" data-nav="impact">Impact</a>
+      <a href="shop.html" data-nav="shop">Shop</a>
+      <a href="about.html" data-nav="about">About</a>
+      <a href="contact.html" data-nav="contact">Contact</a>
+    </nav>
+    <div class="nz-actions">
+      <a class="btn btn-outline" href="apply.html">Apply</a>
+      <a class="btn btn-primary" href="donate.html">Donate</a>
+    </div>
+  </div>
+</header>
+<!-- /nz:header -->
+
+    
+
+    
+
+    <!-- ── Breadcrumb ───────────────────────────────── -->
+    <section class="breadcrumb-section">
+        <div class="container">
+            <nav class="breadcrumb-nav" aria-label="Breadcrumb">
+                <a href="index.html" class="breadcrumb-link">Home</a>
+                <span class="breadcrumb-separator" aria-hidden="true">›</span>
+                <a href="shop.html"  class="breadcrumb-link">Shop</a>
+                <span class="breadcrumb-separator" aria-hidden="true">›</span>
+                <!-- Populated by page script once ShopSystem is ready -->
+                <span class="breadcrumb-current current-product-name" aria-current="page">Product</span>
+            </nav>
+        </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════
+         MAIN  –  all product content is injected by
+         ShopSystem.ProductDetail.init() and the page
+         script below. Static fallback text is minimal
+         on purpose; JS progressively enhances it.
+    ════════════════════════════════════════════════ -->
+    <main id="main-content">
+
+        <!-- Hero: populated by ProductDetail._render() -->
+        <section class="bg-hero-success" style="padding:60px 0;">
+            <!-- ShopSystem injects: badge, h1, divider, description -->
+        </section>
+
+        <!-- Product detail body -->
+        <section class="section">
+            <div class="container">
+                <div class="grid-2" style="gap:40px;align-items:start;">
+
+                    <!-- ── Product image ───────────────────────────── -->
+                    <div id="product-image-wrap"
+                         style="background:var(--col-linen);border-radius:8px;
+                                overflow:hidden;min-height:500px;
+                                display:flex;align-items:center;justify-content:center;">
+                        <!-- Shimmer while loading; JS swaps to real image -->
+                        <div id="product-image-shimmer"
+                             class="shimmer" style="width:100%;height:500px;" aria-hidden="true"></div>
+                        <img id="product-image"
+                             src="" alt=""
+                             style="display:none;width:100%;height:500px;object-fit:cover;"
+                             data-gallery-image>
+                    </div>
+
+                    <!-- ── Product info ────────────────────────────── -->
+                    <div id="product-info">
+                        <!-- Badge -->
+                        <div id="product-badge" style="margin-bottom:15px;display:none;">
+                            <!-- Populated by page script -->
+                        </div>
+
+                        <!-- Price -->
+                        <div id="product-price"
+                             class="shimmer shimmer-text"
+                             style="height:40px;width:160px;border-radius:6px;margin-bottom:10px;">
+                        </div>
+
+                        <!-- Description -->
+                        <div id="product-description" style="color:var(--col-grey);margin-bottom:16px;">
+                            <div class="shimmer shimmer-text"
+                                 style="height:16px;width:100%;border-radius:4px;margin-bottom:8px;"></div>
+                            <div class="shimmer shimmer-text"
+                                 style="height:16px;width:85%;border-radius:4px;"></div>
+                        </div>
+
+                        <!-- Artisan -->
+                        <p id="product-artisan"
+                           style="font-size:.95rem;color:var(--col-grey);margin-bottom:8px;">
+                            <!-- Populated by page script -->
+                        </p>
+
+                        <!-- Materials -->
+                        <div id="product-materials" style="margin-bottom:20px;"></div>
+
+                        <!-- Story / extended copy -->
+                        <div id="product-story"
+                             style="background:var(--col-linen);padding:20px;border-radius:8px;
+                                    margin-bottom:24px;display:none;">
+                            <h4 style="margin-bottom:8px;color:var(--col-copper);">Artisan Story</h4>
+                            <p id="product-story-text" style="color:var(--col-grey);font-size:.95rem;"></p>
+                        </div>
+
+                        <!-- Quantity + Add to cart -->
+                        <div style="margin-bottom:20px;">
+                            <label style="display:block;font-weight:600;margin-bottom:10px;"
+                                   for="product-quantity">Quantity</label>
+                            <div class="qty-stepper">
+                                <button id="qty-minus" aria-label="Decrease quantity">−</button>
+                                <input  id="product-quantity"
+                                        type="number" value="1" min="1" max="99"
+                                        aria-label="Quantity">
+                                <button id="qty-plus" aria-label="Increase quantity">+</button>
+                            </div>
+                        </div>
+
+                        <div style="display:flex;gap:12px;flex-wrap:wrap;">
+                            <button id="add-to-cart-btn"
+                                    class="btn btn-primary btn-lg"
+                                    style="flex:1;min-width:180px;">
+                                Add to Cart
+                            </button>
+                            <a href="shop.html" class="btn btn-outline btn-lg">Back to Shop</a>
+                        </div>
+
+                        <!-- Impact summary -->
+                        <div style="margin-top:30px;padding:20px;
+                                    border:1px solid var(--col-grey-light);border-radius:8px;">
+                            <h4 style="margin-bottom:12px;color:var(--col-indigo);">Your Purchase Impact</h4>
+                            <div style="display:flex;gap:20px;">
+                                <div style="text-align:center;flex:1;">
+                                    <div style="font-size:1.5rem;font-weight:700;color:var(--col-indigo);">70%</div>
+                                    <div style="font-size:.8rem;color:var(--col-grey);">To the artisan</div>
+                                </div>
+                                <div style="text-align:center;flex:1;">
+                                    <div style="font-size:1.5rem;font-weight:700;color:var(--col-copper);">30%</div>
+                                    <div style="font-size:.8rem;color:var(--col-grey);">Funds training</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- ── Related products ────────────────────────────── -->
+                <div style="margin-top:60px;">
+                    <h3 style="margin-bottom:30px;color:var(--col-indigo);">You May Also Like</h3>
+                    <div class="grid-3" data-dynamic="related-products"></div>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ═══════════════════════════════════════════════
+         FOOTER
+    ════════════════════════════════════════════════ -->
+    <!-- nz:footer -->
+<footer class="nz-footer">
+  <div class="nz-foot-grid">
+    <div class="nz-foot-brand">
+      <img src="images/brand/all_white.svg" alt="Nyuzi za Fursa" width="170" height="72">
+      <p>Connecting East Africa's textile artisans to the markets and networks that unlock dignified livelihoods.</p>
+      <address>Gikomba Hub, Nairobi, Kenya<br><a href="mailto:hello@nyuzizafursa.org">hello@nyuzizafursa.org</a></address>
+    </div>
+    <div>
+      <h2>Programmes</h2>
+      <ul>
+        <li><a href="programs.html">All programmes</a></li>
+        <li><a href="program-training.html">Technical training</a></li>
+        <li><a href="program-upcycling.html">Upcycling</a></li>
+        <li><a href="program-incubator.html">Business incubator</a></li>
+        <li><a href="apply.html">Apply</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Work with us</h2>
+      <ul>
+        <li><a href="employers.html">For employers</a></li>
+        <li><a href="partners.html">Partners</a></li>
+        <li><a href="alumni.html">Alumni</a></li>
+        <li><a href="shop.html">Shop</a></li>
+        <li><a href="donate.html">Donate</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Organisation</h2>
+      <ul>
+        <li><a href="about.html">About</a></li>
+        <li><a href="team.html">Team</a></li>
+        <li><a href="theory-of-change.html">Theory of change</a></li>
+        <li><a href="impact.html">Impact report</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="nz-foot-base">
+    <span>&copy; 2026 Nyuzi za Fursa. Registered NGO, Kenya.</span>
+    <a href="privacy.html">Privacy policy</a>
+  </div>
+</footer>
+<!-- /nz:footer -->
+
+    <!-- ═══════════════════════════════════════════════
+         FIXED UI
+    ════════════════════════════════════════════════ -->
+    <button id="back-to-top" aria-label="Back to top">↑</button>
+
+    <a href="#" id="whatsapp-fab"
+       class="fab fab-whatsapp"
+       target="_blank" rel="noopener noreferrer"
+       aria-label="Chat with us on WhatsApp"
+       title="Chat with Nyuzi za Fursa on WhatsApp">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="white" aria-hidden="true">
+            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/>
+        </svg>
+    </a>
+
+    <!-- ═══════════════════════════════════════════════
+         SCRIPTS
+    ════════════════════════════════════════════════ -->
+    <script src="js/app-init.js"             defer></script>
+    <script src="js/brand-integration.js"    defer></script>
+    <script src="js/api.js"                  defer></script>
+    <script src="js/script.js"               defer></script>
+    <script src="js/shop_integration.js"     defer></script>
+    <script src="js/shop_system_extensions.js" defer></script>
+
+    <script>
+    (() => {
+        'use strict';
+
+        // ── Back-to-top ──────────────────────────────────────────────────────
+        const backToTop = document.getElementById('back-to-top');
+        window.addEventListener('scroll', () => {
+            backToTop.classList.toggle('visible', window.scrollY > 300);
+        }, { passive: true });
+        backToTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+        // ── WhatsApp FAB ─────────────────────────────────────────────────────
+        document.addEventListener('ShopSystemReady', () => {
+            const phone = window.NyuziWhatsApp?.getPhoneNumber?.() ?? '254708245875';
+            const msg   = encodeURIComponent("Hi Nyuzi za Fursa! I'd like to learn more.");
+            document.getElementById('whatsapp-fab').href = `https://wa.me/${phone}?text=${msg}`;
+        });
+
+        // ── Product detail hydration ─────────────────────────────────────────
+        // ShopSystem.ProductDetail.init() handles:
+        //   • schema injection, hero section, qty stepper, add-to-cart, related products
+        //
+        // This script additionally populates the richer product detail fields
+        // (image, badge, price, artisan, materials, story) once ShopSystem is ready.
+
+        document.addEventListener('ShopSystemReady', () => {
+            const params    = new URLSearchParams(window.location.search);
+            const productId = params.get('id') ?? sessionStorage.getItem('current_product');
+            if (!productId) return;
+
+            const product = window.ShopSystem?.getProductById(productId);
+            if (!product) return;
+
+            // Breadcrumb
+            const crumb = document.querySelector('.current-product-name');
+            if (crumb) crumb.textContent = product.name;
+
+            // Image
+            const wrap    = document.getElementById('product-image-wrap');
+            const shimmer = document.getElementById('product-image-shimmer');
+            const img     = document.getElementById('product-image');
+            if (product.image && img) {
+                img.src = product.image;
+                img.alt = product.name;
+                img.onload = () => {
+                    shimmer?.remove();
+                    img.style.display = 'block';
+                };
+                img.onerror = () => {
+                    shimmer?.remove();
+                    if (wrap) {
+                        wrap.innerHTML = '<span style="font-size:6rem;opacity:.2;" aria-hidden="true">🧵</span>';
+                    }
+                };
+            } else {
+                shimmer?.remove();
+                if (wrap) wrap.innerHTML = '<span style="font-size:6rem;opacity:.2;" aria-hidden="true">🧵</span>';
+            }
+
+            // Badge
+            const badgeEl = document.getElementById('product-badge');
+            if (badgeEl && product.badge) {
+                const isUpcycled = product.badge.toLowerCase().includes('upcycled');
+                badgeEl.innerHTML =
+                    `<div class="badge badge-${isUpcycled ? 'success' : 'copper'}">${product.badge}</div>`;
+                badgeEl.style.display = 'block';
+            }
+
+            // Price (replace shimmer)
+            const priceEl = document.getElementById('product-price');
+            if (priceEl) {
+                priceEl.className  = '';
+                priceEl.style.cssText =
+                    'font-size:2rem;font-weight:700;color:var(--col-indigo);margin-bottom:10px;';
+                priceEl.textContent = `KES ${(product.price ?? 0).toLocaleString()}`;
+            }
+
+            // Description (replace shimmer)
+            const descEl = document.getElementById('product-description');
+            if (descEl) {
+                descEl.innerHTML  = '';
+                descEl.textContent = product.description ?? '';
+                descEl.style.marginBottom = '16px';
+            }
+
+            // Artisan
+            const artisanEl = document.getElementById('product-artisan');
+            if (artisanEl && product.artisan) {
+                artisanEl.innerHTML =
+                    `<strong>Artisan:</strong> ${product.artisan}`;
+            }
+
+            // Materials
+            const matsEl = document.getElementById('product-materials');
+            if (matsEl && product.materials?.length) {
+                matsEl.innerHTML = product.materials
+                    .map(m => `<span class="material-tag">${m}</span>`)
+                    .join('');
+            }
+
+            // Story
+            const storyWrap = document.getElementById('product-story');
+            const storyText = document.getElementById('product-story-text');
+            if (storyWrap && storyText && product.story) {
+                storyText.textContent = product.story;
+                storyWrap.style.display = 'block';
+            }
+
+            // Track in recently-viewed
+            window.ShopExtensions?.trackRecentlyViewed?.(productId);
+        });
+
+    })();
+    </script>
+
+<script src="js/nyuzi.js" defer></script>
+</body>
+</html>

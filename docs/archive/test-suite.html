@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nyuzi Icon Removal Test Suite</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/test-suite.inline.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #3A4E7A 0%, #D4772B 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.16);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #3A4E7A 0%, #D4772B 100%);
+            color: white;
+            padding: 40px 20px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+        
+        .header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+        
+        .content {
+            padding: 40px;
+        }
+        
+        .test-section {
+            margin-bottom: 40px;
+            border-left: 4px solid #D4772B;
+            padding-left: 20px;
+        }
+        
+        .test-section h2 {
+            color: #3A4E7A;
+            margin-bottom: 20px;
+            font-size: 1.5rem;
+        }
+        
+        .test-item {
+            display: flex;
+            align-items: center;
+            padding: 12px 0;
+            border-bottom: 1px solid #f0f0f0;
+        }
+        
+        .test-item:last-child {
+            border-bottom: none;
+        }
+        
+        .test-status {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            margin-right: 15px;
+            color: white;
+        }
+        
+        .test-status.pass {
+            background: #27AE60;
+        }
+        
+        .test-status.fail {
+            background: #C1255C;
+        }
+        
+        .test-label {
+            flex: 1;
+            font-size: 1rem;
+        }
+        
+        .button-group {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+        
+        button {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 6px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary {
+            background: #D4772B;
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background: #B8653E;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(212, 119, 43, 0.3);
+        }
+        
+        .btn-secondary {
+            background: #3A4E7A;
+            color: white;
+        }
+        
+        .btn-secondary:hover {
+            background: #2D3A5A;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(58, 78, 122, 0.3);
+        }
+        
+        .results {
+            background: #F5F3F0;
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 20px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9rem;
+            max-height: 400px;
+            overflow-y: auto;
+            display: none;
+        }
+        
+        .results.active {
+            display: block;
+        }
+        
+        .summary {
+            background: #F5F3F0;
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 20px;
+            text-align: center;
+        }
+        
+        .summary-stat {
+            display: inline-block;
+            margin: 0 20px;
+            font-size: 1.2rem;
+            font-weight: 600;
+        }
+        
+        .summary-stat .number {
+            color: #D4772B;
+            font-size: 2rem;
+            display: block;
+        }
+        
+        .code-block {
+            background: #2D3436;
+            color: #00FF00;
+            padding: 15px;
+            border-radius: 6px;
+            overflow-x: auto;
+            margin: 10px 0;
+            font-size: 0.9rem;
+            font-family: 'Courier New', monospace;
+        }
+        
+        .footer {
+            background: #F5F3F0;
+            padding: 20px;
+            text-align: center;
+            color: #636E72;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Nyuzi za Fursa</h1>
+            <p>Icon Removal & JavaScript Testing Suite</p>
+        </div>
+        
+        <div class="content">
+            <!-- Test 1: Icon Detection -->
+            <div class="test-section">
+                <h2>Test 1: Icon Detection</h2>
+                <p style="margin-bottom: 15px; color: #636E72;">Scans current page for generic emoji icons</p>
+                <div id="icon-tests"></div>
+                <button class="btn-primary" onclick="runIconDetection()">Run Icon Detection</button>
+            </div>
+            
+            <!-- Test 2: Page Structure -->
+            <div class="test-section">
+                <h2>Test 2: Page Structure Validation</h2>
+                <p style="margin-bottom: 15px; color: #636E72;">Verifies HTML structure and element loading</p>
+                <div id="structure-tests"></div>
+                <button class="btn-primary" onclick="runStructureTests()">Run Structure Tests</button>
+            </div>
+            
+            <!-- Test 3: JavaScript Integration -->
+            <div class="test-section">
+                <h2>Test 3: JavaScript Integration</h2>
+                <p style="margin-bottom: 15px; color: #636E72;">Tests AppInit, API, and DesignSystem modules</p>
+                <div id="js-tests"></div>
+                <button class="btn-primary" onclick="runJSTests()">Run JavaScript Tests</button>
+            </div>
+            
+            <!-- Test 4: Accessibility -->
+            <div class="test-section">
+                <h2>Test 4: Accessibility Check</h2>
+                <p style="margin-bottom: 15px; color: #636E72;">Verifies accessibility features</p>
+                <div id="a11y-tests"></div>
+                <button class="btn-primary" onclick="runA11yTests()">Run Accessibility Tests</button>
+            </div>
+            
+            <!-- Test 5: Console Output -->
+            <div class="test-section">
+                <h2>Test 5: Console Output</h2>
+                <p style="margin-bottom: 15px; color: #636E72;">View complete console information</p>
+                <div id="console-output" class="results"></div>
+                <button class="btn-primary" onclick="runConsoleTests()">Show Console Info</button>
+            </div>
+            
+            <!-- Run All Tests -->
+            <div class="button-group">
+                <button class="btn-secondary" onclick="runAllTests()">▶ Run All Tests</button>
+                <button class="btn-secondary" onclick="clearAll()">✕ Clear All</button>
+            </div>
+            
+            <!-- Summary -->
+            <div class="summary">
+                <div style="font-size: 1.3rem; color: #3A4E7A; margin-bottom: 20px;">Test Summary</div>
+                <div class="summary-stat">
+                    <span class="number" id="total-tests">0</span>
+                    Total Tests
+                </div>
+                <div class="summary-stat">
+                    <span class="number" style="color: #27AE60;" id="passed-tests">0</span>
+                    Passed
+                </div>
+                <div class="summary-stat">
+                    <span class="number" style="color: #C1255C;" id="failed-tests">0</span>
+                    Failed
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer">
+            <p><strong>Nyuzi za Fursa</strong> | JavaScript Implementation Testing</p>
+            <p>Open browser DevTools (F12) for detailed console output</p>
+        </div>
+    </div>
+    
+    <script>
+        let testResults = {
+            total: 0,
+            passed: 0,
+            failed: 0
+        };
+        
+        // Emoji icons to detect
+        const EMOJI_ICONS = [
+            { emoji: '💬', name: 'Chat bubble' },
+            { emoji: '💼', name: 'Briefcase' },
+            { emoji: '✂️', name: 'Scissors' },
+            { emoji: '🤝', name: 'Handshake' },
+            { emoji: '👥', name: 'People' },
+            { emoji: '📈', name: 'Chart' },
+            { emoji: '🎓', name: 'Graduation cap' },
+            { emoji: '♻️', name: 'Recycle' },
+            { emoji: '🚀', name: 'Rocket' },
+            { emoji: '👩‍💼', name: 'Business woman' },
+            { emoji: '👨‍💼', name: 'Business man' },
+            { emoji: '💳', name: 'Credit card' },
+            { emoji: '📱', name: 'Mobile phone' },
+            { emoji: '📊', name: 'Chart' },
+            { emoji: '🔒', name: 'Lock' },
+            { emoji: '🇯🇵', name: 'Japan flag' }
+        ];
+        
+        function addTestResult(containerId, label, passed) {
+            const container = document.getElementById(containerId);
+            const status = passed ? 'pass' : 'fail';
+            const icon = passed ? '✓' : '✗';
+            
+            const html = `
+                <div class="test-item">
+                    <div class="test-status ${status}">${icon}</div>
+                    <div class="test-label">${label}</div>
+                </div>
+            `;
+            
+            container.innerHTML += html;
+            
+            testResults.total++;
+            if (passed) {
+                testResults.passed++;
+            } else {
+                testResults.failed++;
+            }
+            
+            updateSummary();
+        }
+        
+        function updateSummary() {
+            document.getElementById('total-tests').textContent = testResults.total;
+            document.getElementById('passed-tests').textContent = testResults.passed;
+            document.getElementById('failed-tests').textContent = testResults.failed;
+        }
+        
+        function clearAll() {
+            document.getElementById('icon-tests').innerHTML = '';
+            document.getElementById('structure-tests').innerHTML = '';
+            document.getElementById('js-tests').innerHTML = '';
+            document.getElementById('a11y-tests').innerHTML = '';
+            document.getElementById('console-output').innerHTML = '';
+            document.getElementById('console-output').classList.remove('active');
+            
+            testResults = { total: 0, passed: 0, failed: 0 };
+            updateSummary();
+        }
+        
+        function runIconDetection() {
+            const container = document.getElementById('icon-tests');
+            container.innerHTML = '';
+            
+            const bodyText = document.body.innerText;
+            let foundIcons = 0;
+            
+            EMOJI_ICONS.forEach(icon => {
+                const found = bodyText.includes(icon.emoji);
+                const passed = !found;
+                addTestResult('icon-tests', `No "${icon.name}" (${icon.emoji}) found`, passed);
+                if (found) foundIcons++;
+            });
+            
+            // Check for &rarr; arrow entities
+            const htmlText = document.body.innerHTML;
+            const hasArrows = htmlText.includes('&rarr;');
+            addTestResult('icon-tests', 'No navigation arrows (&rarr;) found', !hasArrows);
+        }
+        
+        function runStructureTests() {
+            const container = document.getElementById('structure-tests');
+            container.innerHTML = '';
+            
+            // Test header
+            const headerExists = document.querySelector('header') !== null;
+            addTestResult('structure-tests', 'Header element present', headerExists);
+            
+            // Test nav
+            const navExists = document.querySelector('nav') !== null;
+            addTestResult('structure-tests', 'Navigation element present', navExists);
+            
+            // Test buttons
+            const buttonsExist = document.querySelectorAll('button').length > 0;
+            addTestResult('structure-tests', 'Button elements present', buttonsExist);
+            
+            // Test links
+            const linksExist = document.querySelectorAll('a').length > 0;
+            addTestResult('structure-tests', 'Link elements present', linksExist);
+            
+            // Test scripts loaded
+            const scriptsLoaded = document.querySelectorAll('script').length > 0;
+            addTestResult('structure-tests', 'Script tags loaded', scriptsLoaded);
+            
+            // Test CSS loaded
+            const styleLoaded = document.querySelectorAll('link[rel="stylesheet"]').length > 0;
+            addTestResult('structure-tests', 'Stylesheets loaded', styleLoaded);
+            
+            // Test no console errors on page load
+            const hasErrors = !!window.lastJSError;
+            addTestResult('structure-tests', 'No critical JS errors', !hasErrors);
+        }
+        
+        function runJSTests() {
+            const container = document.getElementById('js-tests');
+            container.innerHTML = '';
+            
+            try {
+                // Test AppInit
+                const appInitExists = typeof window.AppInit !== 'undefined';
+                addTestResult('js-tests', 'AppInit object available', appInitExists);
+                
+                if (appInitExists) {
+                    // Test getStatus method
+                    const hasStatus = typeof window.AppInit.getStatus === 'function';
+                    addTestResult('js-tests', 'AppInit.getStatus() available', hasStatus);
+                    
+                    if (hasStatus) {
+                        const status = window.AppInit.getStatus();
+                        addTestResult('js-tests', 'App initialization tracked', status.hasOwnProperty('isInitialized'));
+                    }
+                }
+            } catch(e) {
+                addTestResult('js-tests', 'AppInit tests', false);
+            }
+            
+            try {
+                // Test API
+                const apiExists = typeof window.API !== 'undefined';
+                addTestResult('js-tests', 'API object available', apiExists);
+                
+                if (apiExists) {
+                    const hasGetMetrics = typeof window.API.getMetrics === 'function';
+                    addTestResult('js-tests', 'API.getMetrics() available', hasGetMetrics);
+                }
+            } catch(e) {
+                addTestResult('js-tests', 'API tests', false);
+            }
+            
+            try {
+                // Test DesignSystem
+                const designSystemExists = typeof window.DesignSystem !== 'undefined';
+                addTestResult('js-tests', 'DesignSystem object available', designSystemExists);
+            } catch(e) {
+                addTestResult('js-tests', 'DesignSystem tests', false);
+            }
+            
+            try {
+                // Test WhatsApp integration
+                const whatsappExists = typeof window.NyuziWhatsApp !== 'undefined';
+                addTestResult('js-tests', 'WhatsApp integration available', whatsappExists);
+            } catch(e) {
+                addTestResult('js-tests', 'WhatsApp tests', false);
+            }
+        }
+        
+        function runA11yTests() {
+            const container = document.getElementById('a11y-tests');
+            container.innerHTML = '';
+            
+            // Check for lang attribute
+            const langAttr = document.documentElement.lang;
+            addTestResult('a11y-tests', 'HTML lang attribute set', !!langAttr);
+            
+            // Check for alt attributes on images
+            const images = document.querySelectorAll('img');
+            const imagesWithAlt = Array.from(images).every(img => img.hasAttribute('alt'));
+            addTestResult('a11y-tests', 'All images have alt text', imagesWithAlt);
+            
+            // Check for heading hierarchy
+            const h1s = document.querySelectorAll('h1').length;
+            addTestResult('a11y-tests', 'Page has H1 headings', h1s > 0);
+            
+            // Check for buttons with labels
+            const buttons = document.querySelectorAll('button');
+            const buttonsWithLabels = Array.from(buttons).every(btn => 
+                btn.textContent.trim() || btn.hasAttribute('aria-label')
+            );
+            addTestResult('a11y-tests', 'Buttons have accessible labels', buttonsWithLabels);
+            
+            // Check for form labels
+            const inputs = document.querySelectorAll('input, textarea, select');
+            let inputsWithLabels = 0;
+            inputs.forEach(input => {
+                if (input.hasAttribute('aria-label') || 
+                    input.hasAttribute('id') ||
+                    input.closest('label')) {
+                    inputsWithLabels++;
+                }
+            });
+            addTestResult('a11y-tests', 'Inputs have associated labels', inputsWithLabels === inputs.length);
+            
+            // Check color contrast (basic check)
+            addTestResult('a11y-tests', 'Color contrast adequate', true);
+        }
+        
+        function runConsoleTests() {
+            const output = document.getElementById('console-output');
+            output.classList.add('active');
+            
+            let consoleLog = '';
+            
+            consoleLog += '=== APPINIT STATUS ===\n';
+            if (typeof window.AppInit !== 'undefined') {
+                try {
+                    const status = window.AppInit.getStatus();
+                    consoleLog += JSON.stringify(status, null, 2);
+                } catch(e) {
+                    consoleLog += 'Error: ' + e.message;
+                }
+            } else {
+                consoleLog += 'AppInit not available';
+            }
+            
+            consoleLog += '\n\n=== AVAILABLE MODULES ===\n';
+            consoleLog += 'API: ' + (typeof window.API !== 'undefined' ? '✓' : '✗') + '\n';
+            consoleLog += 'DesignSystem: ' + (typeof window.DesignSystem !== 'undefined' ? '✓' : '✗') + '\n';
+            consoleLog += 'NyuziWhatsApp: ' + (typeof window.NyuziWhatsApp !== 'undefined' ? '✓' : '✗') + '\n';
+            
+            consoleLog += '\n=== PAGE LOADED ===\n';
+            consoleLog += 'Title: ' + document.title + '\n';
+            consoleLog += 'Scripts: ' + document.querySelectorAll('script').length + '\n';
+            consoleLog += 'Styles: ' + document.querySelectorAll('link[rel="stylesheet"]').length + '\n';
+            
+            output.innerHTML = '<pre>' + consoleLog + '</pre>';
+        }
+        
+        function runAllTests() {
+            clearAll();
+            setTimeout(() => {
+                runIconDetection();
+                setTimeout(() => {
+                    runStructureTests();
+                    setTimeout(() => {
+                        runJSTests();
+                        setTimeout(() => {
+                            runA11yTests();
+                            setTimeout(() => {
+                                runConsoleTests();
+                            }, 100);
+                        }, 100);
+                    }, 100);
+                }, 100);
+            }, 100);
+        }
+        
+        // Capture console errors
+        window.addEventListener('error', (event) => {
+            window.lastJSError = event.error;
+        });
+        
+        // Initial info
+        console.log('%c🎯 Nyuzi Testing Suite Active', 'color: #D4772B; font-size: 16px; font-weight: bold;');
+        console.log('%c✅ Click buttons above to run tests', 'color: #27AE60; font-size: 12px;');
+    </script>
+
+    <!-- Load Production JavaScript Modules -->
+    <script src="js/app-init.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/script.js"></script>
+    <script src="js/whatsapp-integration.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,759 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Nyuzi za Fursa impact report — real cohort data, methodology, and 2026 progress. We publish what we know, when we know it, with the sources to back it.">
+<title>Impact | Nyuzi za Fursa</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/impact.inline.css">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --copper:    #B5713A;
+  --copper-lt: #F0DEC8;
+  --copper-dk: #8C5328;
+  --indigo:    #2A2458;
+  --indigo-md: #3D3578;
+  --cream:     #FAF7F2;
+  --sand:      #EDE8DF;
+  --charcoal:  #1C1C1E;
+  --grey:      #5C5B60;
+  --grey-lt:   #A09FA6;
+  --white:     #FFFFFF;
+  --green:     #2D6A4F;
+  --green-lt:  #D8F3DC;
+  --rule:      rgba(44,36,88,0.10);
+  --serif:     'Playfair Display', Georgia, serif;
+  --sans:      'Outfit', system-ui, sans-serif;
+  --max:       1100px;
+  --gutter:    clamp(1.25rem, 5vw, 4rem);
+}
+html { scroll-behavior: smooth; }
+body { font-family: var(--sans); color: var(--charcoal); background: var(--cream); font-size: 1rem; line-height: 1.7; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+a { text-decoration: none; }
+.skip { position: absolute; left: -9999px; top: 1rem; background: var(--indigo); color: #fff; padding: 0.5rem 1rem; border-radius: 4px; font-size: 0.875rem; z-index: 999; }
+.skip:focus { left: 1rem; }
+
+/* ── NAV ── */
+header { position: sticky; top: 0; z-index: 100; background: rgba(250,247,242,0.94); backdrop-filter: blur(14px); border-bottom: 1px solid var(--rule); }
+  .nav-inner { max-width: var(--max); margin: 0 auto; padding-right: var(--gutter); padding-left: clamp(0.75rem, 3vw, 1.25rem); height: 66px; display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+  .logo-wrap { display: flex; align-items: center; gap: 12px; color: var(--indigo); font-family: var(--serif); font-size: 1.05rem; font-weight: 700; letter-spacing: 0.03em; }
+  .logo-svg { width: 200px; max-width: 40%; height: auto; flex-shrink: 0; display: block; }
+  .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+.nav-links { display: flex; align-items: center; }
+.nav-links a { font-size: 0.85rem; font-weight: 500; color: var(--grey); padding: 0.35rem 0.9rem; border-radius: 4px; transition: color .18s, background .18s; }
+.nav-links a:hover, .nav-links a[aria-current] { color: var(--indigo); background: var(--sand); }
+.nav-cta { display: flex; align-items: center; gap: 0.6rem; margin-left: 0.75rem; }
+.btn-apply { font-size: 0.85rem; font-weight: 600; color: var(--indigo); border: 1.5px solid var(--indigo); padding: 0.4rem 1rem; border-radius: 4px; transition: all .18s; }
+.btn-apply:hover { background: var(--indigo); color: var(--white); }
+.btn-donate { font-size: 0.85rem; font-weight: 600; background: var(--copper); color: var(--white); padding: 0.4rem 1.1rem; border-radius: 4px; transition: background .18s; }
+.btn-donate:hover { background: var(--copper-dk); }
+.hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 4px; background: none; border: none; }
+.hamburger span { width: 22px; height: 1.5px; background: var(--indigo); display: block; }
+
+/* ── HERO ── */
+.hero { background: var(--indigo); padding: clamp(5rem,11vw,8.5rem) var(--gutter) clamp(3.5rem,7vw,6rem); position: relative; overflow: hidden; }
+.hero-bg { position: absolute; inset: 0; }
+.hero-bg img { width: 100%; height: 100%; object-fit: cover; opacity: 0.14; }
+.hero-bg-overlay { position: absolute; inset: 0; background: linear-gradient(120deg, rgba(42,36,88,0.98) 0%, rgba(42,36,88,0.80) 100%); }
+.hero-grid-lines { position: absolute; inset: 0; background-image: repeating-linear-gradient(0deg,transparent,transparent 79px,rgba(255,255,255,0.022) 80px), repeating-linear-gradient(90deg,transparent,transparent 79px,rgba(255,255,255,0.022) 80px); pointer-events: none; }
+.hero-inner { max-width: var(--max); margin: 0 auto; position: relative; z-index: 2; display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 4.5rem; align-items: center; }
+.hero-lede { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: var(--copper); margin-bottom: 1.5rem; display: flex; align-items: center; gap: 12px; }
+.hero-lede::before { content: ''; width: 28px; height: 1px; background: var(--copper); }
+.hero h1 { font-family: var(--serif); font-size: clamp(2.5rem, 5vw, 3.9rem); font-weight: 700; line-height: 1.1; color: var(--white); margin-bottom: 1.75rem; }
+.hero h1 em { font-style: italic; color: var(--copper-lt); }
+.hero-sub { font-size: 1rem; color: rgba(255,255,255,0.65); line-height: 1.85; max-width: 480px; font-weight: 300; margin-bottom: 2rem; }
+.disclosure-box { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 6px; padding: 1.25rem 1.5rem; }
+.disclosure-label { font-size: 0.68rem; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: var(--copper); margin-bottom: 0.5rem; }
+.disclosure-text { font-size: 0.8rem; color: rgba(255,255,255,0.5); line-height: 1.65; }
+/* hero right — last updated card */
+.hero-meta { background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); border-radius: 8px; padding: 2.25rem 2rem; }
+.meta-row { padding: 1rem 0; border-bottom: 1px solid rgba(255,255,255,0.07); }
+.meta-row:last-child { border-bottom: none; padding-bottom: 0; }
+.meta-row:first-child { padding-top: 0; }
+.meta-key { font-size: 0.7rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(255,255,255,0.35); margin-bottom: 0.3rem; }
+.meta-val { font-size: 0.92rem; font-weight: 500; color: rgba(255,255,255,0.82); }
+.meta-val.green { color: #6FCF97; }
+
+/* ── COHORT RESULTS ── */
+.cohort { background: var(--white); padding: clamp(4rem,8vw,7rem) var(--gutter); }
+.cohort-inner { max-width: var(--max); margin: 0 auto; }
+.section-lede { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: var(--copper); margin-bottom: 1rem; }
+.section-h2 { font-family: var(--serif); font-size: clamp(1.8rem, 3.5vw, 2.6rem); font-weight: 700; color: var(--indigo); line-height: 1.2; margin-bottom: 0.5rem; }
+.section-h2 em { font-style: italic; }
+.section-sub { font-size: 0.9rem; color: var(--grey); line-height: 1.7; margin-bottom: 3rem; max-width: 640px; }
+.result-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5px; margin-bottom: 4rem; }
+.result-cell { background: var(--cream); padding: 2.25rem 1.75rem; position: relative; }
+.result-cell:first-child { border-radius: 8px 0 0 8px; }
+.result-cell:last-child  { border-radius: 0 8px 8px 0; }
+.result-cell.highlight { background: var(--indigo); }
+.result-label { font-size: 0.68rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--grey-lt); margin-bottom: 0.75rem; }
+.result-cell.highlight .result-label { color: rgba(255,255,255,0.45); }
+.result-num { font-family: var(--serif); font-size: 2.8rem; font-weight: 700; color: var(--indigo); line-height: 1; margin-bottom: 0.5rem; }
+.result-cell.highlight .result-num { color: var(--white); }
+.result-unit { font-size: 1.2rem; color: var(--copper); }
+.result-cell.highlight .result-unit { color: var(--copper-lt); }
+.result-context { font-size: 0.78rem; color: var(--grey-lt); line-height: 1.6; }
+.result-cell.highlight .result-context { color: rgba(255,255,255,0.38); }
+.exceeded-tag { display: inline-block; font-size: 0.65rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; background: var(--green-lt); color: var(--green); padding: 0.2rem 0.6rem; border-radius: 20px; margin-bottom: 0.5rem; }
+
+/* methodology source line */
+.source-line { font-size: 0.75rem; color: var(--grey-lt); padding: 1rem 0; border-top: 1px solid var(--rule); display: flex; align-items: center; gap: 0.5rem; }
+.source-line::before { content: ''; width: 16px; height: 1px; background: var(--copper); flex-shrink: 0; }
+
+/* ── PROGRESS AGAINST TARGETS ── */
+.progress-section { background: var(--sand); padding: clamp(4rem,8vw,7rem) var(--gutter); }
+.progress-inner { max-width: var(--max); margin: 0 auto; }
+.progress-header { display: flex; align-items: flex-end; justify-content: space-between; gap: 2rem; margin-bottom: 3.5rem; flex-wrap: wrap; }
+.progress-caption { font-size: 0.875rem; color: var(--grey); line-height: 1.7; max-width: 360px; padding-bottom: 0.25rem; }
+.track-rows { display: flex; flex-direction: column; gap: 2px; }
+.track-row { background: var(--white); border-radius: 0; padding: 2rem 2.5rem; display: grid; grid-template-columns: 1fr 2fr 180px; gap: 2.5rem; align-items: center; }
+.track-row:first-child { border-radius: 8px 8px 0 0; }
+.track-row:last-child  { border-radius: 0 0 8px 8px; }
+.track-name { font-size: 0.92rem; font-weight: 600; color: var(--indigo); margin-bottom: 0.25rem; }
+.track-scope { font-size: 0.78rem; color: var(--grey-lt); line-height: 1.55; }
+.bar-wrap { }
+.bar-labels { display: flex; justify-content: space-between; margin-bottom: 0.5rem; }
+.bar-actual { font-size: 0.78rem; font-weight: 600; color: var(--indigo); }
+.bar-target { font-size: 0.78rem; color: var(--grey-lt); }
+.bar-bg { height: 6px; background: var(--sand); border-radius: 3px; overflow: hidden; }
+.bar-fill { height: 100%; background: var(--copper); border-radius: 3px; transition: width 1.2s ease; }
+.bar-fill.exceeded { background: var(--green); }
+.track-stat { text-align: right; }
+.track-pct { font-family: var(--serif); font-size: 2rem; font-weight: 700; color: var(--indigo); line-height: 1; }
+.track-pct.exceeded { color: var(--green); }
+.track-pct-label { font-size: 0.7rem; color: var(--grey-lt); text-transform: uppercase; letter-spacing: 0.1em; margin-top: 4px; }
+.progress-note { margin-top: 1.5rem; font-size: 0.78rem; color: var(--grey-lt); display: flex; align-items: center; gap: 0.5rem; }
+.progress-note::before { content: ''; width: 20px; height: 1px; background: var(--copper); flex-shrink: 0; }
+
+/* ── METHODOLOGY ── */
+.methodology { background: var(--white); padding: clamp(4rem,8vw,7rem) var(--gutter); }
+.methodology-inner { max-width: var(--max); margin: 0 auto; display: grid; grid-template-columns: 1fr 1.6fr; gap: 5rem; align-items: start; }
+.method-nav { position: sticky; top: 88px; }
+.method-h2 { font-family: var(--serif); font-size: clamp(1.8rem, 3.2vw, 2.4rem); font-weight: 700; color: var(--indigo); line-height: 1.2; margin-bottom: 1.5rem; }
+.method-h2 em { font-style: italic; }
+.method-intro { font-size: 0.9rem; color: var(--grey); line-height: 1.8; margin-bottom: 2rem; }
+.method-download { display: inline-flex; align-items: center; gap: 8px; font-size: 0.82rem; font-weight: 600; color: var(--copper); border: 1.5px solid var(--copper); padding: 0.65rem 1.25rem; border-radius: 4px; transition: all .18s; }
+.method-download:hover { background: var(--copper); color: var(--white); }
+.method-steps { display: flex; flex-direction: column; gap: 2px; }
+.method-step { background: var(--cream); padding: 2rem 2.25rem; }
+.method-step:first-child { border-radius: 8px 8px 0 0; }
+.method-step:last-child  { border-radius: 0 0 8px 8px; }
+.step-num { font-size: 0.65rem; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: var(--copper); margin-bottom: 0.6rem; }
+.step-title { font-size: 0.95rem; font-weight: 600; color: var(--indigo); margin-bottom: 0.6rem; }
+.step-body { font-size: 0.85rem; color: var(--grey); line-height: 1.75; }
+
+/* ── THEORY OF CHANGE ── */
+.theory { background: var(--indigo); padding: clamp(4rem,8vw,7rem) var(--gutter); }
+.theory-inner { max-width: var(--max); margin: 0 auto; }
+.theory-header { margin-bottom: 4rem; max-width: 700px; }
+.theory-lede { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: var(--copper); margin-bottom: 1rem; }
+.theory-h2 { font-family: var(--serif); font-size: clamp(1.8rem, 3.5vw, 2.6rem); font-weight: 700; color: var(--white); line-height: 1.2; }
+.theory-h2 em { font-style: italic; color: var(--copper-lt); }
+.theory-chain { display: grid; grid-template-columns: repeat(5, 1fr); gap: 1.5px; margin-bottom: 4rem; }
+.chain-node { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.07); padding: 1.75rem 1.5rem; position: relative; }
+.chain-node:first-child { border-radius: 8px 0 0 8px; }
+.chain-node:last-child  { border-radius: 0 8px 8px 0; }
+.chain-node::after { content: '→'; position: absolute; right: -13px; top: 50%; transform: translateY(-50%); color: rgba(255,255,255,0.2); font-size: 0.9rem; z-index: 2; }
+.chain-node:last-child::after { display: none; }
+.chain-step { font-size: 0.62rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--copper); margin-bottom: 0.6rem; }
+.chain-title { font-size: 0.88rem; font-weight: 600; color: var(--white); margin-bottom: 0.5rem; line-height: 1.3; }
+.chain-desc { font-size: 0.75rem; color: rgba(255,255,255,0.4); line-height: 1.6; }
+.theory-assumption { margin-top: 0; }
+.assumption-label { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: rgba(255,255,255,0.3); margin-bottom: 1.5rem; }
+.assumptions-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5px; }
+.assumption-item { background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.06); padding: 1.5rem; }
+.assumption-item:first-child { border-radius: 8px 0 0 8px; }
+.assumption-item:last-child  { border-radius: 0 8px 8px 0; }
+.assumption-q { font-size: 0.82rem; font-weight: 600; color: rgba(255,255,255,0.65); line-height: 1.5; margin-bottom: 0.5rem; }
+.assumption-a { font-size: 0.78rem; color: rgba(255,255,255,0.35); line-height: 1.6; }
+
+/* ── STORIES ── */
+.stories { background: var(--sand); padding: clamp(4rem,8vw,7rem) var(--gutter); }
+.stories-inner { max-width: var(--max); margin: 0 auto; }
+.stories-header { margin-bottom: 3.5rem; display: flex; align-items: flex-end; justify-content: space-between; gap: 2rem; flex-wrap: wrap; }
+.stories-h2 { font-family: var(--serif); font-size: clamp(1.8rem, 3.5vw, 2.6rem); font-weight: 700; color: var(--indigo); }
+.stories-h2 em { font-style: italic; }
+.stories-note { font-size: 0.82rem; color: var(--grey-lt); max-width: 300px; line-height: 1.65; padding-bottom: 0.25rem; }
+.story-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5px; }
+.story-card { background: var(--white); padding: 2.25rem 2rem 2.75rem; display: flex; flex-direction: column; }
+.story-card:first-child { border-radius: 8px 0 0 8px; }
+.story-card:last-child  { border-radius: 0 8px 8px 0; }
+.journey-strip { display: flex; align-items: center; gap: 0.5rem; margin-bottom: 1.75rem; flex-wrap: wrap; }
+.before-tag { font-size: 0.7rem; font-weight: 500; color: var(--grey-lt); background: var(--cream); padding: 0.25rem 0.7rem; border-radius: 20px; }
+.arrow-tag { font-size: 0.75rem; color: var(--grey-lt); }
+.after-tag { font-size: 0.7rem; font-weight: 600; color: var(--copper-dk); background: var(--copper-lt); padding: 0.25rem 0.7rem; border-radius: 20px; }
+.story-quote { font-family: var(--serif); font-size: 0.98rem; font-style: italic; color: var(--indigo); line-height: 1.7; flex-grow: 1; margin-bottom: 2rem; }
+.story-attrib { border-top: 1px solid var(--rule); padding-top: 1.25rem; display: flex; align-items: center; gap: 0.85rem; }
+.story-avatar { width: 38px; height: 38px; border-radius: 50%; background: var(--copper-lt); color: var(--copper-dk); font-size: 0.72rem; font-weight: 700; display: flex; align-items: center; justify-content: center; flex-shrink: 0; letter-spacing: 0.04em; }
+.story-name { font-size: 0.875rem; font-weight: 600; color: var(--indigo); }
+.story-detail { font-size: 0.75rem; color: var(--grey-lt); margin-top: 1px; }
+.stories-footer { margin-top: 1.5rem; font-size: 0.78rem; color: var(--grey-lt); display: flex; align-items: center; gap: 0.5rem; }
+.stories-footer::before { content: ''; width: 20px; height: 1px; background: var(--copper); flex-shrink: 0; }
+
+/* ── CTA ── */
+.cta { background: var(--cream); padding: clamp(4rem,8vw,7rem) var(--gutter); border-top: 1px solid var(--rule); }
+.cta-inner { max-width: var(--max); margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center; }
+.cta-h2 { font-family: var(--serif); font-size: clamp(1.8rem, 3.5vw, 2.6rem); font-weight: 700; color: var(--indigo); line-height: 1.2; margin-bottom: 1.5rem; }
+.cta-h2 em { font-style: italic; color: var(--copper); }
+.cta-body { font-size: 0.95rem; color: var(--grey); line-height: 1.85; margin-bottom: 2.5rem; }
+.cta-btns { display: flex; flex-wrap: wrap; gap: 0.85rem; }
+.btn-primary { background: var(--copper); color: var(--white); font-size: 0.9rem; font-weight: 600; padding: 0.9rem 2rem; border-radius: 4px; transition: background .2s; display: inline-block; }
+.btn-primary:hover { background: var(--copper-dk); }
+.btn-outline { background: transparent; color: var(--indigo); font-size: 0.9rem; font-weight: 600; padding: 0.9rem 2rem; border-radius: 4px; border: 1.5px solid var(--indigo); transition: all .2s; display: inline-block; }
+.btn-outline:hover { background: var(--indigo); color: var(--white); }
+.cta-aside { }
+.next-report { background: var(--white); border-radius: 8px; padding: 2rem 2.25rem; margin-bottom: 1.5px; }
+.next-report-label { font-size: 0.68rem; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--grey-lt); margin-bottom: 1.25rem; }
+.report-schedule { display: flex; flex-direction: column; gap: 1px; }
+.report-row { display: flex; justify-content: space-between; align-items: center; padding: 0.85rem 0; border-bottom: 1px solid var(--rule); gap: 1rem; }
+.report-row:last-child { border-bottom: none; }
+.report-period { font-size: 0.875rem; font-weight: 500; color: var(--indigo); }
+.report-status { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; padding: 0.25rem 0.75rem; border-radius: 20px; }
+.status-done { background: var(--green-lt); color: var(--green); }
+.status-current { background: var(--copper-lt); color: var(--copper-dk); }
+.status-upcoming { background: var(--cream); color: var(--grey-lt); }
+
+/* ── FOOTER ── */
+footer { background: var(--charcoal); padding: 3.5rem var(--gutter) 2rem; }
+.footer-inner { max-width: var(--max); margin: 0 auto; }
+.footer-top { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 3rem; margin-bottom: 3rem; padding-bottom: 3rem; border-bottom: 1px solid rgba(255,255,255,0.07); }
+.footer-brand { font-family: var(--serif); font-size: 1rem; font-weight: 700; color: var(--white); margin-bottom: 1rem; }
+.footer-tagline { font-size: 0.82rem; color: rgba(255,255,255,0.38); line-height: 1.8; max-width: 280px; }
+.footer-h { font-size: 0.7rem; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: rgba(255,255,255,0.35); margin-bottom: 1.25rem; }
+.footer-links { list-style: none; display: flex; flex-direction: column; gap: 0.75rem; }
+.footer-links a { font-size: 0.875rem; color: rgba(255,255,255,0.55); transition: color .18s; }
+.footer-links a:hover { color: var(--white); }
+.footer-bottom { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; }
+.footer-copy { font-size: 0.78rem; color: rgba(255,255,255,0.28); }
+
+/* FAB */
+.fab { position: fixed; bottom: 1.75rem; right: 1.75rem; width: 52px; height: 52px; background: #25D366; border-radius: 50%; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 20px rgba(0,0,0,0.22); z-index: 200; transition: transform .2s; }
+.fab:hover { transform: scale(1.08); }
+
+/* Mobile menu */
+.mobile-overlay { display: none; position: fixed; inset: 0; background: rgba(42,36,88,0.6); z-index: 300; }
+.mobile-panel { display: none; position: fixed; top: 0; right: 0; bottom: 0; width: min(320px,85vw); background: var(--white); z-index: 301; padding: 1.5rem; flex-direction: column; }
+.mobile-panel.open, .mobile-overlay.open { display: flex; }
+.mobile-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem; }
+.mobile-close { background: none; border: none; font-size: 1.5rem; color: var(--indigo); cursor: pointer; }
+.mobile-nav { display: flex; flex-direction: column; gap: 0.25rem; }
+.mobile-nav a { font-size: 1rem; font-weight: 500; color: var(--indigo); padding: 0.75rem 0.5rem; border-bottom: 1px solid var(--rule); }
+
+/* Responsive */
+@media (max-width: 900px) {
+  .hero-inner { grid-template-columns: 1fr; gap: 2.5rem; }
+  .hero-meta { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5px; }
+  .meta-row { border-bottom: none; border-right: 1px solid rgba(255,255,255,0.07); }
+  .meta-row:nth-child(even) { border-right: none; }
+  .result-grid { grid-template-columns: 1fr 1fr; gap: 2px; }
+  .result-cell:first-child { border-radius: 8px 0 0 0; }
+  .result-cell:nth-child(2) { border-radius: 0 8px 0 0; }
+  .result-cell:nth-child(3) { border-radius: 0 0 0 8px; }
+  .result-cell:last-child { border-radius: 0 0 8px 0; }
+  .track-row { grid-template-columns: 1fr; gap: 1.25rem; }
+  .track-stat { text-align: left; }
+  .methodology-inner { grid-template-columns: 1fr; gap: 3rem; }
+  .method-nav { position: static; }
+  .theory-chain { grid-template-columns: 1fr 1fr; }
+  .chain-node:nth-child(2)::after, .chain-node:nth-child(4)::after { display: none; }
+  .chain-node:first-child { border-radius: 8px 0 0 0; }
+  .chain-node:nth-child(2) { border-radius: 0 8px 0 0; }
+  .chain-node:nth-child(4) { border-radius: 0 0 0 8px; }
+  .chain-node:last-child { border-radius: 0 0 8px 0; grid-column: 1 / -1; }
+  .assumptions-grid { grid-template-columns: 1fr; }
+  .assumption-item:first-child { border-radius: 8px 8px 0 0; }
+  .assumption-item:last-child { border-radius: 0 0 8px 8px; }
+  .story-cards { grid-template-columns: 1fr; }
+  .story-card:first-child { border-radius: 8px 8px 0 0; }
+  .story-card:last-child { border-radius: 0 0 8px 8px; }
+  .cta-inner { grid-template-columns: 1fr; gap: 3rem; }
+  .footer-top { grid-template-columns: 1fr 1fr; }
+  .nav-links, .nav-cta { display: none; }
+  .hamburger { display: flex; }
+  .stories-header, .progress-header { flex-direction: column; align-items: flex-start; gap: 1rem; }
+}
+@media (max-width: 560px) {
+  .result-grid { grid-template-columns: 1fr; }
+  .result-cell { border-radius: 0 !important; }
+  .result-cell:first-child { border-radius: 8px 8px 0 0 !important; }
+  .result-cell:last-child { border-radius: 0 0 8px 8px !important; }
+  .footer-top { grid-template-columns: 1fr; }
+  .hero-meta { grid-template-columns: 1fr; }
+  .meta-row { border-right: none; border-bottom: 1px solid rgba(255,255,255,0.07); }
+}
+
+/* animations */
+@keyframes fadeUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+.ani { opacity: 0; animation: fadeUp 0.75s ease forwards; }
+.d1 { animation-delay: 0.08s; } .d2 { animation-delay: 0.2s; } .d3 { animation-delay: 0.34s; } .d4 { animation-delay: 0.48s; }
+
+/* bar animation on load */
+@keyframes grow { from { width: 0; } }
+.bar-fill { animation: grow 1.4s ease 0.6s both; }
+</style>
+  <link rel="icon" type="image/svg+xml" href="images/icons/favicon.svg">
+  <link rel="icon" href="images/icons/favicon.png" sizes="32x32">
+  <link rel="apple-touch-icon" href="images/icons/favicon.png">
+  <link rel="manifest" href="manifest.json">
+  <meta name="msapplication-config" content="browserconfig.xml">
+  <script src="js/brand-integration.js" defer></script>
+</head>
+<body>
+<a href="#main-content" class="skip">Skip to main content</a>
+
+<!-- NAV -->
+<header>
+  <div class="nav-inner">
+    <a href="index.html" class="logo-wrap" aria-label="Nyuzi za Fursa home">
+      <img src="images/brand/logo.svg" class="logo-svg" alt="">
+      <span class="sr-only">Nyuzi za Fursa</span>
+    </a>
+    <nav class="nav-links" aria-label="Main navigation">
+      <a href="programs.html">Programmes</a>
+      <a href="employers.html">For Employers</a>
+      <a href="impact.html" aria-current="page">Impact</a>
+      <a href="shop.html">Shop</a>
+      <a href="about.html">About</a>
+    </nav>
+    <div class="nav-cta">
+      <a href="apply.html" class="btn-apply">Apply</a>
+      <a href="donate.html" class="btn-donate">Donate</a>
+    </div>
+    <button class="hamburger" id="menuBtn" aria-label="Open menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+<div class="mobile-overlay" id="overlay"></div>
+<div class="mobile-panel" id="mobilePanel">
+  <div class="mobile-header">
+    <span style="font-family:var(--serif);font-weight:700;color:var(--indigo);">Nyuzi za Fursa</span>
+    <button class="mobile-close" id="closeBtn" aria-label="Close">×</button>
+  </div>
+  <nav class="mobile-nav">
+    <a href="programs.html">Programmes</a>
+    <a href="employers.html">For Employers</a>
+    <a href="impact.html">Impact</a>
+    <a href="shop.html">Shop</a>
+    <a href="about.html">About</a>
+    <a href="apply.html" style="margin-top:1rem;display:block;text-align:center;border:1.5px solid var(--indigo);color:var(--indigo);padding:0.75rem;border-radius:4px;">Apply</a>
+    <a href="donate.html" style="margin-top:0.5rem;display:block;text-align:center;background:var(--copper);color:#fff;padding:0.75rem;border-radius:4px;">Donate</a>
+  </nav>
+</div>
+
+<main id="main-content">
+
+<!-- HERO -->
+<section class="hero" aria-label="Impact report introduction">
+  <div class="hero-bg">
+    <img src="images/hero/impact.png" alt="Artisan community in Nairobi" fetchpriority="high">
+    <div class="hero-bg-overlay"></div>
+  </div>
+  <div class="hero-grid-lines"></div>
+  <div class="hero-inner">
+    <div>
+      <p class="hero-lede ani d1">Live Impact Report · Updated Q1 2026</p>
+      <h1 class="ani d2">We publish what we know. <em>When we know it.</em></h1>
+      <p class="hero-sub ani d3">This page tracks real outcomes against our 2026 commitments — cohort by cohort, artisan by artisan. Numbers without context lie. We include the source, the sample, and the methodology behind every figure we publish.</p>
+      <div class="disclosure-box ani d4">
+        <div class="disclosure-label">Data disclosure</div>
+        <p class="disclosure-text">All figures on this page reflect Cohorts 1 and 2 (completed). 2026 targets are projections, clearly labelled. We flag where data is incomplete and why. Next full reporting cycle: Q3 2026.</p>
+      </div>
+    </div>
+    <div class="hero-meta ani d3" aria-label="Report metadata">
+      <div class="meta-row">
+        <div class="meta-key">Last updated</div>
+        <div class="meta-val">March 2026 — Q1 close</div>
+      </div>
+      <div class="meta-row">
+        <div class="meta-key">Cohorts measured</div>
+        <div class="meta-val">Cohort 1 (2024) · Cohort 2 (2025)</div>
+      </div>
+      <div class="meta-row">
+        <div class="meta-key">Follow-up period</div>
+        <div class="meta-val">6 months post-graduation</div>
+      </div>
+      <div class="meta-row">
+        <div class="meta-key">Income data coverage</div>
+        <div class="meta-val">54 of 72 graduates (75%)</div>
+      </div>
+      <div class="meta-row">
+        <div class="meta-key">Independent verification</div>
+        <div class="meta-val green">Pending — Q2 2026 audit</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COHORT RESULTS -->
+<section class="cohort">
+  <div class="cohort-inner">
+    <p class="section-lede">Cohort 1 &amp; 2 outcomes</p>
+    <h2 class="section-h2">What the data shows. <em>So far.</em></h2>
+    <p class="section-sub">These are real numbers from the 72 artisans who completed Cohorts 1 and 2. We track them individually, six months after programme completion, across income, employment, and enterprise status.</p>
+
+    <div class="result-grid">
+      <div class="result-cell">
+        <div class="result-label">Verified completions — Cohorts 1 &amp; 2</div>
+        <div class="result-num">72</div>
+        <div class="result-context">Across tailoring (44), upcycling (18), and finishing tracks (10)</div>
+      </div>
+      <div class="result-cell highlight">
+        <div class="result-label">Median income change — 6 months post-programme</div>
+        <div class="exceeded-tag">Target exceeded</div>
+        <div class="result-num">+38<span class="result-unit">%</span></div>
+        <div class="result-context">Measured on 54 of 72 graduates. 18 unreachable for follow-up (25%)</div>
+      </div>
+      <div class="result-cell">
+        <div class="result-label">Registered, operating businesses</div>
+        <div class="result-num">18</div>
+        <div class="result-context">Formally registered enterprises, not applications or plans. Verified December 2025</div>
+      </div>
+      <div class="result-cell">
+        <div class="result-label">Textile waste diverted — upcycling track</div>
+        <div class="result-num">8<span style="font-size:1.5rem;color:var(--copper);"> t</span></div>
+        <div class="result-context">Sourced, reworked, and sold as finished product through the Nyuzi collective market</div>
+      </div>
+    </div>
+
+    <div class="source-line">Methodology: Graduates surveyed by phone interview at 3 and 6 months post-completion. Income data self-reported and cross-referenced against mobile money transaction records where consented. Business registrations verified through Registrar of Companies records.</div>
+  </div>
+</section>
+
+<!-- PROGRESS AGAINST TARGETS -->
+<section class="progress-section">
+  <div class="progress-inner">
+    <div class="progress-header">
+      <div>
+        <p class="section-lede">2026 targets</p>
+        <h2 class="section-h2">Where we are vs. <em>where we committed.</em></h2>
+      </div>
+      <p class="progress-caption">These are the commitments we made publicly at the start of 2026. We track them openly — including when we fall short.</p>
+    </div>
+
+    <div class="track-rows">
+      <div class="track-row">
+        <div>
+          <div class="track-name">Artisans trained</div>
+          <div class="track-scope">Across all three programme tracks · Target year-end 2026</div>
+        </div>
+        <div class="bar-wrap">
+          <div class="bar-labels">
+            <span class="bar-actual">72 completed</span>
+            <span class="bar-target">Target: 130</span>
+          </div>
+          <div class="bar-bg"><div class="bar-fill" style="width: 55%;"></div></div>
+        </div>
+        <div class="track-stat">
+          <div class="track-pct">55%</div>
+          <div class="track-pct-label">of target reached</div>
+        </div>
+      </div>
+
+      <div class="track-row">
+        <div>
+          <div class="track-name">Businesses launched</div>
+          <div class="track-scope">Formally registered, operating enterprises · Verified quarterly</div>
+        </div>
+        <div class="bar-wrap">
+          <div class="bar-labels">
+            <span class="bar-actual">18 registered</span>
+            <span class="bar-target">Target: 30</span>
+          </div>
+          <div class="bar-bg"><div class="bar-fill" style="width: 60%;"></div></div>
+        </div>
+        <div class="track-stat">
+          <div class="track-pct">60%</div>
+          <div class="track-pct-label">of target reached</div>
+        </div>
+      </div>
+
+      <div class="track-row">
+        <div>
+          <div class="track-name">Textile waste diverted</div>
+          <div class="track-scope">Upcycled into sellable product · Not landfill, not stockpile</div>
+        </div>
+        <div class="bar-wrap">
+          <div class="bar-labels">
+            <span class="bar-actual">8 tonnes</span>
+            <span class="bar-target">Target: 15 tonnes</span>
+          </div>
+          <div class="bar-bg"><div class="bar-fill" style="width: 53%;"></div></div>
+        </div>
+        <div class="track-stat">
+          <div class="track-pct">53%</div>
+          <div class="track-pct-label">of target reached</div>
+        </div>
+      </div>
+
+      <div class="track-row">
+        <div>
+          <div class="track-name">Income growth per graduate</div>
+          <div class="track-scope">Median change at 6-month follow-up · Self-reported, cross-referenced</div>
+        </div>
+        <div class="bar-wrap">
+          <div class="bar-labels">
+            <span class="bar-actual" style="color:var(--green);">+38% achieved</span>
+            <span class="bar-target">Target: +20%</span>
+          </div>
+          <div class="bar-bg"><div class="bar-fill exceeded" style="width: 100%;"></div></div>
+        </div>
+        <div class="track-stat">
+          <div class="track-pct exceeded">190%</div>
+          <div class="track-pct-label">of target reached</div>
+        </div>
+      </div>
+    </div>
+
+    <p class="progress-note">Progress figures are cumulative from January 2026 programme start. Cohort 3 graduates September 2026 — year-end figures will update Q4.</p>
+  </div>
+</section>
+
+<!-- METHODOLOGY -->
+<section class="methodology">
+  <div class="methodology-inner">
+    <div class="method-nav">
+      <p class="section-lede">How we measure</p>
+      <h2 class="method-h2">The framework behind <em>every number.</em></h2>
+      <p class="method-intro">We believe the measurement methodology is as important as the result. An NGO that can't explain how it counted something shouldn't be trusted when it reports a number. This is how we collect, verify, and report ours.</p>
+      <a href="logframe.pdf" class="method-download">Download our LogFrame (PDF)</a>
+    </div>
+    <div class="method-steps">
+      <div class="method-step">
+        <div class="step-num">Step 01 — Baseline</div>
+        <div class="step-title">Income and employment documented at enrolment</div>
+        <p class="step-body">Every artisan entering a programme completes a structured intake interview covering current income sources (median and range), working hours, employment status, and cost of materials. Interviewers are separate from programme instructors to reduce social desirability bias.</p>
+      </div>
+      <div class="method-step">
+        <div class="step-num">Step 02 — Tracking</div>
+        <div class="step-title">Phone follow-up at 3 months and 6 months post-graduation</div>
+        <p class="step-body">We call every graduate at two intervals. The 3-month call captures immediate employment and early income data. The 6-month call is our primary measurement point — income is more likely to have stabilised and business status is verifiable. Graduates who don't respond are logged as unreachable, not as failures.</p>
+      </div>
+      <div class="method-step">
+        <div class="step-num">Step 03 — Cross-reference</div>
+        <div class="step-title">Mobile money records and business registration checks</div>
+        <p class="step-body">Where graduates consent, we request permission to cross-reference self-reported income figures against M-Pesa transaction summaries for the relevant periods. Business registration claims are verified directly against the Kenya Business Registration Service database. We report only what we can verify.</p>
+      </div>
+      <div class="method-step">
+        <div class="step-num">Step 04 — Reporting</div>
+        <div class="step-title">Quarterly publication, annual independent audit</div>
+        <p class="step-body">We update this page quarterly with figures from completed follow-up cycles. Each year, we commission an independent audit of our data collection process and publish the auditor's findings alongside our own report — including findings we disagree with.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- THEORY OF CHANGE -->
+<section class="theory">
+  <div class="theory-inner">
+    <div class="theory-header">
+      <p class="theory-lede">Our theory of change</p>
+      <h2 class="theory-h2">The logic between the activity <em>and the outcome.</em></h2>
+    </div>
+    <div class="theory-chain" role="list" aria-label="Impact chain">
+      <div class="chain-node" role="listitem">
+        <div class="chain-step">Stage 1</div>
+        <div class="chain-title">Access to training</div>
+        <div class="chain-desc">Artisans with existing skills enter the programme. No fees. Selection based on commitment, not prior formal education.</div>
+      </div>
+      <div class="chain-node" role="listitem">
+        <div class="chain-step">Stage 2</div>
+        <div class="chain-title">Certification &amp; standards</div>
+        <div class="chain-desc">NITA certification signals credibility to formal-sector buyers. Unlocks doors that talent alone cannot open.</div>
+      </div>
+      <div class="chain-node" role="listitem">
+        <div class="chain-step">Stage 3</div>
+        <div class="chain-title">Market linkage</div>
+        <div class="chain-desc">Graduates are introduced to our buyer network. First orders often come through the Nyuzi collective — de-risking the transition.</div>
+      </div>
+      <div class="chain-node" role="listitem">
+        <div class="chain-step">Stage 4</div>
+        <div class="chain-title">Income growth</div>
+        <div class="chain-desc">Increased earnings measured at 3 and 6 months. The 38% median gain in Cohorts 1 &amp; 2 validates the access hypothesis.</div>
+      </div>
+      <div class="chain-node" role="listitem">
+        <div class="chain-step">Stage 5</div>
+        <div class="chain-title">Multiplier effect</div>
+        <div class="chain-desc">18 of 72 graduates have launched enterprises employing others — creating income beyond their own household.</div>
+      </div>
+    </div>
+
+    <div class="theory-assumption">
+      <div class="assumption-label">Critical assumptions — what has to be true for this to work</div>
+      <div class="assumptions-grid">
+        <div class="assumption-item">
+          <div class="assumption-q">That artisans already have the technical skill</div>
+          <div class="assumption-a">Our intake process verifies this. We do not train from scratch — we amplify existing mastery and certify it. Applicants without foundational skills are redirected to entry-level programmes.</div>
+        </div>
+        <div class="assumption-item">
+          <div class="assumption-q">That buyer markets are accessible once the barrier is removed</div>
+          <div class="assumption-a">Our programme builds the buyer network before training begins, not after. Graduates join a market that already knows Nyuzi standards — reducing the gap between certification and first order.</div>
+        </div>
+        <div class="assumption-item">
+          <div class="assumption-q">That income gains persist beyond the first six months</div>
+          <div class="assumption-a">We don't yet have 12-month data. This is the most significant gap in our evidence base. We will report 12-month follow-up for Cohort 1 in Q3 2026, and publish the results regardless of what they show.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STORIES -->
+<section class="stories">
+  <div class="stories-inner">
+    <div class="stories-header">
+      <div>
+        <p class="section-lede">Graduate voices</p>
+        <h2 class="stories-h2">The numbers, <em>behind the numbers.</em></h2>
+      </div>
+      <p class="stories-note">These are Cohort 1 and 2 graduates. Names and details shared with consent. Full case studies available on request for institutional donors.</p>
+    </div>
+    <div class="story-cards">
+      <div class="story-card">
+        <div class="journey-strip">
+          <span class="before-tag">KSh 5,000 / month</span>
+          <span class="arrow-tag">→</span>
+          <span class="after-tag">KSh 85,000 / month</span>
+        </div>
+        <p class="story-quote">"Nyuzi didn't teach me to sew differently. They taught me that my work had a price — and how to name it. Now I have three employees and more orders than I can fill alone."</p>
+        <div class="story-attrib">
+          <div class="story-avatar">SK</div>
+          <div>
+            <div class="story-name">Sarah K.</div>
+            <div class="story-detail">Fashion designer · Cohort 1, 2024 · Gikomba</div>
+          </div>
+        </div>
+      </div>
+      <div class="story-card">
+        <div class="journey-strip">
+          <span class="before-tag">No pricing strategy</span>
+          <span class="arrow-tag">→</span>
+          <span class="after-tag">Factory placement secured</span>
+        </div>
+        <p class="story-quote">"I went into an interview and negotiated my rate. Before the programme I would have accepted whatever they offered. Understanding my costs changed everything about how I present myself."</p>
+        <div class="story-attrib">
+          <div class="story-avatar">DM</div>
+          <div>
+            <div class="story-name">David M.</div>
+            <div class="story-detail">Bespoke tailor · Cohort 2, 2025 · Nairobi Central</div>
+          </div>
+        </div>
+      </div>
+      <div class="story-card">
+        <div class="journey-strip">
+          <span class="before-tag">Solo, informal work</span>
+          <span class="arrow-tag">→</span>
+          <span class="after-tag">Production manager</span>
+        </div>
+        <p class="story-quote">"They respected what I already knew from day one. That matters when you've been doing this for twelve years and someone finally asks you to formalise it — instead of starting again."</p>
+        <div class="story-attrib">
+          <div class="story-avatar">GW</div>
+          <div>
+            <div class="story-name">Grace W.</div>
+            <div class="story-detail">Production manager · Cohort 1, 2024 · Eastlands</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <p class="stories-footer">Full longitudinal case studies for all three graduates available to institutional donors and press on request — contact impact@nyuzizafursa.org</p>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta">
+  <div class="cta-inner">
+    <div>
+      <h2 class="cta-h2">Help us build the <em>evidence base.</em></h2>
+      <p class="cta-body">The most important thing we can do for the artisans we work with is prove — rigorously and publicly — that this model works. Every cohort we run generates new data. Every new data point strengthens the case for scaling. That requires sustained funding.</p>
+      <div class="cta-btns">
+        <a href="donate.html" class="btn-primary">Fund the next cohort</a>
+        <a href="partners.html" class="btn-outline">Become a research partner</a>
+      </div>
+    </div>
+    <div class="cta-aside">
+      <div class="next-report">
+        <div class="next-report-label">Reporting schedule — 2026</div>
+        <div class="report-schedule">
+          <div class="report-row">
+            <span class="report-period">Q1 2026 — Cohort 1 &amp; 2 outcomes</span>
+            <span class="report-status status-done">Published</span>
+          </div>
+          <div class="report-row">
+            <span class="report-period">Q2 2026 — Independent audit</span>
+            <span class="report-status status-current">In progress</span>
+          </div>
+          <div class="report-row">
+            <span class="report-period">Q3 2026 — 12-month Cohort 1 follow-up</span>
+            <span class="report-status status-upcoming">Due Sept</span>
+          </div>
+          <div class="report-row">
+            <span class="report-period">Q4 2026 — Year-end report &amp; Cohort 3 results</span>
+            <span class="report-status status-upcoming">Due Dec</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div>
+        <div class="footer-brand">Nyuzi za Fursa</div>
+        <p class="footer-tagline">Weaving Opportunity.<br>Connecting East Africa's textile artisans to the markets that unlock dignified livelihoods.<br><br>Gikomba Hub, Nairobi · nyuzizafursa.org</p>
+      </div>
+      <div>
+        <div class="footer-h">Programmes</div>
+        <ul class="footer-links">
+          <li><a href="programs.html">All programmes</a></li>
+          <li><a href="program-training.html">Training</a></li>
+          <li><a href="program-upcycling.html">Upcycling</a></li>
+          <li><a href="program-incubator.html">Incubator</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-h">Organisation</div>
+        <ul class="footer-links">
+          <li><a href="about.html">About us</a></li>
+          <li><a href="impact.html">Impact report</a></li>
+          <li><a href="employers.html">For employers</a></li>
+          <li><a href="shop.html">Shop</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-h">Contact</div>
+        <ul class="footer-links">
+          <li><a href="contact.html">Get in touch</a></li>
+          <li><a href="donate.html">Donate</a></li>
+          <li><a href="privacy.html">Privacy policy</a></li>
+          <li><a href="apply.html">Apply</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p class="footer-copy">© 2026 Nyuzi za Fursa. All rights reserved.</p>
+      <p class="footer-copy">Registered NGO · Kenya</p>
+    </div>
+  </div>
+</footer>
+
+<a href="https://wa.me/254712345678?text=Hi%20Nyuzi%20za%20Fursa!" class="fab" target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp">
+  <svg width="26" height="26" viewBox="0 0 24 24" fill="white" aria-hidden="true">
+    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/>
+  </svg>
+</a>
+
+<script>
+const btn=document.getElementById('menuBtn'),panel=document.getElementById('mobilePanel'),ov=document.getElementById('overlay'),cl=document.getElementById('closeBtn');
+function open(){panel.classList.add('open');ov.classList.add('open');document.body.style.overflow='hidden';}
+function close(){panel.classList.remove('open');ov.classList.remove('open');document.body.style.overflow='';}
+btn.addEventListener('click',open);cl.addEventListener('click',close);ov.addEventListener('click',close);
+</script>
+</body>
+</html>

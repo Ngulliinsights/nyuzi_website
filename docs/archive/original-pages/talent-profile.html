@@ -1,0 +1,980 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Grace Wanjiru — NITA Level 3 certified artisan specialising in upcycling and denim rework. Available for placement via Nyuzi za Fursa.">
+  <title>Grace Wanjiru · Artisan Profile | Nyuzi za Fursa</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,600&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="css/talent-profile.inline.css">
+  <style>
+    /* ── Reset ─────────────────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --copper:       #B35C2A;
+      --copper-light: #E8A265;
+      --copper-pale:  #FAECE7;
+      --copper-dark:  #712B13;
+      --bark:         #2B1A0A;
+      --bark-mid:     #3D2810;
+      --bark-light:   #C4863A;
+      --cream:        #F5EDE1;
+      --cream-light:  #FBF7F2;
+      --ink:          #1A1108;
+      --ink-mid:      #4A3728;
+      --ink-light:    #8C7060;
+      --linen:        #F0EAE0;
+      --linen-mid:    #DDD0BF;
+      --green:        #3B6D11;
+      --green-pale:   #EAF3DE;
+      --green-mid:    #97C459;
+      --white:        #FFFFFF;
+      --border:       rgba(43,26,10,0.12);
+      --border-mid:   rgba(43,26,10,0.22);
+      --r-sm:  6px;
+      --r-md:  10px;
+      --r-lg:  16px;
+      --r-xl:  24px;
+      --sh-sm: 0 1px 4px rgba(43,26,10,0.06);
+      --sh-md: 0 4px 20px rgba(43,26,10,0.10);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--cream-light);
+      color: var(--ink);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    img { display: block; max-width: 100%; }
+    button { font-family: inherit; cursor: pointer; }
+    ul { list-style: none; }
+
+    .skip-link {
+      position: absolute; top: -100%; left: 1rem;
+      background: var(--bark); color: var(--cream);
+      padding: 8px 16px; border-radius: var(--r-sm);
+      font-size: 13px; z-index: 9999; transition: top .15s;
+    }
+    .skip-link:focus { top: 1rem; }
+
+    /* ── Header ─────────────────────────────────────────────────── */
+    .site-header {
+      position: sticky; top: 0; z-index: 200;
+      background: rgba(251,247,242,.94);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+    .header-inner {
+      max-width: 1160px; margin: 0 auto;
+      padding: 0 32px; height: 68px;
+      display: flex; align-items: center;
+      justify-content: space-between; gap: 24px;
+    }
+    .site-logo {
+      display: flex; align-items: center; gap: 10px;
+    }
+    .logo-mark {
+      width: 36px; height: 36px; background: var(--bark);
+      border-radius: var(--r-sm); display: flex;
+      align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .logo-mark svg { width: 20px; height: 20px; }
+    .logo-text {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 18px; font-weight: 600; color: var(--bark);
+      letter-spacing: .02em; line-height: 1.2;
+    }
+    .logo-sub {
+      font-size: 9px; font-weight: 400; letter-spacing: .15em;
+      text-transform: uppercase; color: var(--copper); display: block;
+    }
+    .site-nav {
+      display: flex; align-items: center; gap: 4px;
+    }
+    .site-nav a {
+      font-size: 13px; font-weight: 400; color: var(--ink-mid);
+      padding: 6px 12px; border-radius: var(--r-sm);
+      transition: color .15s, background .15s;
+    }
+    .site-nav a:hover { color: var(--ink); background: var(--linen); }
+    .nav-donate {
+      background: var(--bark) !important; color: var(--cream) !important;
+      border-radius: var(--r-md) !important; padding: 8px 18px !important;
+      font-weight: 500 !important;
+    }
+    .nav-donate:hover { background: var(--bark-mid) !important; }
+
+    /* hamburger */
+    .hamburger {
+      display: none; flex-direction: column; gap: 5px;
+      background: none; border: none; padding: 4px; cursor: pointer;
+    }
+    .hamburger span { width: 22px; height: 1.5px; background: var(--ink); display: block; }
+
+    /* mobile drawer */
+    .mobile-overlay {
+      display: none; position: fixed; inset: 0;
+      background: rgba(26,17,8,.5); z-index: 300;
+    }
+    .mobile-overlay.open { display: block; }
+    .mobile-panel {
+      display: none; position: fixed;
+      top: 0; right: 0; bottom: 0; width: min(300px,85vw);
+      background: var(--cream-light); z-index: 301;
+      padding: 24px; flex-direction: column; gap: 8px;
+    }
+    .mobile-panel.open { display: flex; }
+    .mobile-header {
+      display: flex; justify-content: space-between;
+      align-items: center; margin-bottom: 20px;
+    }
+    .mobile-close {
+      background: none; border: none; font-size: 22px;
+      color: var(--ink); cursor: pointer; line-height: 1;
+    }
+    .mobile-nav { display: flex; flex-direction: column; gap: 2px; }
+    .mobile-nav a {
+      font-size: 15px; color: var(--ink-mid);
+      padding: 10px 8px; border-bottom: 1px solid var(--border);
+      display: block;
+    }
+    .mobile-nav .m-donate {
+      margin-top: 12px; text-align: center; background: var(--bark);
+      color: var(--cream); padding: 12px; border-radius: var(--r-md);
+      font-weight: 500; border-bottom: none;
+    }
+
+    /* ── Breadcrumb ──────────────────────────────────────────────── */
+    .breadcrumb {
+      max-width: 1160px; margin: 0 auto;
+      padding: 14px 32px; display: flex;
+      align-items: center; gap: 8px;
+      font-size: 12px; color: var(--ink-light);
+    }
+    .breadcrumb a { color: var(--ink-light); transition: color .15s; }
+    .breadcrumb a:hover { color: var(--ink); }
+    .breadcrumb .sep { opacity: .5; }
+    .breadcrumb .current { color: var(--copper); font-weight: 500; }
+
+    /* ── Page wrapper ────────────────────────────────────────────── */
+    .page { max-width: 1160px; margin: 0 auto; padding: 0 32px 80px; }
+
+    /* ── Hero ────────────────────────────────────────────────────── */
+    .hero {
+      display: grid; grid-template-columns: 300px 1fr;
+      border: 1px solid var(--border); border-radius: var(--r-xl);
+      overflow: hidden; background: var(--white);
+      box-shadow: var(--sh-md); margin-bottom: 20px;
+    }
+
+    .hero-photo {
+      position: relative; background: var(--bark);
+      overflow: hidden; min-height: 480px;
+    }
+    .hero-photo img { width: 100%; height: 100%; object-fit: cover; object-position: top center; }
+    .photo-ph {
+      width: 100%; height: 100%; min-height: 480px;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center; gap: 12px;
+      background: linear-gradient(160deg, var(--bark) 0%, var(--bark-mid) 100%);
+    }
+    .photo-ph-initials {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 72px; font-weight: 600;
+      color: rgba(196,134,58,.3); line-height: 1;
+    }
+    .photo-ph-label {
+      font-size: 11px; letter-spacing: .1em; text-transform: uppercase;
+      color: rgba(245,237,225,.35);
+    }
+
+    .thread-bar {
+      position: absolute; top: 0; left: 0; right: 0; height: 5px;
+      background: linear-gradient(90deg, var(--bark-light) 0%, var(--copper-light) 45%, var(--copper) 70%, var(--bark-light) 100%);
+    }
+    .avail-pill {
+      position: absolute; bottom: 20px; left: 18px;
+      background: rgba(24,50,24,.9); color: #7EC87E;
+      border: 1px solid rgba(126,200,126,.4);
+      font-size: 11px; font-weight: 500; letter-spacing: .09em;
+      text-transform: uppercase; padding: 6px 14px;
+      border-radius: 20px; display: flex; align-items: center; gap: 6px;
+      backdrop-filter: blur(6px);
+    }
+    .avail-dot {
+      width: 7px; height: 7px; background: #7EC87E;
+      border-radius: 50%; animation: pulse 2s ease-in-out infinite;
+    }
+    @keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:.5;transform:scale(.7)} }
+
+    /* Hero content */
+    .hero-content {
+      padding: 36px 36px 32px;
+      display: flex; flex-direction: column;
+      justify-content: space-between; gap: 24px;
+    }
+    .hero-eyebrow {
+      font-size: 11px; font-weight: 500; letter-spacing: .14em;
+      text-transform: uppercase; color: var(--copper); margin-bottom: 10px;
+    }
+    .hero-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 52px; font-weight: 600; line-height: 1;
+      color: var(--ink); margin-bottom: 10px;
+    }
+    .hero-title {
+      font-size: 13px; font-weight: 500; letter-spacing: .08em;
+      color: var(--ink-light); text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+
+    /* Journey strip in hero */
+    .journey-strip {
+      display: flex; align-items: center; gap: 8px;
+      flex-wrap: wrap; margin-bottom: 16px;
+    }
+    .j-before {
+      font-size: 12px; color: var(--ink-light);
+      background: var(--linen); padding: 4px 12px;
+      border-radius: 20px;
+    }
+    .j-arrow { font-size: 13px; color: var(--copper-light); }
+    .j-after {
+      font-size: 12px; font-weight: 500; color: var(--copper-dark);
+      background: var(--copper-pale); padding: 4px 12px;
+      border-radius: 20px;
+    }
+
+    .hero-quote {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic; font-size: 19px; line-height: 1.55;
+      color: var(--ink-mid); border-left: 2px solid var(--copper);
+      padding-left: 18px; margin-bottom: 0;
+    }
+    .hero-meta {
+      display: flex; flex-wrap: wrap; gap: 16px;
+    }
+    .meta-item {
+      display: flex; align-items: center; gap: 7px;
+      font-size: 13px; color: var(--ink-light);
+    }
+    .meta-item svg {
+      width: 15px; height: 15px; stroke: var(--copper);
+      stroke-width: 1.8; fill: none; flex-shrink: 0;
+    }
+    .hero-actions { display: flex; gap: 10px; margin-top: 4px; }
+    .btn-primary {
+      flex: 1; background: var(--bark); color: var(--cream);
+      border: none; padding: 14px 22px; border-radius: var(--r-md);
+      font-size: 14px; font-weight: 500; letter-spacing: .02em;
+      display: flex; align-items: center; justify-content: center;
+      gap: 8px; transition: background .15s, transform .1s;
+    }
+    .btn-primary:hover { background: var(--bark-mid); }
+    .btn-primary:active { transform: scale(.98); }
+    .btn-outline {
+      padding: 14px 16px; border: 1px solid var(--border-mid);
+      background: transparent; border-radius: var(--r-md);
+      color: var(--ink-mid); display: flex; align-items: center;
+      justify-content: center; transition: border-color .15s, background .15s;
+    }
+    .btn-outline:hover { border-color: var(--copper); background: var(--copper-pale); }
+
+    /* ── Stats Strip ─────────────────────────────────────────────── */
+    .stats-strip {
+      display: grid; grid-template-columns: repeat(4, 1fr);
+      gap: 1px; background: var(--border);
+      border-radius: var(--r-lg); overflow: hidden;
+      border: 1px solid var(--border); margin-bottom: 20px;
+    }
+    .stat-cell { background: var(--white); padding: 20px; text-align: center; }
+    .stat-n {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 36px; font-weight: 600; color: var(--copper);
+      line-height: 1; display: block; margin-bottom: 4px;
+    }
+    .stat-l {
+      font-size: 11px; color: var(--ink-light);
+      letter-spacing: .04em; text-transform: uppercase;
+    }
+
+    /* ── Body grid ───────────────────────────────────────────────── */
+    .body-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 16px;
+    }
+
+    .card {
+      background: var(--white); border: 1px solid var(--border);
+      border-radius: var(--r-lg); padding: 24px; box-shadow: var(--sh-sm);
+    }
+    .card.full { grid-column: 1 / -1; }
+    .card.col3  { grid-column: 1 / -1; }
+
+    .card-label {
+      font-size: 10px; font-weight: 500; letter-spacing: .15em;
+      text-transform: uppercase; color: var(--ink-light);
+      margin-bottom: 18px; display: flex; align-items: center; gap: 8px;
+    }
+    .card-label::after {
+      content: ''; flex: 1; height: 1px; background: var(--border);
+    }
+
+    /* Bio */
+    .bio-text {
+      font-size: 14px; color: var(--ink-light); line-height: 1.85;
+    }
+    .bio-text p + p { margin-top: 1rem; }
+
+    /* Quick facts */
+    .qf-grid { display: flex; flex-direction: column; gap: 0; }
+    .qf-row {
+      display: flex; justify-content: space-between;
+      align-items: baseline; padding: 9px 0;
+      border-bottom: 1px solid var(--border); font-size: 13px;
+    }
+    .qf-row:last-child { border-bottom: none; padding-bottom: 0; }
+    .qf-row:first-child { padding-top: 0; }
+    .qf-key { color: var(--ink-light); }
+    .qf-val { font-weight: 500; color: var(--ink-mid); }
+    .qf-val.copper { color: var(--copper); }
+
+    /* Testimony */
+    .testimony-q {
+      font-family: 'Cormorant Garamond', serif; font-style: italic;
+      font-size: 18px; line-height: 1.6; color: var(--ink-mid); margin-bottom: 14px;
+    }
+    .testimony-attr {
+      font-size: 12px; color: var(--ink-light);
+      display: flex; align-items: center; gap: 8px;
+    }
+    .testimony-attr::before { content: ''; width: 20px; height: 1px; background: var(--copper); }
+
+    /* Skills */
+    .skills-flex { display: flex; flex-wrap: wrap; gap: 8px; }
+    .skill {
+      font-size: 12px; font-weight: 400; padding: 7px 14px;
+      border-radius: 20px; border: 1px solid var(--border-mid);
+      color: var(--ink-mid); background: var(--cream-light);
+      transition: background .15s, border-color .15s, color .15s;
+    }
+    .skill:hover { background: var(--copper-pale); border-color: var(--copper); color: var(--copper-dark); }
+    .skill.featured {
+      background: var(--copper-pale); border-color: rgba(179,92,42,.35);
+      color: var(--copper-dark); font-weight: 500;
+    }
+
+    /* Verification */
+    .verify-list { display: flex; flex-direction: column; gap: 0; }
+    .verify-item {
+      display: grid; grid-template-columns: 18px 1fr auto;
+      gap: 12px; align-items: start;
+      padding: 12px 0; border-bottom: 1px solid var(--border);
+    }
+    .verify-item:last-child { border-bottom: none; padding-bottom: 0; }
+    .verify-item:first-child { padding-top: 0; }
+    .verify-dot {
+      width: 8px; height: 8px; border-radius: 50%;
+      background: var(--green); margin-top: 4px; flex-shrink: 0;
+    }
+    .verify-dot.pending { background: var(--ink-light); }
+    .verify-body {}
+    .verify-title { font-size: 13px; font-weight: 500; color: var(--ink); margin-bottom: 3px; }
+    .verify-desc { font-size: 12px; color: var(--ink-light); line-height: 1.6; }
+    .verify-date { font-size: 11px; color: var(--ink-light); white-space: nowrap; padding-top: 2px; }
+
+    .verified-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--green-pale); color: var(--green);
+      border: 1px solid var(--green-mid); font-size: 11px;
+      font-weight: 500; letter-spacing: .07em; text-transform: uppercase;
+      padding: 8px 16px; border-radius: var(--r-md); margin-top: 18px;
+    }
+    .verified-badge svg { width: 14px; height: 14px; stroke: var(--green); stroke-width: 2; fill: none; }
+
+    /* Portfolio */
+    .portfolio-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    .port-item {
+      aspect-ratio: 4/3; border-radius: var(--r-md);
+      background: var(--linen); border: 1px solid var(--border);
+      display: flex; flex-direction: column; align-items: center;
+      justify-content: center; gap: 7px; overflow: hidden;
+      transition: border-color .15s, transform .15s; cursor: pointer;
+    }
+    .port-item:hover { border-color: var(--copper); transform: translateY(-2px); }
+    .port-item svg { width: 26px; height: 26px; stroke: var(--ink-light); stroke-width: 1.5; fill: none; }
+    .port-cap { font-size: 11px; color: var(--ink-light); }
+    .port-sub { font-size: 10px; color: var(--copper); font-weight: 500; letter-spacing: .04em; }
+    .port-note {
+      margin-top: 12px; font-size: 12px; color: var(--ink-light);
+      display: flex; align-items: center; gap: 8px;
+    }
+    .port-note::before { content: ''; width: 16px; height: 1px; background: var(--copper); flex-shrink: 0; }
+
+    /* CTA Banner */
+    .cta-banner {
+      background: var(--bark); border: 1px solid var(--bark-mid);
+      border-radius: var(--r-lg); padding: 28px 32px;
+      display: flex; align-items: center;
+      justify-content: space-between; gap: 24px; flex-wrap: wrap;
+    }
+    .cta-eyebrow {
+      font-size: 10px; font-weight: 500; letter-spacing: .16em;
+      text-transform: uppercase; color: var(--copper-light); margin-bottom: 8px;
+    }
+    .cta-headline {
+      font-family: 'Cormorant Garamond', serif; font-style: italic;
+      font-size: 22px; color: var(--cream); line-height: 1.3;
+    }
+    .btn-cta {
+      background: var(--copper); color: var(--cream);
+      border: none; padding: 14px 26px; border-radius: var(--r-md);
+      font-size: 14px; font-weight: 500; white-space: nowrap;
+      display: flex; align-items: center; gap: 8px;
+      transition: background .15s, transform .1s; cursor: pointer;
+    }
+    .btn-cta:hover { background: var(--copper-dark); }
+    .btn-cta:active { transform: scale(.98); }
+
+    /* ── More talent ─────────────────────────────────────────────── */
+    .more-talent { background: var(--linen); padding: 56px 32px; text-align: center; }
+    .more-talent-inner { max-width: 520px; margin: 0 auto; }
+    .more-lede {
+      font-size: 11px; font-weight: 500; letter-spacing: .14em;
+      text-transform: uppercase; color: var(--copper); margin-bottom: 10px;
+    }
+    .more-talent h2 {
+      font-family: 'Cormorant Garamond', serif; font-size: 32px;
+      font-weight: 600; color: var(--bark); margin-bottom: 12px;
+    }
+    .more-talent p { font-size: 15px; color: var(--ink-light); margin-bottom: 26px; }
+
+    /* ── Footer ──────────────────────────────────────────────────── */
+    .site-footer { background: var(--bark); color: var(--cream); padding: 56px 32px 32px; }
+    .footer-inner { max-width: 1160px; margin: 0 auto; }
+    .footer-grid {
+      display: grid; grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 40px; margin-bottom: 48px;
+    }
+    .footer-brand .logo-text { color: var(--cream); }
+    .footer-brand .logo-sub  { color: var(--copper-light); }
+    .footer-brand .logo-mark { background: rgba(255,255,255,.08); }
+    .footer-tagline {
+      font-family: 'Cormorant Garamond', serif; font-style: italic;
+      font-size: 15px; color: rgba(245,237,225,.5);
+      margin-top: 14px; line-height: 1.55;
+    }
+    .footer-col h5 {
+      font-size: 10px; font-weight: 500; letter-spacing: .14em;
+      text-transform: uppercase; color: var(--copper-light); margin-bottom: 16px;
+    }
+    .footer-col ul { display: flex; flex-direction: column; gap: 10px; }
+    .footer-col a { font-size: 13px; color: rgba(245,237,225,.55); transition: color .15s; }
+    .footer-col a:hover { color: var(--cream); }
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,.08); padding-top: 28px;
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 12px;
+    }
+    .footer-copy { font-size: 12px; color: rgba(245,237,225,.3); letter-spacing: .03em; }
+
+    /* ── WhatsApp FAB ────────────────────────────────────────────── */
+    .fab {
+      position: fixed; bottom: 28px; right: 28px;
+      width: 54px; height: 54px; background: #25D366;
+      border-radius: 50%; display: flex; align-items: center;
+      justify-content: center; z-index: 200;
+      box-shadow: 0 4px 16px rgba(37,211,102,.35);
+      transition: transform .2s, box-shadow .2s;
+    }
+    .fab:hover { transform: translateY(-3px) scale(1.05); box-shadow: 0 8px 24px rgba(37,211,102,.45); }
+    .fab svg { width: 26px; height: 26px; }
+
+    /* ── Animations ──────────────────────────────────────────────── */
+    @media (prefers-reduced-motion: no-preference) {
+      @keyframes fade-up {
+        from { opacity: 0; transform: translateY(16px); }
+        to   { opacity: 1; transform: translateY(0); }
+      }
+      .hero        { animation: fade-up .45s ease both; }
+      .stats-strip { animation: fade-up .45s .08s ease both; }
+      .body-grid .card:nth-child(1) { animation: fade-up .45s .14s ease both; }
+      .body-grid .card:nth-child(2) { animation: fade-up .45s .18s ease both; }
+      .body-grid .card:nth-child(3) { animation: fade-up .45s .22s ease both; }
+      .body-grid .card:nth-child(4) { animation: fade-up .45s .26s ease both; }
+      .body-grid .card:nth-child(5) { animation: fade-up .45s .30s ease both; }
+      .body-grid .card:nth-child(6) { animation: fade-up .45s .34s ease both; }
+      .body-grid .card:nth-child(7) { animation: fade-up .45s .38s ease both; }
+    }
+
+    /* ── Responsive ──────────────────────────────────────────────── */
+    @media (max-width: 960px) {
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 720px) {
+      .header-inner { padding: 0 20px; }
+      .site-nav { display: none; }
+      .hamburger { display: flex; }
+      .page { padding: 0 20px 60px; }
+      .breadcrumb { padding: 12px 20px; }
+      .hero { grid-template-columns: 1fr; }
+      .hero-photo { min-height: 260px; }
+      .photo-ph { min-height: 260px; }
+      .photo-ph-initials { font-size: 56px; }
+      .hero-content { padding: 24px; gap: 20px; }
+      .hero-name { font-size: 40px; }
+      .stats-strip { grid-template-columns: repeat(2, 1fr); }
+      .body-grid { grid-template-columns: 1fr; }
+      .portfolio-grid { grid-template-columns: 1fr 1fr; }
+      .cta-banner { flex-direction: column; align-items: flex-start; padding: 24px; }
+      .footer-grid { grid-template-columns: 1fr; gap: 28px; }
+      .footer-bottom { flex-direction: column; align-items: flex-start; }
+      .more-talent { padding: 40px 20px; }
+    }
+    @media (max-width: 420px) {
+      .stats-strip { grid-template-columns: 1fr 1fr; }
+      .portfolio-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <!-- ── Header ──────────────────────────────────────────────────── -->
+  <header class="site-header" role="banner">
+    <div class="header-inner">
+      <a href="index.html" class="site-logo" aria-label="Nyuzi za Fursa — home">
+        <div class="logo-mark" aria-hidden="true">
+          <svg viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M4 16L10 4L16 16" stroke="#C4863A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M6.5 11H13.5" stroke="#C4863A" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div>
+          <span class="logo-text">Nyuzi za Fursa</span>
+          <span class="logo-sub">Weaving Opportunity</span>
+        </div>
+      </a>
+
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="about.html">About</a>
+        <a href="impact.html">Impact</a>
+        <a href="programs.html">Programmes</a>
+        <a href="employers.html">Hire Talent</a>
+        <a href="shop.html">Shop</a>
+        <a href="donate.html" class="nav-donate">Donate</a>
+      </nav>
+
+      <button class="hamburger" id="menuBtn" aria-label="Open menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Mobile drawer -->
+  <div class="mobile-overlay" id="overlay" aria-hidden="true"></div>
+  <div class="mobile-panel" id="mobilePanel" role="dialog" aria-label="Navigation">
+    <div class="mobile-header">
+      <span class="logo-text">Nyuzi za Fursa</span>
+      <button class="mobile-close" id="closeBtn" aria-label="Close menu">×</button>
+    </div>
+    <nav class="mobile-nav">
+      <a href="about.html">About</a>
+      <a href="impact.html">Impact</a>
+      <a href="programs.html">Programmes</a>
+      <a href="employers.html">Hire Talent</a>
+      <a href="shop.html">Shop</a>
+      <a href="donate.html" class="m-donate">Donate</a>
+    </nav>
+  </div>
+
+  <!-- ── Main ────────────────────────────────────────────────────── -->
+  <main id="main-content">
+
+    <!-- Breadcrumb -->
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="index.html">Home</a>
+      <span class="sep" aria-hidden="true">›</span>
+      <a href="employers.html">Hire Talent</a>
+      <span class="sep" aria-hidden="true">›</span>
+      <span class="current" aria-current="page">Grace Wanjiru</span>
+    </nav>
+
+    <div class="page">
+
+      <!-- Hero card -->
+      <article class="hero" aria-label="Grace Wanjiru — artisan profile">
+
+        <div class="hero-photo" aria-hidden="true">
+          <div class="thread-bar"></div>
+          <!-- Replace with: <img src="images/team/grace.png" alt="Grace Wanjiru working at her sewing machine in Nairobi"> -->
+          <div class="photo-ph">
+            <span class="photo-ph-initials">GW</span>
+            <span class="photo-ph-label">Photo coming soon</span>
+          </div>
+          <span class="avail-pill" role="status" aria-label="Currently available for placement">
+            <span class="avail-dot" aria-hidden="true"></span>
+            Available now
+          </span>
+        </div>
+
+        <div class="hero-content">
+          <div>
+            <p class="hero-eyebrow">NITA Level 3 · Cohort 1 · Nairobi</p>
+            <h1 class="hero-name">Grace<br>Wanjiru</h1>
+            <p class="hero-title">Upcycling Specialist · Pattern Maker · Denim Technician</p>
+
+            <div class="journey-strip" aria-label="Career journey">
+              <span class="j-before">Solo informal work · Gikomba</span>
+              <span class="j-arrow" aria-hidden="true">→</span>
+              <span class="j-after">Nyuzi Cohort 1 · Production manager</span>
+            </div>
+
+            <blockquote class="hero-quote">
+              "Every discarded piece of denim holds the thread of something new."
+            </blockquote>
+          </div>
+
+          <div>
+            <div class="hero-meta" aria-label="Key details">
+              <span class="meta-item">
+                <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5A4.5 4.5 0 0 1 12.5 6C12.5 9.5 8 14.5 8 14.5S3.5 9.5 3.5 6A4.5 4.5 0 0 1 8 1.5Z"/><circle cx="8" cy="6" r="1.5"/></svg>
+                Eastlands, Nairobi
+              </span>
+              <span class="meta-item">
+                <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6"/><path d="M8 5v3.5l2.5 1.5"/></svg>
+                6 yrs (2 formal)
+              </span>
+              <span class="meta-item">
+                <svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="2" width="12" height="9" rx="1.5"/><path d="M5.5 14L8 12l2.5 2"/><path d="M5 6h6M5 8.5h4"/></svg>
+                NITA Certified
+              </span>
+            </div>
+
+            <div class="hero-actions">
+              <a href="contact.html?ref=grace-wanjiru" class="btn-primary">
+                <svg width="15" height="15" viewBox="0 0 15 15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 7.5h11M8.5 3l4.5 4.5-4.5 4.5"/></svg>
+                Request an interview
+              </a>
+              <button class="btn-outline" aria-label="Save Grace Wanjiru's profile">
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 2h10v12.5l-5-3-5 3V2Z"/></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Stats strip -->
+      <div class="stats-strip" role="list" aria-label="Profile at a glance">
+        <div class="stat-cell" role="listitem">
+          <span class="stat-n">94</span>
+          <span class="stat-l">Machine score / 100</span>
+        </div>
+        <div class="stat-cell" role="listitem">
+          <span class="stat-n">47</span>
+          <span class="stat-l">Items upcycled</span>
+        </div>
+        <div class="stat-cell" role="listitem">
+          <span class="stat-n">42%</span>
+          <span class="stat-l">Income increase (6 mo.)</span>
+        </div>
+        <div class="stat-cell" role="listitem">
+          <span class="stat-n">100%</span>
+          <span class="stat-l">Employer rating</span>
+        </div>
+      </div>
+
+      <!-- Body grid -->
+      <div class="body-grid">
+
+        <!-- Biography — full width -->
+        <div class="card full">
+          <p class="card-label">Background</p>
+          <div class="bio-text">
+            <p>Grace grew up in Eastlands and learned to sew from her mother, who ran a small alterations business near Gikomba market. By her early twenties she was working independently — taking in denim repairs, alterations, and custom orders — but earning inconsistently and without any formal recognition of her skills.</p>
+            <p>She joined Nyuzi za Fursa's inaugural cohort in 2024 after hearing about the programme through a fellow Gikomba trader. Her machine assessment on intake was already strong: she scored 78 on industrial lockstitch before any formal training. Over twelve weeks she specialised in upcycling and denim rework, achieving 94/100 on her final assessment and completing the business module with distinction.</p>
+            <p>Since graduating she has worked as production manager at a Nairobi-based upcycled fashion label, overseeing a three-person team and meeting export-quality finish standards under deadline pressure. She is now available for a full-time placement or a senior production role.</p>
+          </div>
+        </div>
+
+        <!-- Quick facts -->
+        <div class="card">
+          <p class="card-label">At a glance</p>
+          <div class="qf-grid">
+            <div class="qf-row">
+              <span class="qf-key">Certification</span>
+              <span class="qf-val copper">NITA Level 3</span>
+            </div>
+            <div class="qf-row">
+              <span class="qf-key">Track</span>
+              <span class="qf-val">Upcycling &amp; Design</span>
+            </div>
+            <div class="qf-row">
+              <span class="qf-key">Experience</span>
+              <span class="qf-val">6 yrs (incl. 2 formal)</span>
+            </div>
+            <div class="qf-row">
+              <span class="qf-key">Machine assessment</span>
+              <span class="qf-val">94 / 100</span>
+            </div>
+            <div class="qf-row">
+              <span class="qf-key">Cohort</span>
+              <span class="qf-val">Cohort 1 · 2024</span>
+            </div>
+            <div class="qf-row">
+              <span class="qf-key">Available from</span>
+              <span class="qf-val">Immediately</span>
+            </div>
+            <div class="qf-row">
+              <span class="qf-key">Placement fee</span>
+              <span class="qf-val">Free for employers</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Employer testimony -->
+        <div class="card">
+          <p class="card-label">Employer testimony</p>
+          <blockquote class="testimony-q">
+            "Grace's attention to stitching quality and her ability to interpret a brief without hand-holding set her apart. We'd hire her again without hesitation."
+          </blockquote>
+          <footer class="testimony-attr">Workshop Supervisor, Studio Kitu — Westlands</footer>
+        </div>
+
+        <!-- Skills -->
+        <div class="card">
+          <p class="card-label">Craft skills &amp; specialisations</p>
+          <div class="skills-flex" role="list" aria-label="Skills">
+            <span class="skill featured" role="listitem">Denim rework &amp; reconstruction</span>
+            <span class="skill featured" role="listitem">Pattern making &amp; grading</span>
+            <span class="skill featured" role="listitem">Industrial upcycling</span>
+            <span class="skill" role="listitem">Juki DDL-8700 · certified</span>
+            <span class="skill" role="listitem">Overlock machine</span>
+            <span class="skill" role="listitem">AATCC quality standards</span>
+            <span class="skill" role="listitem">Production costing</span>
+            <span class="skill" role="listitem">Team supervision</span>
+            <span class="skill" role="listitem">Material sourcing</span>
+            <span class="skill" role="listitem">Export finishing</span>
+          </div>
+        </div>
+
+        <!-- Verification — full width -->
+        <div class="card full">
+          <p class="card-label">Verified credentials</p>
+          <ul class="verify-list" aria-label="Credential verifications">
+            <li class="verify-item">
+              <div class="verify-dot" aria-label="Verified"></div>
+              <div class="verify-body">
+                <div class="verify-title">NITA Level 3 certification</div>
+                <p class="verify-desc">Certificate issued by Kenya's National Industrial Training Authority on programme completion. Certificate number: NITA/2024/GW-0047. Verifiable via NITA's public registry.</p>
+              </div>
+              <div class="verify-date">Nov 2024</div>
+            </li>
+            <li class="verify-item">
+              <div class="verify-dot" aria-label="Verified"></div>
+              <div class="verify-body">
+                <div class="verify-title">Industrial machine assessment — 94/100</div>
+                <p class="verify-desc">Timed assessment on Juki DDL-8700 and overlock machine under production conditions. Assessed by Peter Kiprop (Technical Adviser). Full assessment report available on request.</p>
+              </div>
+              <div class="verify-date">Oct 2024</div>
+            </li>
+            <li class="verify-item">
+              <div class="verify-dot" aria-label="Verified"></div>
+              <div class="verify-body">
+                <div class="verify-title">Programme completion — full 12 weeks</div>
+                <p class="verify-desc">Completed all three modules: technical training, business skills, and market linkage. Attendance record: 96%. Business module completed with distinction.</p>
+              </div>
+              <div class="verify-date">Nov 2024</div>
+            </li>
+            <li class="verify-item">
+              <div class="verify-dot" aria-label="Verified"></div>
+              <div class="verify-body">
+                <div class="verify-title">Background check cleared</div>
+                <p class="verify-desc">Conducted by independent third party with Grace's consent. Two character references — one from a prior Gikomba employer, one from a community organisation. Contact details available to hiring employers.</p>
+              </div>
+              <div class="verify-date">Sept 2024</div>
+            </li>
+            <li class="verify-item">
+              <div class="verify-dot pending" aria-label="Pending"></div>
+              <div class="verify-body">
+                <div class="verify-title">12-month income follow-up — pending</div>
+                <p class="verify-desc">We track graduate income at 3, 6, and 12 months. Grace's 6-month follow-up showed a 42% income increase against her programme intake baseline. 12-month data collection scheduled for November 2025.</p>
+              </div>
+              <div class="verify-date">Due Nov 2025</div>
+            </li>
+          </ul>
+          <div class="verified-badge" role="status" aria-label="Fully verified artisan">
+            <svg viewBox="0 0 14 14" aria-hidden="true"><path d="M7 1l1.5 2.5L11 4 9 6.5l.5 3L7 8.5 4.5 9.5 5 6.5 3 4l2.5-.5L7 1Z"/></svg>
+            Fully verified artisan
+          </div>
+        </div>
+
+        <!-- Portfolio -->
+        <div class="card full">
+          <p class="card-label">Portfolio — selected work</p>
+          <div class="portfolio-grid">
+            <div class="port-item" role="button" tabindex="0" aria-label="View denim jacket reconstruction">
+              <svg viewBox="0 0 26 26" aria-hidden="true"><path d="M9 3L3 8l3 2v12h14V10l3-2-6-5a3 3 0 0 1-5 0Z"/></svg>
+              <span class="port-cap">Upcycled denim</span>
+              <span class="port-sub">Jacket reconstruction</span>
+            </div>
+            <div class="port-item" role="button" tabindex="0" aria-label="View pattern work project">
+              <svg viewBox="0 0 26 26" aria-hidden="true"><circle cx="8" cy="8" r="2.5"/><circle cx="8" cy="18" r="2.5"/><path d="M10.5 8L20 18M10.5 18L15 13"/></svg>
+              <span class="port-cap">Pattern work</span>
+              <span class="port-sub">Custom dress construction</span>
+            </div>
+            <div class="port-item" role="button" tabindex="0" aria-label="View rework design project">
+              <svg viewBox="0 0 26 26" aria-hidden="true"><rect x="5" y="9" width="16" height="13" rx="2"/><path d="M9 9V7a4 4 0 0 1 8 0v2"/></svg>
+              <span class="port-cap">Rework design</span>
+              <span class="port-sub">Mixed textile piece</span>
+            </div>
+          </div>
+          <p class="port-note">Full portfolio and work samples available on request — <a href="mailto:employers@nyuzizafursa.org" style="color:var(--copper);text-decoration:underline;text-underline-offset:3px">employers@nyuzizafursa.org</a></p>
+        </div>
+
+        <!-- CTA Banner -->
+        <div class="card full" style="padding:0;background:transparent;border:none;box-shadow:none;">
+          <div class="cta-banner">
+            <div>
+              <p class="cta-eyebrow">Ready to hire?</p>
+              <p class="cta-headline">Every thread of opportunity starts<br>with a single conversation.</p>
+              <p style="font-size:12px;color:rgba(245,237,225,.5);margin-top:8px;">Placement is free. We typically respond within one business day.</p>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:10px;align-items:flex-start;flex-shrink:0;">
+              <a href="contact.html?ref=grace-wanjiru" class="btn-cta">
+                Request an interview
+                <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 7h12M8 3l5 4-5 4"/></svg>
+              </a>
+              <a href="mailto:employers@nyuzizafursa.org?subject=Enquiry%20-%20Grace%20Wanjiru" style="font-size:13px;color:rgba(245,237,225,.6);text-decoration:underline;text-underline-offset:3px;padding-left:2px;">Send an enquiry instead</a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+      <!-- /body-grid -->
+
+    </div>
+    <!-- /page -->
+
+    <!-- More talent -->
+    <section class="more-talent" aria-labelledby="more-heading">
+      <div class="more-talent-inner">
+        <p class="more-lede">Graduate directory</p>
+        <h2 id="more-heading">Looking for more talent?</h2>
+        <p>Browse our full directory of verified artisans — each one ready to contribute from day one. Placement is always free for employers.</p>
+        <a href="employers.html" class="btn-cta" style="display:inline-flex;background:var(--bark);">
+          View all artisans
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 7h12M8 3l5 4-5 4"/></svg>
+        </a>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ── Footer ──────────────────────────────────────────────────── -->
+  <footer class="site-footer" role="contentinfo">
+    <div class="footer-inner">
+      <div class="footer-grid">
+
+        <div class="footer-brand">
+          <a href="index.html" class="site-logo" aria-label="Nyuzi za Fursa — home">
+            <div class="logo-mark" aria-hidden="true">
+              <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <path d="M4 16L10 4L16 16" stroke="#C4863A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M6.5 11H13.5" stroke="#C4863A" stroke-width="1.8" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <div>
+              <span class="logo-text">Nyuzi za Fursa</span>
+              <span class="logo-sub">Weaving Opportunity</span>
+            </div>
+          </a>
+          <p class="footer-tagline">Threads of economic transformation,<br>woven in Kenya.<br><br>Gikomba Hub, Nairobi</p>
+        </div>
+
+        <div class="footer-col">
+          <h5>Programmes</h5>
+          <ul>
+            <li><a href="program-training.html">Apply for training</a></li>
+            <li><a href="program-incubator.html">Join the incubator</a></li>
+            <li><a href="program-upcycling.html">Upcycling programme</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h5>For employers</h5>
+          <ul>
+            <li><a href="employers.html">Find talent</a></li>
+            <li><a href="employers.html#post">Post a role</a></li>
+            <li><a href="contact.html">Contact us</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h5>Organisation</h5>
+          <ul>
+            <li><a href="about.html">About us</a></li>
+            <li><a href="impact.html">Impact report</a></li>
+            <li><a href="team.html">Our team</a></li>
+            <li><a href="privacy.html">Privacy policy</a></li>
+          </ul>
+        </div>
+
+      </div>
+
+      <div class="footer-bottom">
+        <p class="footer-copy">© 2026 Nyuzi za Fursa. All rights reserved.</p>
+        <p class="footer-copy">Registered NGO · Kenya · Nairobi</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- WhatsApp FAB -->
+  <a href="https://wa.me/254712345678?text=Hi%20Nyuzi%20za%20Fursa!%20I%27m%20interested%20in%20hiring%20Grace%20Wanjiru."
+     class="fab" target="_blank" rel="noopener noreferrer"
+     aria-label="Chat with us on WhatsApp about hiring Grace Wanjiru">
+    <svg viewBox="0 0 24 24" fill="white" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/>
+    </svg>
+  </a>
+
+  <script>
+    const menuBtn = document.getElementById('menuBtn');
+    const overlay = document.getElementById('overlay');
+    const panel   = document.getElementById('mobilePanel');
+    const closeBtn = document.getElementById('closeBtn');
+
+    function openMenu() {
+      panel.classList.add('open');
+      overlay.classList.add('open');
+      overlay.removeAttribute('aria-hidden');
+      menuBtn.setAttribute('aria-expanded', 'true');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeMenu() {
+      panel.classList.remove('open');
+      overlay.classList.remove('open');
+      overlay.setAttribute('aria-hidden', 'true');
+      menuBtn.setAttribute('aria-expanded', 'false');
+      document.body.style.overflow = '';
+    }
+
+    menuBtn.addEventListener('click', openMenu);
+    closeBtn.addEventListener('click', closeMenu);
+    overlay.addEventListener('click', closeMenu);
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeMenu(); });
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,746 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Nyuzi za Fursa Alumni Portal — Your thread never breaks. Access contracts, market opportunities, and your lifelong community.">
+  <title>Alumni Portal | Nyuzi za Fursa</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="css/alumni.inline.css">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --copper:    #B8732A;
+      --copper-lt: #E8C99A;
+      --copper-dk: #7A4A15;
+      --indigo:    #2D3580;
+      --indigo-lt: #E8EAFA;
+      --indigo-md: #4B56C0;
+      --sand:      #FAF6EF;
+      --sand-md:   #F0E8D8;
+      --charcoal:  #1E1E1E;
+      --grey:      #6B6B6B;
+      --grey-lt:   #D4D0C8;
+      --white:     #FFFFFF;
+      --success:   #2A7A4B;
+      --radius-sm: 6px;
+      --radius-md: 12px;
+      --radius-lg: 20px;
+      --font-display: 'Playfair Display', Georgia, serif;
+      --font-body:    'DM Sans', sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--font-body);
+      font-size: 16px;
+      color: var(--charcoal);
+      background: var(--sand);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .skip { position: absolute; left: -9999px; }
+    .skip:focus { left: 16px; top: 16px; z-index: 999; padding: 8px 16px; background: var(--copper); color: #fff; border-radius: var(--radius-sm); }
+
+    /* HEADER */
+    header {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(250,246,239,0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--sand-md);
+    }
+
+    .nav-inner {
+      max-width: 1160px; margin: 0 auto; padding: 0 24px;
+      height: 64px; display: flex; align-items: center; justify-content: space-between;
+    }
+
+    .logo-mark { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+
+    .logo-icon {
+      width: 36px; height: 36px; background: var(--copper);
+      border-radius: 8px; display: flex; align-items: center; justify-content: center;
+    }
+
+    .logo-wordmark { font-family: var(--font-display); font-size: 15px; font-weight: 600; color: var(--copper-dk); letter-spacing: 0.02em; line-height: 1.2; }
+    .logo-sub { font-family: var(--font-body); font-size: 9px; font-weight: 500; color: var(--grey); letter-spacing: 0.08em; text-transform: uppercase; display: block; }
+
+    nav { display: flex; align-items: center; gap: 8px; }
+    nav a { font-size: 14px; font-weight: 500; color: var(--grey); text-decoration: none; padding: 8px 14px; border-radius: var(--radius-sm); transition: color 0.2s, background 0.2s; }
+    nav a:hover { color: var(--charcoal); background: var(--sand-md); }
+
+    .btn-nav {
+      background: var(--copper) !important; color: #fff !important;
+      padding: 8px 20px !important; border-radius: 100px !important;
+      font-weight: 600 !important; font-size: 14px !important;
+      transition: background 0.2s, transform 0.1s !important;
+    }
+    .btn-nav:hover { background: var(--copper-dk) !important; transform: translateY(-1px); }
+
+    /* HERO */
+    .hero { background: var(--indigo); padding: 72px 24px 0; overflow: hidden; position: relative; }
+
+    .hero::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+      background-image:
+        repeating-linear-gradient(-30deg, transparent, transparent 60px, rgba(184,115,42,0.07) 60px, rgba(184,115,42,0.07) 61px),
+        repeating-linear-gradient(30deg, transparent, transparent 80px, rgba(255,255,255,0.03) 80px, rgba(255,255,255,0.03) 81px);
+      pointer-events: none;
+    }
+
+    .hero-inner { max-width: 1160px; margin: 0 auto; position: relative; z-index: 1; }
+
+    .hero-eyebrow {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(184,115,42,0.18); border: 1px solid rgba(184,115,42,0.35);
+      border-radius: 100px; padding: 5px 14px 5px 8px; margin-bottom: 28px;
+    }
+
+    .hero-eyebrow-dot {
+      width: 8px; height: 8px; border-radius: 50%; background: var(--copper-lt);
+      animation: pulse-dot 2s ease-in-out infinite;
+    }
+
+    @keyframes pulse-dot {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.6; transform: scale(0.8); }
+    }
+
+    .hero-eyebrow span { font-size: 12px; font-weight: 600; color: var(--copper-lt); letter-spacing: 0.06em; text-transform: uppercase; }
+
+    .hero-headline {
+      font-family: var(--font-display);
+      font-size: clamp(36px, 6vw, 64px);
+      font-weight: 700; color: #fff; line-height: 1.1;
+      max-width: 680px; margin-bottom: 20px;
+    }
+
+    .hero-headline em { font-style: italic; color: var(--copper-lt); }
+
+    .hero-sub {
+      font-size: clamp(15px, 2vw, 18px); color: rgba(255,255,255,0.72);
+      max-width: 500px; line-height: 1.65; margin-bottom: 40px; font-weight: 300;
+    }
+
+    .stats-strip {
+      display: flex; gap: 0;
+      border-top: 1px solid rgba(255,255,255,0.1); margin-top: 48px;
+    }
+
+    .stat-item {
+      flex: 1; padding: 24px 0 28px;
+      border-right: 1px solid rgba(255,255,255,0.1); text-align: center;
+    }
+    .stat-item:last-child { border-right: none; }
+
+    .stat-num { font-family: var(--font-display); font-size: 32px; font-weight: 700; color: var(--copper-lt); line-height: 1; margin-bottom: 4px; }
+    .stat-label { font-size: 12px; font-weight: 500; color: rgba(255,255,255,0.5); letter-spacing: 0.04em; text-transform: uppercase; }
+
+    /* MAIN GRID */
+    .main-grid {
+      max-width: 1160px; margin: 0 auto; padding: 64px 24px;
+      display: grid; grid-template-columns: 1fr 480px; gap: 80px; align-items: start;
+    }
+
+    /* LEFT COLUMN */
+    .section-tag {
+      font-size: 11px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase;
+      color: var(--copper); margin-bottom: 16px;
+      display: flex; align-items: center; gap: 8px;
+    }
+    .section-tag::before { content: ''; display: block; width: 24px; height: 2px; background: var(--copper); border-radius: 1px; }
+
+    .community-heading { font-family: var(--font-display); font-size: clamp(26px, 3vw, 36px); font-weight: 700; color: var(--charcoal); line-height: 1.25; margin-bottom: 16px; }
+    .community-sub { font-size: 16px; color: var(--grey); line-height: 1.7; max-width: 440px; margin-bottom: 40px; font-weight: 300; }
+
+    .benefits-list { display: flex; flex-direction: column; gap: 16px; margin-bottom: 40px; }
+
+    .benefit-card {
+      display: flex; align-items: flex-start; gap: 16px; padding: 20px;
+      background: #fff; border: 1px solid var(--sand-md); border-radius: var(--radius-md);
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .benefit-card:hover { border-color: var(--copper-lt); box-shadow: 0 4px 20px rgba(184,115,42,0.08); }
+
+    .benefit-icon { width: 44px; height: 44px; border-radius: 10px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .benefit-icon.copper { background: rgba(184,115,42,0.12); }
+    .benefit-icon.indigo { background: rgba(45,53,128,0.1); }
+    .benefit-icon.green  { background: rgba(42,122,75,0.1); }
+
+    .benefit-title { font-size: 15px; font-weight: 600; color: var(--charcoal); margin-bottom: 3px; }
+    .benefit-desc  { font-size: 13px; color: var(--grey); line-height: 1.5; }
+
+    .testimonial {
+      background: var(--indigo-lt); border-left: 3px solid var(--indigo-md);
+      border-radius: 0 var(--radius-md) var(--radius-md) 0; padding: 20px 24px;
+    }
+    .testimonial-quote { font-family: var(--font-display); font-size: 16px; font-style: italic; color: var(--indigo); line-height: 1.55; margin-bottom: 12px; }
+    .testimonial-attr  { display: flex; align-items: center; gap: 10px; }
+    .testimonial-avatar { width: 32px; height: 32px; border-radius: 50%; background: var(--indigo-md); display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 600; color: #fff; flex-shrink: 0; }
+    .testimonial-name   { font-size: 13px; font-weight: 600; color: var(--indigo); }
+    .testimonial-cohort { font-size: 12px; color: var(--grey); }
+
+    /* RIGHT COLUMN: Login */
+    .login-col { position: sticky; top: 88px; }
+
+    .login-card { background: #fff; border: 1px solid var(--sand-md); border-radius: var(--radius-lg); overflow: hidden; box-shadow: 0 8px 40px rgba(30,30,30,0.08); }
+
+    .login-header { background: var(--copper); padding: 28px 32px; position: relative; overflow: hidden; }
+    .login-header::after  { content: ''; position: absolute; top: -20px; right: -20px; width: 120px; height: 120px; border: 1px solid rgba(255,255,255,0.15); border-radius: 50%; }
+    .login-header::before { content: ''; position: absolute; bottom: -30px; right: 30px; width: 80px; height: 80px; border: 1px solid rgba(255,255,255,0.1); border-radius: 50%; }
+
+    .login-greeting { font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: rgba(255,255,255,0.65); margin-bottom: 6px; }
+    .login-title    { font-family: var(--font-display); font-size: 26px; font-weight: 700; color: #fff; line-height: 1.2; }
+
+    .login-body { padding: 32px; }
+
+    .form-group { margin-bottom: 20px; }
+
+    .form-label { display: block; font-size: 13px; font-weight: 600; color: var(--charcoal); margin-bottom: 7px; letter-spacing: 0.01em; }
+
+    .form-input {
+      width: 100%; padding: 12px 16px;
+      font-family: var(--font-body); font-size: 15px; color: var(--charcoal);
+      background: var(--sand); border: 1.5px solid var(--grey-lt);
+      border-radius: var(--radius-sm);
+      transition: border-color 0.2s, box-shadow 0.2s, background 0.2s; outline: none;
+    }
+    .form-input:focus { border-color: var(--copper); background: #fff; box-shadow: 0 0 0 4px rgba(184,115,42,0.12); }
+    .form-input::placeholder { color: var(--grey-lt); }
+
+    .form-row-footer { display: flex; align-items: center; justify-content: space-between; margin-bottom: 24px; }
+
+    .remember-label { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--grey); cursor: pointer; }
+    .remember-label input[type="checkbox"] { width: 16px; height: 16px; accent-color: var(--copper); }
+
+    .forgot-link { font-size: 13px; color: var(--copper); text-decoration: none; font-weight: 500; }
+    .forgot-link:hover { text-decoration: underline; }
+
+    .btn-primary {
+      width: 100%; padding: 14px; background: var(--copper); color: #fff;
+      border: none; border-radius: var(--radius-sm);
+      font-family: var(--font-body); font-size: 15px; font-weight: 600;
+      cursor: pointer; transition: background 0.2s, transform 0.1s; letter-spacing: 0.02em;
+    }
+    .btn-primary:hover { background: var(--copper-dk); transform: translateY(-1px); }
+    .btn-primary:active { transform: translateY(0); }
+
+    .login-divider { display: flex; align-items: center; gap: 12px; margin: 20px 0; }
+    .login-divider::before, .login-divider::after { content: ''; flex: 1; height: 1px; background: var(--sand-md); }
+    .login-divider span { font-size: 12px; color: var(--grey); font-weight: 500; }
+
+    .btn-whatsapp {
+      width: 100%; padding: 12px; background: #fff; color: #2A7A4B;
+      border: 1.5px solid #D1E8DB; border-radius: var(--radius-sm);
+      font-family: var(--font-body); font-size: 14px; font-weight: 600;
+      cursor: pointer; transition: background 0.2s, border-color 0.2s;
+      display: flex; align-items: center; justify-content: center; gap: 8px; text-decoration: none;
+    }
+    .btn-whatsapp:hover { background: #EAF5EF; border-color: #2A7A4B; }
+
+    .login-footer { padding: 16px 32px 24px; border-top: 1px solid var(--sand-md); text-align: center; }
+    .login-footer p { font-size: 13px; color: var(--grey); }
+    .login-footer a { color: var(--copper); text-decoration: none; font-weight: 500; }
+    .login-footer a:hover { text-decoration: underline; }
+
+    .trust-row { display: flex; align-items: center; justify-content: center; gap: 16px; padding: 12px 24px; background: var(--sand); }
+    .trust-item { display: flex; align-items: center; gap: 5px; font-size: 11px; color: var(--grey); font-weight: 500; }
+
+    /* ALUMNI WALL */
+    .alumni-wall { background: #fff; border-top: 1px solid var(--sand-md); border-bottom: 1px solid var(--sand-md); padding: 48px 24px; }
+    .alumni-inner { max-width: 1160px; margin: 0 auto; }
+
+    .wall-header { display: flex; align-items: flex-end; justify-content: space-between; margin-bottom: 32px; }
+    .wall-heading { font-family: var(--font-display); font-size: 22px; font-weight: 700; color: var(--charcoal); }
+    .wall-sub     { font-size: 14px; color: var(--grey); margin-top: 4px; }
+    .wall-tag     { font-size: 12px; font-weight: 600; color: var(--success); background: rgba(42,122,75,0.1); border-radius: 100px; padding: 4px 12px; }
+
+    .avatar-grid { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+
+    .avatar-chip {
+      display: flex; align-items: center; gap: 8px;
+      background: var(--sand); border: 1px solid var(--sand-md);
+      border-radius: 100px; padding: 6px 14px 6px 6px;
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .avatar-chip:hover { border-color: var(--copper-lt); background: #fff; }
+
+    .avatar-circle { width: 30px; height: 30px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700; color: #fff; flex-shrink: 0; }
+    .avatar-name   { font-size: 13px; font-weight: 600; color: var(--charcoal); }
+    .avatar-role   { font-size: 11px; color: var(--grey); }
+    .avatar-more   { font-size: 13px; font-weight: 600; color: var(--copper); padding: 6px 14px; background: rgba(184,115,42,0.07); border: 1px solid var(--copper-lt); border-radius: 100px; }
+
+    /* FOOTER */
+    footer { background: #1A1A1A; color: rgba(255,255,255,0.6); padding: 56px 24px; }
+    .footer-inner { max-width: 1160px; margin: 0 auto; }
+
+    .footer-top { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 48px; margin-bottom: 48px; }
+
+    .footer-logo { display: flex; align-items: center; gap: 10px; margin-bottom: 16px; }
+    .footer-logo-icon { width: 32px; height: 32px; background: var(--copper); border-radius: 6px; display: flex; align-items: center; justify-content: center; }
+    .footer-name    { font-family: var(--font-display); font-size: 16px; font-weight: 600; color: var(--copper-lt); }
+    .footer-tagline { font-size: 14px; line-height: 1.6; color: rgba(255,255,255,0.4); max-width: 220px; }
+
+    .footer-col h5 { font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--copper-lt); margin-bottom: 16px; }
+    .footer-col ul { list-style: none; }
+    .footer-col li { margin-bottom: 10px; }
+    .footer-col a  { font-size: 14px; color: rgba(255,255,255,0.5); text-decoration: none; transition: color 0.2s; }
+    .footer-col a:hover { color: #fff; }
+
+    .footer-bottom { border-top: 1px solid rgba(255,255,255,0.08); padding-top: 24px; display: flex; align-items: center; justify-content: space-between; }
+    .footer-legal  { font-size: 13px; }
+
+    /* MODAL */
+    .modal-backdrop { position: fixed; inset: 0; background: rgba(30,30,30,0.5); z-index: 200; display: none; align-items: center; justify-content: center; padding: 24px; }
+    .modal-backdrop.open { display: flex; }
+
+    .modal { background: #fff; border-radius: var(--radius-lg); padding: 36px; max-width: 420px; width: 100%; box-shadow: 0 24px 80px rgba(0,0,0,0.2); position: relative; }
+
+    .modal-close { position: absolute; top: 16px; right: 16px; background: var(--sand); border: none; border-radius: 50%; width: 32px; height: 32px; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 16px; color: var(--grey); transition: background 0.2s; }
+    .modal-close:hover { background: var(--sand-md); }
+
+    .modal-icon { width: 52px; height: 52px; background: rgba(184,115,42,0.12); border-radius: 12px; display: flex; align-items: center; justify-content: center; margin-bottom: 20px; }
+    .modal h3 { font-family: var(--font-display); font-size: 22px; font-weight: 700; margin-bottom: 8px; color: var(--charcoal); }
+    .modal p  { font-size: 14px; color: var(--grey); line-height: 1.6; margin-bottom: 24px; }
+
+    /* ANIMATIONS */
+    @keyframes fade-up {
+      from { opacity: 0; transform: translateY(16px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .hero-inner > * { animation: fade-up 0.6s ease both; }
+    .hero-eyebrow  { animation-delay: 0s; }
+    .hero-headline { animation-delay: 0.1s; }
+    .hero-sub      { animation-delay: 0.2s; }
+    .stats-strip   { animation-delay: 0.3s; }
+
+    /* RESPONSIVE */
+    @media (max-width: 960px) {
+      .main-grid { grid-template-columns: 1fr; gap: 48px; padding: 48px 20px; }
+      .login-col { position: static; }
+      .footer-top { grid-template-columns: 1fr 1fr; gap: 32px; }
+      .footer-brand { grid-column: 1 / -1; }
+    }
+    @media (max-width: 640px) {
+      .stats-strip { flex-wrap: wrap; }
+      .stat-item { flex: 1 1 calc(50% - 1px); border-right: none; border-bottom: 1px solid rgba(255,255,255,0.1); }
+      .stat-item:nth-child(odd) { border-right: 1px solid rgba(255,255,255,0.1); }
+      .wall-header { flex-direction: column; align-items: flex-start; gap: 12px; }
+      .footer-top { grid-template-columns: 1fr; }
+      .footer-bottom { flex-direction: column; gap: 8px; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+<a href="#main-content" class="skip">Skip to main content</a>
+
+<!-- HEADER -->
+<header>
+  <div class="nav-inner">
+    <a href="index.html" class="logo-mark" aria-label="Nyuzi za Fursa Home">
+      <div class="logo-icon" aria-hidden="true">
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+          <path d="M10 2C10 2 4 5 4 10C4 14 7 17 10 18C13 17 16 14 16 10C16 5 10 2 10 2Z" fill="none" stroke="white" stroke-width="1.4" stroke-linejoin="round"/>
+          <path d="M10 2C10 2 10 7 10 10C10 13.5 10 18 10 18" stroke="white" stroke-width="1.4" stroke-linecap="round"/>
+          <path d="M4.5 9.5C4.5 9.5 7 8 10 8C13 8 15.5 9.5 15.5 9.5" stroke="white" stroke-width="1.2" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div>
+        <span class="logo-wordmark">Nyuzi za Fursa</span>
+        <span class="logo-sub">Alumni Portal</span>
+      </div>
+    </a>
+    <nav aria-label="Main navigation">
+      <a href="programs.html">Programs</a>
+      <a href="impact.html">Impact</a>
+      <a href="employers.html">Employers</a>
+      <a href="about.html">About</a>
+      <a href="donate.html" class="btn-nav">Donate</a>
+    </nav>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero" aria-labelledby="hero-heading">
+  <div class="hero-inner">
+    <div class="hero-eyebrow" role="status" aria-live="polite">
+      <span class="hero-eyebrow-dot" aria-hidden="true"></span>
+      <span>438 Alumni Active This Month</span>
+    </div>
+
+    <h1 class="hero-headline" id="hero-heading">
+      Your thread<br>never<br><em>breaks.</em>
+    </h1>
+
+    <p class="hero-sub">
+      You didn't just graduate — you became part of something permanent.
+      Everything you need to keep building is on the other side of this door.
+    </p>
+
+    <div class="stats-strip" role="list" aria-label="Alumni community statistics">
+      <div class="stat-item" role="listitem">
+        <div class="stat-num">1,240+</div>
+        <div class="stat-label">Graduates</div>
+      </div>
+      <div class="stat-item" role="listitem">
+        <div class="stat-num">87%</div>
+        <div class="stat-label">Employed or trading</div>
+      </div>
+      <div class="stat-item" role="listitem">
+        <div class="stat-num">KES 2.4M</div>
+        <div class="stat-label">Contracts facilitated</div>
+      </div>
+      <div class="stat-item" role="listitem">
+        <div class="stat-num">6</div>
+        <div class="stat-label">Counties represented</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MAIN -->
+<main id="main-content">
+  <div class="main-grid">
+
+    <!-- LEFT: Community context -->
+    <div class="community-col">
+      <div class="section-tag">What's waiting for you</div>
+
+      <h2 class="community-heading">
+        The community keeps<br>investing in you.
+      </h2>
+
+      <p class="community-sub">
+        Your cohort opened new contracts last quarter. Three alumni from
+        Kibera landed corporate clients through the portal's job board.
+        The threads you wove in training are still pulling in opportunity.
+      </p>
+
+      <div class="benefits-list">
+        <div class="benefit-card">
+          <div class="benefit-icon copper" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#B8732A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+              <polyline points="14 2 14 8 20 8"/>
+              <line x1="9" y1="13" x2="15" y2="13"/><line x1="9" y1="17" x2="12" y2="17"/>
+            </svg>
+          </div>
+          <div>
+            <div class="benefit-title">Contract Templates</div>
+            <div class="benefit-desc">Lawyer-reviewed agreements for tailoring clients, fabric suppliers, and retail partnerships. Download, customise, send.</div>
+          </div>
+        </div>
+
+        <div class="benefit-card">
+          <div class="benefit-icon indigo" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#4B56C0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="9" cy="7" r="4"/>
+              <path d="M3 21v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2"/>
+              <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+              <path d="M21 21v-2a4 4 0 0 0-3-3.87"/>
+            </svg>
+          </div>
+          <div>
+            <div class="benefit-title">Peer Network &amp; Mentorship</div>
+            <div class="benefit-desc">Direct WhatsApp threads with 400+ graduates and access to mentors from every cohort since 2020.</div>
+          </div>
+        </div>
+
+        <div class="benefit-card">
+          <div class="benefit-icon green" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2A7A4B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+            </svg>
+          </div>
+          <div>
+            <div class="benefit-title">Verified Market Opportunities</div>
+            <div class="benefit-desc">Curated job board and tender alerts from employers who have hired Nyuzi alumni before — and want to again.</div>
+          </div>
+        </div>
+
+        <div class="benefit-card">
+          <div class="benefit-icon copper" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#B8732A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>
+            </svg>
+          </div>
+          <div>
+            <div class="benefit-title">Business Resources &amp; Upskilling</div>
+            <div class="benefit-desc">Pricing calculators, social media templates, and quarterly webinars — because the learning never stops at graduation.</div>
+          </div>
+        </div>
+      </div>
+
+      <blockquote class="testimonial">
+        <p class="testimonial-quote">
+          "Three months after graduating, the portal connected me to a hotel uniform tender worth KES 280,000.
+          I would never have found it on my own. The community makes you bigger than you are."
+        </p>
+        <div class="testimonial-attr">
+          <div class="testimonial-avatar" aria-hidden="true">AW</div>
+          <div>
+            <div class="testimonial-name">Amina Waweru</div>
+            <div class="testimonial-cohort">Cohort 7 &middot; Tailoring &amp; Design</div>
+          </div>
+        </div>
+      </blockquote>
+    </div>
+
+    <!-- RIGHT: Login card -->
+    <div class="login-col">
+      <div class="login-card">
+        <div class="login-header">
+          <div class="login-greeting">Alumni Portal</div>
+          <div class="login-title">Come back in.</div>
+        </div>
+
+        <div class="login-body">
+          <form id="alumni-login-form" novalidate>
+            <div class="form-group">
+              <label class="form-label" for="email">Email or Alumni ID</label>
+              <input type="text" id="email" name="email" class="form-input"
+                placeholder="e.g. amina@email.com or NYZ-0247"
+                autocomplete="username" required aria-describedby="email-hint">
+              <div id="email-hint" style="font-size:12px; color:var(--grey); margin-top:5px;">
+                Your Alumni ID is printed on your graduation certificate.
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="password">Password</label>
+              <div style="position:relative;">
+                <input type="password" id="password" name="password" class="form-input"
+                  placeholder="Enter your password"
+                  autocomplete="current-password" required style="padding-right:48px;">
+                <button type="button" id="toggle-pw-btn" aria-label="Show password"
+                  style="position:absolute;right:14px;top:50%;transform:translateY(-50%);background:none;border:none;cursor:pointer;color:var(--grey);padding:4px;line-height:1;"
+                  onclick="togglePassword()">
+                  <svg id="eye-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                    <circle cx="12" cy="12" r="3"/>
+                  </svg>
+                </button>
+              </div>
+            </div>
+
+            <div class="form-row-footer">
+              <label class="remember-label">
+                <input type="checkbox" name="remember" id="remember">
+                Keep me signed in
+              </label>
+              <button type="button" class="forgot-link"
+                style="background:none;border:none;cursor:pointer;font-family:var(--font-body);font-size:13px;color:var(--copper);font-weight:500;"
+                onclick="openForgotModal()">
+                Forgot password?
+              </button>
+            </div>
+
+            <button type="submit" class="btn-primary" id="login-btn">Open my portal</button>
+          </form>
+
+          <div class="login-divider"><span>or reach us directly</span></div>
+
+          <a href="https://wa.me/254712345678?text=Hi%20Nyuzi%20za%20Fursa%21%20I%27m%20an%20alumni%20and%20need%20help%20with%20portal%20access."
+             class="btn-whatsapp" target="_blank" rel="noopener noreferrer">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="#2A7A4B">
+              <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/>
+            </svg>
+            Contact us on WhatsApp
+          </a>
+        </div>
+
+        <div class="login-footer">
+          <p>Not registered? <a href="contact.html">Contact us for access</a> — usually 1 business day.</p>
+        </div>
+
+        <div class="trust-row" role="list" aria-label="Security assurances">
+          <div class="trust-item" role="listitem">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#2A7A4B" stroke-width="2.2" stroke-linecap="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            SSL Encrypted
+          </div>
+          <div class="trust-item" role="listitem">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#2A7A4B" stroke-width="2.2" stroke-linecap="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            Data Protected
+          </div>
+          <div class="trust-item" role="listitem">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#2A7A4B" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            24hr Support
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ALUMNI WALL -->
+  <section class="alumni-wall" aria-labelledby="wall-heading">
+    <div class="alumni-inner">
+      <div class="wall-header">
+        <div>
+          <h2 class="wall-heading" id="wall-heading">Threads from the community</h2>
+          <p class="wall-sub">A few of the graduates who logged in this week</p>
+        </div>
+        <span class="wall-tag" aria-live="polite">&#9679; 23 active today</span>
+      </div>
+
+      <div class="avatar-grid" role="list" aria-label="Recent alumni">
+        <div class="avatar-chip" role="listitem">
+          <div class="avatar-circle" style="background:#2D3580" aria-hidden="true">FK</div>
+          <div><div class="avatar-name">Fatuma K.</div><div class="avatar-role">Embroidery &middot; C9</div></div>
+        </div>
+        <div class="avatar-chip" role="listitem">
+          <div class="avatar-circle" style="background:#B8732A" aria-hidden="true">JM</div>
+          <div><div class="avatar-name">James M.</div><div class="avatar-role">Tailoring &middot; C6</div></div>
+        </div>
+        <div class="avatar-chip" role="listitem">
+          <div class="avatar-circle" style="background:#2A7A4B" aria-hidden="true">GW</div>
+          <div><div class="avatar-name">Grace W.</div><div class="avatar-role">Design &middot; C11</div></div>
+        </div>
+        <div class="avatar-chip" role="listitem">
+          <div class="avatar-circle" style="background:#7A4A15" aria-hidden="true">OA</div>
+          <div><div class="avatar-name">Omar A.</div><div class="avatar-role">Upcycling &middot; C8</div></div>
+        </div>
+        <div class="avatar-chip" role="listitem">
+          <div class="avatar-circle" style="background:#4B56C0" aria-hidden="true">CJ</div>
+          <div><div class="avatar-name">Christine J.</div><div class="avatar-role">Tailoring &middot; C10</div></div>
+        </div>
+        <div class="avatar-chip" role="listitem">
+          <div class="avatar-circle" style="background:#2D3580" aria-hidden="true">SM</div>
+          <div><div class="avatar-name">Sylvia M.</div><div class="avatar-role">Design &middot; C7</div></div>
+        </div>
+        <div class="avatar-chip" role="listitem">
+          <div class="avatar-circle" style="background:#B8732A" aria-hidden="true">PN</div>
+          <div><div class="avatar-name">Peter N.</div><div class="avatar-role">Tailoring &middot; C5</div></div>
+        </div>
+        <span class="avatar-more" aria-label="And 431 more alumni">+ 431 more</span>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="footer-logo">
+          <div class="footer-logo-icon" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 20 20" fill="none">
+              <path d="M10 2C10 2 4 5 4 10C4 14 7 17 10 18C13 17 16 14 16 10C16 5 10 2 10 2Z" fill="none" stroke="white" stroke-width="1.4" stroke-linejoin="round"/>
+              <path d="M10 2C10 2 10 7 10 10C10 13.5 10 18 10 18" stroke="white" stroke-width="1.4" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <span class="footer-name">Nyuzi za Fursa</span>
+        </div>
+        <p class="footer-tagline">Weaving opportunity. Threads of economic transformation across Kenya.</p>
+      </div>
+      <div class="footer-col">
+        <h5>Programs</h5>
+        <ul>
+          <li><a href="programs.html">Apply for Training</a></li>
+          <li><a href="programs.html">Business Incubator</a></li>
+          <li><a href="programs.html">Upcycling Track</a></li>
+          <li><a href="impact.html">Our Impact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Employers</h5>
+        <ul>
+          <li><a href="employers.html">Find Talent</a></li>
+          <li><a href="employers.html">Post a Role</a></li>
+          <li><a href="contact.html">Get in Touch</a></li>
+          <li><a href="donate.html">Support Us</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Organisation</h5>
+        <ul>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="team.html">Our Team</a></li>
+          <li><a href="privacy.html">Privacy Policy</a></li>
+          <li><a href="shop.html">Shop</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p class="footer-legal">&copy; 2026 Nyuzi za Fursa. All rights reserved.</p>
+      <p class="footer-legal" style="font-size:12px; color:rgba(255,255,255,0.3);">Registered NGO &middot; Nairobi, Kenya</p>
+    </div>
+  </div>
+</footer>
+
+<!-- FORGOT PASSWORD MODAL -->
+<div class="modal-backdrop" id="forgot-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" onclick="closeForgotModal(event)">
+  <div class="modal">
+    <button class="modal-close" onclick="closeForgotModal()" aria-label="Close">&#215;</button>
+    <div class="modal-icon" aria-hidden="true">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#B8732A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="3" y="11" width="18" height="11" rx="2"/>
+        <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+      </svg>
+    </div>
+    <h3 id="modal-title">Reset your password</h3>
+    <p>Enter your email or Alumni ID and we'll send a reset link within a few minutes. Check your spam folder if it doesn't arrive.</p>
+    <div class="form-group">
+      <label class="form-label" for="reset-email">Email or Alumni ID</label>
+      <input type="text" id="reset-email" class="form-input" placeholder="e.g. amina@email.com or NYZ-0247" autocomplete="username">
+    </div>
+    <button class="btn-primary" id="reset-btn" onclick="submitReset()" style="margin-bottom:12px;">Send reset link</button>
+    <p style="text-align:center; font-size:13px; color:var(--grey);">
+      Still stuck? <a href="https://wa.me/254712345678?text=I%20need%20help%20resetting%20my%20alumni%20portal%20password." target="_blank" rel="noopener" style="color:var(--copper); text-decoration:none; font-weight:500;">WhatsApp us directly &#8594;</a>
+    </p>
+  </div>
+</div>
+
+<script>
+  function togglePassword() {
+    var pw  = document.getElementById('password');
+    var btn = document.getElementById('toggle-pw-btn');
+    var vis = pw.type === 'password';
+    pw.type = vis ? 'text' : 'password';
+    btn.setAttribute('aria-label', vis ? 'Hide password' : 'Show password');
+  }
+
+  function openForgotModal() {
+    var m = document.getElementById('forgot-modal');
+    m.classList.add('open');
+    setTimeout(function(){ document.getElementById('reset-email').focus(); }, 100);
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeForgotModal(e) {
+    if (!e || e.target === document.getElementById('forgot-modal')) {
+      document.getElementById('forgot-modal').classList.remove('open');
+      document.body.style.overflow = '';
+    }
+  }
+
+  document.addEventListener('keydown', function(e) { if (e.key === 'Escape') closeForgotModal(); });
+
+  function submitReset() {
+    var val = document.getElementById('reset-email').value.trim();
+    if (!val) { document.getElementById('reset-email').focus(); return; }
+    var btn = document.getElementById('reset-btn');
+    btn.textContent = 'Link sent — check your inbox \u2713';
+    btn.style.background = 'var(--success)';
+    btn.disabled = true;
+    setTimeout(function(){ closeForgotModal(); btn.textContent = 'Send reset link'; btn.style.background = ''; btn.disabled = false; }, 2800);
+  }
+
+  document.getElementById('alumni-login-form').addEventListener('submit', function(e) {
+    e.preventDefault();
+    var btn = document.getElementById('login-btn');
+    btn.textContent = 'Opening\u2026';
+    btn.disabled = true;
+    setTimeout(function(){ btn.textContent = 'Open my portal'; btn.disabled = false; }, 2000);
+  });
+</script>
+
+</body>
+</html>

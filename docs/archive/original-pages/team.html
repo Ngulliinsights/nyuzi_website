@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="The people behind Nyuzi za Fursa — trainers, market builders, and programme leaders transforming East Africa's textile sector.">
+<title>Our Team | Nyuzi za Fursa</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/team.inline.css">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+:root{
+  --copper:#B5713A;--copper-lt:#F0DEC8;--copper-dk:#8C5328;
+  --indigo:#2A2458;--indigo-md:#3D3578;
+  --cream:#FAF7F2;--sand:#EDE8DF;
+  --charcoal:#1C1C1E;--grey:#5C5B60;--grey-lt:#A09FA6;--white:#FFFFFF;
+  --rule:rgba(44,36,88,0.10);
+  --serif:'Playfair Display',Georgia,serif;--sans:'Outfit',system-ui,sans-serif;
+  --max:1100px;--gutter:clamp(1.25rem,5vw,4rem);
+}
+html{scroll-behavior:smooth;}
+body{font-family:var(--sans);color:var(--charcoal);background:var(--cream);font-size:1rem;line-height:1.7;-webkit-font-smoothing:antialiased;overflow-x:hidden;}
+a{text-decoration:none;}
+.skip{position:absolute;left:-9999px;top:1rem;background:var(--indigo);color:#fff;padding:.5rem 1rem;border-radius:4px;font-size:.875rem;z-index:999;}
+.skip:focus{left:1rem;}
+
+/* NAV */
+header{position:sticky;top:0;z-index:100;background:rgba(250,247,242,.94);backdrop-filter:blur(14px);border-bottom:1px solid var(--rule);}
+.nav-inner{max-width:var(--max);margin:0 auto;padding:0 var(--gutter);height:66px;display:flex;align-items:center;justify-content:space-between;gap:1rem;}
+.logo-wrap{display:flex;align-items:center;gap:10px;color:var(--indigo);font-family:var(--serif);font-size:1.05rem;font-weight:700;letter-spacing:.03em;}
+.logo-svg{width:30px;height:30px;flex-shrink:0;}
+.nav-links{display:flex;align-items:center;}
+.nav-links a{font-size:.85rem;font-weight:500;color:var(--grey);padding:.35rem .9rem;border-radius:4px;transition:color .18s,background .18s;}
+.nav-links a:hover,.nav-links a[aria-current]{color:var(--indigo);background:var(--sand);}
+.nav-cta{display:flex;align-items:center;gap:.6rem;margin-left:.75rem;}
+.btn-apply{font-size:.85rem;font-weight:600;color:var(--indigo);border:1.5px solid var(--indigo);padding:.4rem 1rem;border-radius:4px;transition:all .18s;}
+.btn-apply:hover{background:var(--indigo);color:var(--white);}
+.btn-donate{font-size:.85rem;font-weight:600;background:var(--copper);color:var(--white);padding:.4rem 1.1rem;border-radius:4px;transition:background .18s;}
+.btn-donate:hover{background:var(--copper-dk);}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:4px;background:none;border:none;}
+.hamburger span{width:22px;height:1.5px;background:var(--indigo);display:block;}
+
+/* PAGE INTRO — no hero section, straight to content */
+.intro{background:var(--white);padding:clamp(4rem,8vw,6rem) var(--gutter) clamp(2.5rem,5vw,4rem);}
+.intro-inner{max-width:var(--max);margin:0 auto;display:grid;grid-template-columns:1fr 1.5fr;gap:5rem;align-items:end;}
+.intro-left{}
+.intro-lede{font-size:.72rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--copper);margin-bottom:1.25rem;}
+.intro-h1{font-family:var(--serif);font-size:clamp(2.4rem,5vw,3.6rem);font-weight:700;color:var(--indigo);line-height:1.1;}
+.intro-h1 em{font-style:italic;}
+.intro-right{}
+.intro-body{font-size:.98rem;color:var(--grey);line-height:1.85;}
+.intro-body p+p{margin-top:1.25rem;}
+.intro-rule{width:40px;height:3px;background:var(--copper);border-radius:2px;margin-bottom:2rem;}
+
+/* LEADERSHIP */
+.leadership{background:var(--white);padding:0 var(--gutter) clamp(4rem,8vw,7rem);}
+.leadership-inner{max-width:var(--max);margin:0 auto;}
+.section-rule{height:1px;background:var(--rule);margin-bottom:3.5rem;}
+.section-label{font-size:.72rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--grey-lt);margin-bottom:3.5rem;display:flex;align-items:center;gap:12px;}
+.section-label::after{content:'';flex:1;height:1px;background:var(--rule);}
+
+/* person rows — alternating layout */
+.person-rows{display:flex;flex-direction:column;gap:1.5px;}
+.person-row{background:var(--cream);display:grid;grid-template-columns:280px 1fr;gap:0;}
+.person-row:first-child{border-radius:8px 8px 0 0;}
+.person-row:last-child{border-radius:0 0 8px 8px;}
+.person-row.alt{grid-template-columns:1fr 280px;}
+.person-photo{background:var(--sand);overflow:hidden;position:relative;min-height:280px;}
+.person-photo img{width:100%;height:100%;object-fit:cover;object-position:top center;display:block;}
+.person-photo-placeholder{width:100%;height:100%;min-height:280px;background:linear-gradient(135deg,var(--sand) 0%,var(--copper-lt) 100%);display:flex;align-items:center;justify-content:center;}
+.person-photo-initials{font-family:var(--serif);font-size:3rem;font-weight:700;color:var(--copper-dk);opacity:.5;}
+.person-content{padding:2.75rem 3rem;}
+.person-row.alt .person-photo{order:2;}
+.person-row.alt .person-content{order:1;}
+.person-name{font-family:var(--serif);font-size:1.6rem;font-weight:700;color:var(--indigo);margin-bottom:.25rem;}
+.person-title{font-size:.75rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--copper);margin-bottom:1.5rem;}
+.person-bio{font-size:.9rem;color:var(--grey);line-height:1.85;margin-bottom:1.5rem;}
+.person-bio p+p{margin-top:1rem;}
+.person-tags{display:flex;flex-wrap:wrap;gap:.4rem;}
+.person-tag{font-size:.7rem;font-weight:500;background:var(--white);color:var(--grey);padding:.2rem .75rem;border-radius:20px;}
+
+/* TRAINERS */
+.trainers{background:var(--sand);padding:clamp(4rem,8vw,7rem) var(--gutter);}
+.trainers-inner{max-width:var(--max);margin:0 auto;}
+.trainers-header{display:flex;align-items:flex-end;justify-content:space-between;gap:2rem;margin-bottom:3.5rem;flex-wrap:wrap;}
+.section-h2{font-family:var(--serif);font-size:clamp(1.8rem,3.5vw,2.6rem);font-weight:700;color:var(--indigo);line-height:1.2;}
+.section-h2 em{font-style:italic;}
+.trainer-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5px;}
+.trainer-card{background:var(--white);padding:2rem 1.75rem 2.5rem;}
+.trainer-card:first-child{border-radius:8px 0 0 8px;}
+.trainer-card:last-child{border-radius:0 8px 8px 0;}
+.trainer-photo{width:60px;height:60px;border-radius:50%;background:var(--copper-lt);overflow:hidden;margin-bottom:1.25rem;}
+.trainer-photo img{width:100%;height:100%;object-fit:cover;object-position:top;}
+.trainer-photo-placeholder{width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-size:1.25rem;font-weight:700;color:var(--copper-dk);}
+.trainer-name{font-size:.95rem;font-weight:600;color:var(--indigo);margin-bottom:.2rem;}
+.trainer-title{font-size:.72rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--copper);margin-bottom:1rem;}
+.trainer-bio{font-size:.83rem;color:var(--grey);line-height:1.8;}
+.trainer-spec{margin-top:1rem;padding-top:1rem;border-top:1px solid var(--rule);}
+.trainer-spec-label{font-size:.65rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--grey-lt);margin-bottom:.5rem;}
+.trainer-tags{display:flex;flex-wrap:wrap;gap:.35rem;}
+.trainer-tag{font-size:.7rem;color:var(--grey);background:var(--cream);padding:.18rem .6rem;border-radius:20px;}
+
+/* ADVISORY */
+.advisory{background:var(--white);padding:clamp(4rem,8vw,7rem) var(--gutter);}
+.advisory-inner{max-width:var(--max);margin:0 auto;}
+.advisory-header{margin-bottom:3.5rem;}
+.advisory-intro{font-size:.9rem;color:var(--grey);line-height:1.8;max-width:600px;margin-top:.75rem;}
+.advisors-list{display:grid;grid-template-columns:repeat(4,1fr);gap:1.5px;}
+.advisor{background:var(--cream);padding:1.75rem 1.5rem 2rem;}
+.advisor:first-child{border-radius:8px 0 0 8px;}
+.advisor:last-child{border-radius:0 8px 8px 0;}
+.advisor-name{font-size:.92rem;font-weight:600;color:var(--indigo);margin-bottom:.25rem;}
+.advisor-role{font-size:.75rem;color:var(--copper);font-weight:600;letter-spacing:.06em;margin-bottom:.75rem;}
+.advisor-note{font-size:.8rem;color:var(--grey);line-height:1.7;}
+
+/* JOIN */
+.join{background:var(--indigo);padding:clamp(4rem,8vw,7rem) var(--gutter);}
+.join-inner{max-width:var(--max);margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:start;}
+.join-h2{font-family:var(--serif);font-size:clamp(1.8rem,3.5vw,2.6rem);font-weight:700;color:var(--white);line-height:1.2;margin-bottom:1.25rem;}
+.join-h2 em{font-style:italic;color:var(--copper-lt);}
+.join-body{font-size:.95rem;color:rgba(255,255,255,.65);line-height:1.85;margin-bottom:2rem;}
+.btn-join{display:inline-block;background:var(--copper);color:var(--white);font-size:.9rem;font-weight:600;padding:.9rem 2rem;border-radius:4px;transition:background .2s;}
+.btn-join:hover{background:var(--copper-dk);}
+.open-roles{display:flex;flex-direction:column;gap:1.5px;}
+.role-item{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);padding:1.5rem 1.75rem;}
+.role-item:first-child{border-radius:8px 8px 0 0;}
+.role-item:last-child{border-radius:0 0 8px 8px;}
+.role-title{font-size:.9rem;font-weight:600;color:var(--white);margin-bottom:.25rem;}
+.role-type{font-size:.68rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--copper);margin-bottom:.5rem;}
+.role-desc{font-size:.8rem;color:rgba(255,255,255,.4);line-height:1.6;}
+
+/* FOOTER */
+footer{background:var(--charcoal);padding:3.5rem var(--gutter) 2rem;}
+.footer-inner{max-width:var(--max);margin:0 auto;}
+.footer-top{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:3rem;margin-bottom:3rem;padding-bottom:3rem;border-bottom:1px solid rgba(255,255,255,.07);}
+.footer-brand{font-family:var(--serif);font-size:1rem;font-weight:700;color:var(--white);margin-bottom:1rem;}
+.footer-tagline{font-size:.82rem;color:rgba(255,255,255,.38);line-height:1.8;max-width:280px;}
+.footer-h{font-size:.7rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.35);margin-bottom:1.25rem;}
+.footer-links{list-style:none;display:flex;flex-direction:column;gap:.75rem;}
+.footer-links a{font-size:.875rem;color:rgba(255,255,255,.55);transition:color .18s;}
+.footer-links a:hover{color:var(--white);}
+.footer-bottom{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;}
+.footer-copy{font-size:.78rem;color:rgba(255,255,255,.28);}
+.fab{position:fixed;bottom:1.75rem;right:1.75rem;width:52px;height:52px;background:#25D366;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 20px rgba(0,0,0,.22);z-index:200;transition:transform .2s;}
+.fab:hover{transform:scale(1.08);}
+.mobile-overlay{display:none;position:fixed;inset:0;background:rgba(42,36,88,.6);z-index:300;}
+.mobile-panel{display:none;position:fixed;top:0;right:0;bottom:0;width:min(320px,85vw);background:var(--white);z-index:301;padding:1.5rem;flex-direction:column;}
+.mobile-panel.open,.mobile-overlay.open{display:flex;}
+.mobile-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:2rem;}
+.mobile-close{background:none;border:none;font-size:1.5rem;color:var(--indigo);cursor:pointer;}
+.mobile-nav{display:flex;flex-direction:column;gap:.25rem;}
+.mobile-nav a{font-size:1rem;font-weight:500;color:var(--indigo);padding:.75rem .5rem;border-bottom:1px solid var(--rule);}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px);}to{opacity:1;transform:translateY(0);}}
+.ani{opacity:0;animation:fadeUp .75s ease forwards;}
+.d1{animation-delay:.08s;}.d2{animation-delay:.2s;}.d3{animation-delay:.34s;}
+
+@media(max-width:900px){
+  .intro-inner{grid-template-columns:1fr;gap:2rem;}
+  .person-row,.person-row.alt{grid-template-columns:1fr;}
+  .person-row.alt .person-photo,.person-row.alt .person-content{order:unset;}
+  .person-photo{min-height:220px;}
+  .person-content{padding:2rem 1.75rem;}
+  .trainer-grid{grid-template-columns:1fr;gap:2px;}
+  .trainer-card:first-child{border-radius:8px 8px 0 0;}
+  .trainer-card:last-child{border-radius:0 0 8px 8px;}
+  .advisors-list{grid-template-columns:1fr 1fr;gap:2px;}
+  .advisor:first-child{border-radius:8px 0 0 0;}
+  .advisor:nth-child(2){border-radius:0 8px 0 0;}
+  .advisor:nth-child(3){border-radius:0 0 0 8px;}
+  .advisor:last-child{border-radius:0 0 8px 0;}
+  .join-inner{grid-template-columns:1fr;gap:3rem;}
+  .footer-top{grid-template-columns:1fr 1fr;}
+  .nav-links,.nav-cta{display:none;}
+  .hamburger{display:flex;}
+  .trainers-header{flex-direction:column;align-items:flex-start;gap:1rem;}
+}
+@media(max-width:560px){
+  .advisors-list{grid-template-columns:1fr;}
+  .advisor{border-radius:0 !important;}
+  .advisor:first-child{border-radius:8px 8px 0 0 !important;}
+  .advisor:last-child{border-radius:0 0 8px 8px !important;}
+  .footer-top{grid-template-columns:1fr;}
+}
+</style>
+</head>
+<body>
+<a href="#main-content" class="skip">Skip to main content</a>
+
+<header>
+  <div class="nav-inner">
+    <a href="index.html" class="logo-wrap">
+      <svg class="logo-svg" viewBox="0 0 30 30" fill="none" aria-hidden="true">
+        <circle cx="15" cy="15" r="13.5" stroke="#2A2458" stroke-width="1.5"/>
+        <path d="M5 25 C7 14,11 6,15 15 C19 24,23 16,25 5" stroke="#B5713A" stroke-width="2" stroke-linecap="round" fill="none"/>
+      </svg>
+      Nyuzi za Fursa
+    </a>
+    <nav class="nav-links" aria-label="Main navigation">
+      <a href="programs.html">Programmes</a>
+      <a href="employers.html">For Employers</a>
+      <a href="impact.html">Impact</a>
+      <a href="shop.html">Shop</a>
+      <a href="about.html" aria-current="page">About</a>
+    </nav>
+    <div class="nav-cta">
+      <a href="apply.html" class="btn-apply">Apply</a>
+      <a href="donate.html" class="btn-donate">Donate</a>
+    </div>
+    <button class="hamburger" id="menuBtn" aria-label="Open menu"><span></span><span></span><span></span></button>
+  </div>
+</header>
+<div class="mobile-overlay" id="overlay"></div>
+<div class="mobile-panel" id="mobilePanel">
+  <div class="mobile-header">
+    <span style="font-family:var(--serif);font-weight:700;color:var(--indigo);">Nyuzi za Fursa</span>
+    <button class="mobile-close" id="closeBtn">×</button>
+  </div>
+  <nav class="mobile-nav">
+    <a href="programs.html">Programmes</a>
+    <a href="employers.html">For Employers</a>
+    <a href="impact.html">Impact</a>
+    <a href="shop.html">Shop</a>
+    <a href="about.html">About</a>
+    <a href="apply.html" style="margin-top:1rem;display:block;text-align:center;border:1.5px solid var(--indigo);color:var(--indigo);padding:.75rem;border-radius:4px;">Apply</a>
+    <a href="donate.html" style="margin-top:.5rem;display:block;text-align:center;background:var(--copper);color:#fff;padding:.75rem;border-radius:4px;">Donate</a>
+  </nav>
+</div>
+
+<main id="main-content">
+
+<!-- INTRO — no generic hero. Open directly with context. -->
+<section class="intro">
+  <div class="intro-inner">
+    <div class="ani d1">
+      <div class="intro-lede">The people behind the work</div>
+      <h1 class="intro-h1">Built by people who know <em>this sector from the inside.</em></h1>
+    </div>
+    <div class="ani d2">
+      <div class="intro-rule"></div>
+      <div class="intro-body">
+        <p>Nyuzi za Fursa isn't run by people who discovered textile poverty from a distance. Our leadership team comes from the industry — from factory floors, from Gikomba stalls, from development economics programmes, and from the informal markets where most of East Africa's textile work actually happens.</p>
+        <p>That proximity is not incidental to what we do. It's why artisans trust our programme, why employers trust our graduates, and why the model keeps improving with every cohort we run.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LEADERSHIP -->
+<section class="leadership" aria-labelledby="leadership-heading">
+  <div class="leadership-inner">
+    <div class="section-rule"></div>
+    <div class="section-label" id="leadership-heading">Leadership team</div>
+
+    <div class="person-rows">
+
+      <!-- Dr. Njeri -->
+      <div class="person-row">
+        <div class="person-photo">
+          <img src="images/team/dr-njeri.png" alt="Dr. Njeri Kamau" loading="lazy"
+               onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+          <div class="person-photo-placeholder" style="display:none;"><span class="person-photo-initials">NK</span></div>
+        </div>
+        <div class="person-content">
+          <div class="person-name">Dr. Njeri Kamau</div>
+          <div class="person-title">Programme Director</div>
+          <div class="person-bio">
+            <p>Njeri spent twelve years as a vocational education researcher at the University of Nairobi before joining Nyuzi za Fursa as its founding director. Her doctoral work focused on why NITA-certified graduates in Kenya's informal manufacturing sector continue to earn below their certified peers in formal employment — and what structural interventions close that gap.</p>
+            <p>She designed the programme's three-track architecture and its LogFrame measurement system, and oversees every cohort from intake to six-month follow-up. Her operating philosophy: you can't fix what you don't measure, and you can't measure what you haven't defined.</p>
+          </div>
+          <div class="person-tags">
+            <span class="person-tag">Vocational education policy</span>
+            <span class="person-tag">LogFrame design</span>
+            <span class="person-tag">Labour market economics</span>
+            <span class="person-tag">University of Nairobi</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mary Wairimu -->
+      <div class="person-row alt">
+        <div class="person-photo">
+          <img src="images/team/mary.png" alt="Mary Wairimu" loading="lazy"
+               onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+          <div class="person-photo-placeholder" style="display:none;"><span class="person-photo-initials">MW</span></div>
+        </div>
+        <div class="person-content">
+          <div class="person-name">Mary Wairimu</div>
+          <div class="person-title">Head of Market Development</div>
+          <div class="person-bio">
+            <p>Mary built the buyer network that Nyuzi graduates enter when they complete the programme — a network that didn't exist before she joined. Before Nyuzi, she spent eight years in commercial roles at two of Kenya's largest uniform manufacturers, where she saw firsthand how sourcing decisions were made and which suppliers got excluded from consideration simply because they lacked the right institutional relationships.</p>
+            <p>She now runs employer partnerships, manages the collective market channel through which graduates sell product, and leads negotiations with buyers across the region. The 38% median income gain we report for Cohort 1 and 2 graduates runs directly through the doors she's opened.</p>
+          </div>
+          <div class="person-tags">
+            <span class="person-tag">Buyer network development</span>
+            <span class="person-tag">Uniform &amp; apparel sourcing</span>
+            <span class="person-tag">Collective market management</span>
+            <span class="person-tag">SME commercial strategy</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Engineer Kiprop -->
+      <div class="person-row">
+        <div class="person-photo">
+          <img src="images/team/engineer-kiprop.png" alt="Peter Kiprop" loading="lazy"
+               onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+          <div class="person-photo-placeholder" style="display:none;"><span class="person-photo-initials">PK</span></div>
+        </div>
+        <div class="person-content">
+          <div class="person-name">Peter Kiprop</div>
+          <div class="person-title">Technical Adviser &amp; Equipment Lead</div>
+          <div class="person-bio">
+            <p>Peter is a textile machinery engineer with twenty years of experience on industrial floors across Kenya, Ethiopia, and Tanzania. He joined Nyuzi after a career maintaining and training operators on Juki, Brother, and Singer production lines for some of East Africa's largest garment exporters.</p>
+            <p>He designed our machine assessment rubric — the scored, timed evaluation against which every graduate is benchmarked before placement — and manages the Gikomba Hub's equipment. When employers ask what "industrial machine ready" actually means, Peter is the person who can answer with precise numbers and a video of the assessment.</p>
+          </div>
+          <div class="person-tags">
+            <span class="person-tag">Industrial machine maintenance</span>
+            <span class="person-tag">Operator assessment design</span>
+            <span class="person-tag">Production floor training</span>
+            <span class="person-tag">Juki / Brother / Singer</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- TRAINERS -->
+<section class="trainers" aria-labelledby="trainers-heading">
+  <div class="trainers-inner">
+    <div class="trainers-header">
+      <div>
+        <p style="font-size:.72rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--copper);margin-bottom:.75rem;">Programme instructors</p>
+        <h2 class="section-h2" id="trainers-heading">The people in the <em>room every day.</em></h2>
+      </div>
+      <p style="font-size:.875rem;color:var(--grey);max-width:340px;line-height:1.7;padding-bottom:.25rem;">Our instructors are working practitioners, not lecturers. Every person who teaches in our programme has years of active industry experience.</p>
+    </div>
+    <div class="trainer-grid">
+
+      <div class="trainer-card">
+        <div class="trainer-photo">
+          <img src="images/team/mama-wanjiku.png" alt="Mama Wanjiku" loading="lazy"
+               onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+          <div class="trainer-photo-placeholder" style="display:none;">WN</div>
+        </div>
+        <div class="trainer-name">Wanjiku Ndegwa</div>
+        <div class="trainer-title">Lead Instructor — Tailoring Track</div>
+        <p class="trainer-bio">Known throughout Gikomba as Mama Wanjiku — a title earned over thirty years of production tailoring and community teaching. She has trained more than 400 apprentices informally before joining Nyuzi to formalise what she'd always done. Her technical precision and no-shortcuts teaching philosophy define the tailoring track's standards.</p>
+        <div class="trainer-spec">
+          <div class="trainer-spec-label">Specialisations</div>
+          <div class="trainer-tags">
+            <span class="trainer-tag">Production tailoring</span>
+            <span class="trainer-tag">Pattern making</span>
+            <span class="trainer-tag">Garment construction</span>
+            <span class="trainer-tag">30+ years experience</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="trainer-card">
+        <div class="trainer-photo">
+          <div class="trainer-photo-placeholder">JO</div>
+        </div>
+        <div class="trainer-name">James Ochieng</div>
+        <div class="trainer-title">Instructor — Finishing &amp; Quality Track</div>
+        <p class="trainer-bio">James spent eleven years as a quality supervisor at Alltex Export Processing Zone before joining Nyuzi. He can read a quality card faster than most people can read a menu, and he teaches the finishing track with the same precision that EPZ clients demand. His graduates consistently score highest in the machine assessment's quality component.</p>
+        <div class="trainer-spec">
+          <div class="trainer-spec-label">Specialisations</div>
+          <div class="trainer-tags">
+            <span class="trainer-tag">AATCC/ASTM standards</span>
+            <span class="trainer-tag">QC inspection</span>
+            <span class="trainer-tag">Export finishing</span>
+            <span class="trainer-tag">EPZ production</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="trainer-card">
+        <div class="trainer-photo">
+          <div class="trainer-photo-placeholder">AK</div>
+        </div>
+        <div class="trainer-name">Amina Kariuki</div>
+        <div class="trainer-title">Instructor — Upcycling &amp; Design Track</div>
+        <p class="trainer-bio">Amina runs her own upcycled fashion label alongside her role at Nyuzi — which means everything she teaches in the classroom she is simultaneously practising in the market. She brought the sustainable fashion supply chain curriculum to the programme and has built partnerships with three Nairobi-based eco-fashion buyers who now source directly from Nyuzi upcycling graduates.</p>
+        <div class="trainer-spec">
+          <div class="trainer-spec-label">Specialisations</div>
+          <div class="trainer-tags">
+            <span class="trainer-tag">Denim rework</span>
+            <span class="trainer-tag">Sustainable sourcing</span>
+            <span class="trainer-tag">Brand development</span>
+            <span class="trainer-tag">Eco-fashion markets</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ADVISORY -->
+<section class="advisory" aria-labelledby="advisory-heading">
+  <div class="advisory-inner">
+    <div class="advisory-header">
+      <p style="font-size:.72rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--copper);margin-bottom:.75rem;">Advisory board</p>
+      <h2 class="section-h2" id="advisory-heading">Senior counsel from <em>across the sector.</em></h2>
+      <p class="advisory-intro">Our advisory board meets quarterly. They challenge our assumptions, open market doors, and hold us to the measurement standards we've committed to publicly.</p>
+    </div>
+    <div class="advisors-list">
+      <div class="advisor">
+        <div class="advisor-name">Prof. Kamau Njoroge</div>
+        <div class="advisor-role">Vocational Policy · University of Nairobi</div>
+        <p class="advisor-note">Former chair of Kenya's NITA Standards Committee. Advises on certification alignment and government engagement.</p>
+      </div>
+      <div class="advisor">
+        <div class="advisor-name">Fatuma Hassan</div>
+        <div class="advisor-role">Supply Chain · African Trade Development</div>
+        <p class="advisor-note">Twenty years in East African textile trade. Advises on regional market expansion and buyer relationship strategy.</p>
+      </div>
+      <div class="advisor">
+        <div class="advisor-name">Daniel Mwangi</div>
+        <div class="advisor-role">Impact Measurement · Social Finance East Africa</div>
+        <p class="advisor-note">Designed our income-tracking methodology and oversees the annual independent data audit.</p>
+      </div>
+      <div class="advisor">
+        <div class="advisor-name">Ruth Akinyi</div>
+        <div class="advisor-role">Sustainable Fashion · Ethical Trade Kenya</div>
+        <p class="advisor-note">Connects the upcycling track to premium sustainable fashion buyers. Advises on ESG documentation for employer partners.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- JOIN -->
+<section class="join" aria-labelledby="join-heading">
+  <div class="join-inner">
+    <div>
+      <h2 class="join-h2" id="join-heading">We're building the team as <em>fast as the programme scales.</em></h2>
+      <p class="join-body">We don't hire for passion. We hire for expertise — and then we look for the passion. If you have deep knowledge of textile manufacturing, vocational education, market development, or impact measurement, we want to talk.</p>
+      <a href="contact.html" class="btn-join">Get in touch</a>
+    </div>
+    <div>
+      <div style="font-size:.68rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.3);margin-bottom:1.5rem;">What we're looking for</div>
+      <div class="open-roles">
+        <div class="role-item">
+          <div class="role-type">Operations</div>
+          <div class="role-title">Programme Coordinator — Cohort 3</div>
+          <p class="role-desc">Day-to-day logistics, artisan welfare, and data collection for our September 2026 cohort. Based at Gikomba Hub.</p>
+        </div>
+        <div class="role-item">
+          <div class="role-type">Monitoring &amp; Evaluation</div>
+          <div class="role-title">Graduate Tracking Officer</div>
+          <p class="role-desc">Conducting 3 and 6-month follow-up interviews with graduates. Experience in survey design and mobile data collection required.</p>
+        </div>
+        <div class="role-item">
+          <div class="role-type">Market Development</div>
+          <div class="role-title">Buyer Relations Associate</div>
+          <p class="role-desc">Expanding the employer and buyer network across Nairobi and Mombasa. Commercial background in textiles or fashion strongly preferred.</p>
+        </div>
+        <div class="role-item">
+          <div class="role-type">Volunteer / Part-time</div>
+          <div class="role-title">Business Mentors for Incubator Track</div>
+          <p class="role-desc">One session per fortnight with incubator-track graduates. Finance, marketing, or operations background. Any sector.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div><div class="footer-brand">Nyuzi za Fursa</div><p class="footer-tagline">Weaving Opportunity. Connecting East Africa's textile artisans to the markets and networks that unlock dignified livelihoods.<br><br>Gikomba Hub, Nairobi</p></div>
+      <div><div class="footer-h">Programmes</div><ul class="footer-links"><li><a href="programs.html">All programmes</a></li><li><a href="program-training.html">Training</a></li><li><a href="program-upcycling.html">Upcycling</a></li><li><a href="program-incubator.html">Incubator</a></li></ul></div>
+      <div><div class="footer-h">Organisation</div><ul class="footer-links"><li><a href="about.html">About us</a></li><li><a href="impact.html">Impact report</a></li><li><a href="team.html">Our team</a></li><li><a href="shop.html">Shop</a></li></ul></div>
+      <div><div class="footer-h">Contact</div><ul class="footer-links"><li><a href="contact.html">Get in touch</a></li><li><a href="donate.html">Donate</a></li><li><a href="privacy.html">Privacy</a></li><li><a href="apply.html">Apply</a></li></ul></div>
+    </div>
+    <div class="footer-bottom"><p class="footer-copy">© 2026 Nyuzi za Fursa. All rights reserved.</p><p class="footer-copy">Registered NGO · Kenya</p></div>
+  </div>
+</footer>
+
+<a href="https://wa.me/254712345678" class="fab" target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp">
+  <svg width="26" height="26" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+</a>
+<script>
+const btn=document.getElementById('menuBtn'),panel=document.getElementById('mobilePanel'),ov=document.getElementById('overlay'),cl=document.getElementById('closeBtn');
+function openM(){panel.classList.add('open');ov.classList.add('open');document.body.style.overflow='hidden';}
+function closeM(){panel.classList.remove('open');ov.classList.remove('open');document.body.style.overflow='';}
+btn.addEventListener('click',openM);cl.addEventListener('click',closeM);ov.addEventListener('click',closeM);
+</script>
+</body>
+</html>

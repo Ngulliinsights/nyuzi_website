@@ -1,0 +1,1183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Our partners in transformation — collaborating for sustainable impact in East African textiles.">
+    <title>Partners | Nyuzi za Fursa</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/patterns.css">
+    <link rel="stylesheet" href="css/brand-integration.css">
+    <link rel="stylesheet" href="css/whatsapp-fab.css">
+
+    <script src="js/app-init.js" defer></script>
+    <script src="js/api.js" defer></script>
+    <script src="js/script.js" defer></script>
+    <script src="js/brand-integration.js" defer></script>
+    <script src="js/whatsapp-integration.js" defer></script>
+
+<link rel="stylesheet" href="css/partners.inline.css">
+    <style>
+        /* ─── PARTNERS PAGE OVERRIDES ─── */
+        :root {
+            --col-copper:       #C27035;
+            --col-copper-light: #F0DCC8;
+            --col-copper-deep:  #8B4E22;
+            --col-indigo:       #2C3E7A;
+            --col-indigo-light: #D0D6EF;
+            --col-indigo-deep:  #1A2550;
+            --col-sage:         #4A7A5A;
+            --col-sage-light:   #D4EAD9;
+            --col-white:        #FAFAF8;
+            --col-cream:        #F5F0E8;
+            --col-grey:         #6B6B6B;
+            --col-grey-light:   #E5E1DB;
+            --col-ink:          #1E1A14;
+            --font-display:     'Playfair Display', Georgia, serif;
+            --font-body:        'Outfit', sans-serif;
+        }
+
+        * { box-sizing: border-box; }
+
+        body { font-family: var(--font-body); color: var(--col-ink); background: var(--col-white); }
+
+        /* ─── HERO ─── */
+        .prt-hero {
+            background: var(--col-indigo-deep);
+            padding: 100px 20px 80px;
+            position: relative;
+            overflow: hidden;
+        }
+        .prt-hero::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background:
+                repeating-linear-gradient(
+                    112deg,
+                    transparent,
+                    transparent 38px,
+                    rgba(194,112,53,0.08) 38px,
+                    rgba(194,112,53,0.08) 40px
+                ),
+                repeating-linear-gradient(
+                    22deg,
+                    transparent,
+                    transparent 58px,
+                    rgba(255,255,255,0.03) 58px,
+                    rgba(255,255,255,0.03) 60px
+                );
+        }
+        .prt-hero-inner {
+            position: relative;
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+        }
+        .prt-hero-eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(194,112,53,0.18);
+            border: 1px solid rgba(194,112,53,0.4);
+            color: #E8A86A;
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            padding: 6px 16px;
+            border-radius: 100px;
+            margin-bottom: 28px;
+        }
+        .prt-hero-eyebrow::before {
+            content: '';
+            width: 6px; height: 6px;
+            border-radius: 50%;
+            background: #E8A86A;
+        }
+        .prt-hero h1 {
+            font-family: var(--font-display);
+            font-size: clamp(2.2rem, 5vw, 3.6rem);
+            font-weight: 700;
+            color: #FAFAF8;
+            line-height: 1.15;
+            margin: 0 0 24px;
+        }
+        .prt-hero h1 em {
+            font-style: italic;
+            color: #E8A86A;
+        }
+        .prt-hero-sub {
+            font-size: 1.05rem;
+            color: rgba(250,250,248,0.72);
+            line-height: 1.7;
+            max-width: 560px;
+            margin: 0 auto 52px;
+            font-weight: 300;
+        }
+
+        /* ─── PROOF STRIP ─── */
+        .prt-proof-strip {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1px;
+            background: rgba(194,112,53,0.25);
+            border: 1px solid rgba(194,112,53,0.25);
+            border-radius: 12px;
+            overflow: hidden;
+        }
+        .prt-proof-item {
+            background: rgba(26,37,80,0.6);
+            padding: 28px 16px;
+            text-align: center;
+        }
+        .prt-proof-item strong {
+            display: block;
+            font-family: var(--font-display);
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: #E8A86A;
+            line-height: 1;
+            margin-bottom: 6px;
+        }
+        .prt-proof-item span {
+            font-size: 0.78rem;
+            color: rgba(250,250,248,0.6);
+            font-weight: 400;
+            letter-spacing: 0.03em;
+            line-height: 1.4;
+        }
+
+        /* ─── SECTION SCAFFOLDING ─── */
+        .prt-section {
+            padding: 88px 20px;
+        }
+        .prt-container {
+            max-width: 1080px;
+            margin: 0 auto;
+        }
+        .prt-label {
+            display: inline-block;
+            font-size: 0.7rem;
+            font-weight: 700;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--col-copper);
+            margin-bottom: 14px;
+        }
+        .prt-section-title {
+            font-family: var(--font-display);
+            font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+            font-weight: 700;
+            color: var(--col-ink);
+            line-height: 1.2;
+            margin: 0 0 16px;
+        }
+        .prt-section-intro {
+            font-size: 1rem;
+            color: var(--col-grey);
+            line-height: 1.75;
+            max-width: 560px;
+            font-weight: 400;
+            margin: 0 0 56px;
+        }
+        .prt-thread-rule {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 56px;
+        }
+        .prt-thread-rule::before {
+            content: '';
+            width: 32px; height: 2px;
+            background: var(--col-copper);
+            border-radius: 1px;
+        }
+        .prt-thread-rule::after {
+            content: '';
+            flex: 1; height: 1px;
+            background: var(--col-grey-light);
+        }
+
+        /* ─── FOUNDING PARTNER (FEATURED) ─── */
+        .prt-founding {
+            background: var(--col-indigo-deep);
+            border-radius: 20px;
+            padding: 56px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 56px;
+            align-items: center;
+            margin-bottom: 32px;
+            position: relative;
+            overflow: hidden;
+        }
+        .prt-founding::before {
+            content: 'FOUNDING PARTNER';
+            position: absolute;
+            top: 24px; right: 24px;
+            font-size: 0.65rem;
+            font-weight: 700;
+            letter-spacing: 0.16em;
+            color: rgba(232,168,106,0.6);
+        }
+        .prt-founding-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(194,112,53,0.2);
+            border: 1px solid rgba(194,112,53,0.35);
+            color: #E8A86A;
+            font-size: 0.72rem;
+            font-weight: 600;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            padding: 5px 14px;
+            border-radius: 100px;
+            margin-bottom: 20px;
+        }
+        .prt-founding-name {
+            font-family: var(--font-display);
+            font-size: 2rem;
+            font-weight: 700;
+            color: #FAFAF8;
+            margin: 0 0 12px;
+        }
+        .prt-founding-role {
+            font-size: 0.85rem;
+            color: rgba(250,250,248,0.55);
+            font-weight: 400;
+            margin: 0 0 24px;
+            letter-spacing: 0.02em;
+        }
+        .prt-founding-desc {
+            font-size: 1rem;
+            color: rgba(250,250,248,0.8);
+            line-height: 1.75;
+            margin: 0 0 32px;
+            font-weight: 300;
+        }
+        .prt-founding-stat-row {
+            display: flex;
+            gap: 32px;
+        }
+        .prt-founding-stat strong {
+            display: block;
+            font-family: var(--font-display);
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: #E8A86A;
+            line-height: 1;
+        }
+        .prt-founding-stat span {
+            font-size: 0.75rem;
+            color: rgba(250,250,248,0.5);
+            font-weight: 400;
+            letter-spacing: 0.02em;
+        }
+        .prt-founding-visual {
+            background: rgba(255,255,255,0.04);
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 16px;
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        .prt-founding-quote {
+            font-family: var(--font-display);
+            font-style: italic;
+            font-size: 1.2rem;
+            color: rgba(250,250,248,0.9);
+            line-height: 1.6;
+            margin: 0 0 20px;
+        }
+        .prt-founding-quote::before {
+            content: '\201C';
+            display: block;
+            font-size: 3rem;
+            color: var(--col-copper);
+            line-height: 0.5;
+            margin-bottom: 16px;
+            font-style: normal;
+        }
+        .prt-founding-attribution {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .prt-founding-avatar {
+            width: 40px; height: 40px;
+            border-radius: 50%;
+            background: rgba(194,112,53,0.3);
+            border: 1px solid rgba(194,112,53,0.4);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 0.8rem;
+            color: #E8A86A;
+            flex-shrink: 0;
+        }
+        .prt-founding-attribution-name {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: rgba(250,250,248,0.85);
+        }
+        .prt-founding-attribution-title {
+            font-size: 0.75rem;
+            color: rgba(250,250,248,0.45);
+        }
+
+        /* ─── SECONDARY PARTNER CARDS ─── */
+        .prt-secondary-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+        }
+        .prt-secondary-card {
+            border: 1px solid var(--col-grey-light);
+            border-radius: 16px;
+            padding: 36px;
+            background: #fff;
+            position: relative;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+        .prt-secondary-card:hover {
+            border-color: var(--col-copper);
+            box-shadow: 0 8px 32px rgba(194,112,53,0.1);
+        }
+        .prt-secondary-tier {
+            font-size: 0.65rem;
+            font-weight: 700;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            padding: 4px 10px;
+            border-radius: 100px;
+            margin-bottom: 24px;
+            display: inline-block;
+        }
+        .prt-secondary-tier--cert {
+            background: var(--col-indigo-light);
+            color: var(--col-indigo-deep);
+        }
+        .prt-secondary-tier--community {
+            background: var(--col-sage-light);
+            color: var(--col-sage);
+        }
+        .prt-secondary-icon {
+            width: 56px; height: 56px;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+        }
+        .prt-secondary-icon--cert { background: var(--col-indigo-light); }
+        .prt-secondary-icon--community { background: var(--col-sage-light); }
+        .prt-secondary-icon svg { width: 26px; height: 26px; }
+        .prt-secondary-name {
+            font-family: var(--font-display);
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--col-ink);
+            margin: 0 0 6px;
+        }
+        .prt-secondary-role {
+            font-size: 0.82rem;
+            color: var(--col-grey);
+            margin: 0 0 16px;
+            font-weight: 400;
+        }
+        .prt-secondary-desc {
+            font-size: 0.9rem;
+            color: var(--col-grey);
+            line-height: 1.7;
+            margin: 0 0 24px;
+        }
+        .prt-secondary-outcomes {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        .prt-outcome-pill {
+            font-size: 0.75rem;
+            font-weight: 500;
+            padding: 4px 12px;
+            border-radius: 100px;
+            border: 1px solid;
+        }
+        .prt-outcome-pill--cert {
+            border-color: var(--col-indigo-light);
+            color: var(--col-indigo);
+            background: transparent;
+        }
+        .prt-outcome-pill--community {
+            border-color: var(--col-sage-light);
+            color: var(--col-sage);
+            background: transparent;
+        }
+
+        /* ─── WHAT PARTNERSHIP PRODUCES ─── */
+        .prt-impact {
+            background: var(--col-cream);
+            border-radius: 20px;
+            padding: 64px;
+        }
+        .prt-impact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: center;
+        }
+        .prt-impact-title {
+            font-family: var(--font-display);
+            font-size: clamp(1.6rem, 3vw, 2.2rem);
+            font-weight: 700;
+            color: var(--col-ink);
+            line-height: 1.25;
+            margin: 0 0 16px;
+        }
+        .prt-impact-title em {
+            font-style: italic;
+            color: var(--col-copper);
+        }
+        .prt-impact-body {
+            font-size: 0.95rem;
+            color: var(--col-grey);
+            line-height: 1.8;
+            margin: 0 0 28px;
+        }
+        .prt-impact-link {
+            font-size: 0.88rem;
+            font-weight: 600;
+            color: var(--col-copper);
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .prt-impact-link::after { content: '→'; transition: transform 0.2s; }
+        .prt-impact-link:hover::after { transform: translateX(4px); }
+        .prt-impact-metrics {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+        .prt-impact-metric {
+            background: #fff;
+            border-radius: 14px;
+            padding: 28px 24px;
+            border: 1px solid var(--col-grey-light);
+        }
+        .prt-impact-metric-number {
+            font-family: var(--font-display);
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: var(--col-copper);
+            line-height: 1;
+            margin-bottom: 6px;
+        }
+        .prt-impact-metric-label {
+            font-size: 0.78rem;
+            color: var(--col-grey);
+            line-height: 1.4;
+        }
+
+        /* ─── DUAL PATH CTA ─── */
+        .prt-cta-section {
+            background: var(--col-ink);
+            padding: 96px 20px;
+            position: relative;
+            overflow: hidden;
+        }
+        .prt-cta-section::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background:
+                repeating-linear-gradient(
+                    -45deg,
+                    transparent,
+                    transparent 28px,
+                    rgba(194,112,53,0.06) 28px,
+                    rgba(194,112,53,0.06) 29px
+                );
+        }
+        .prt-cta-inner {
+            position: relative;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        .prt-cta-headline {
+            font-family: var(--font-display);
+            font-size: clamp(1.8rem, 4vw, 3rem);
+            font-weight: 700;
+            color: #FAFAF8;
+            text-align: center;
+            line-height: 1.2;
+            margin: 0 0 16px;
+        }
+        .prt-cta-headline em { font-style: italic; color: #E8A86A; }
+        .prt-cta-sub {
+            text-align: center;
+            font-size: 1rem;
+            color: rgba(250,250,248,0.6);
+            font-weight: 300;
+            margin: 0 auto 64px;
+            max-width: 520px;
+            line-height: 1.7;
+        }
+        .prt-cta-paths {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+        }
+        .prt-cta-path {
+            border-radius: 18px;
+            padding: 44px 40px;
+            position: relative;
+        }
+        .prt-cta-path--funder {
+            background: rgba(194,112,53,0.12);
+            border: 1px solid rgba(194,112,53,0.3);
+        }
+        .prt-cta-path--technical {
+            background: rgba(44,62,122,0.4);
+            border: 1px solid rgba(44,62,122,0.6);
+        }
+        .prt-cta-path-icon {
+            width: 52px; height: 52px;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+        }
+        .prt-cta-path--funder .prt-cta-path-icon { background: rgba(194,112,53,0.25); }
+        .prt-cta-path--technical .prt-cta-path-icon { background: rgba(44,62,122,0.6); }
+        .prt-cta-path-label {
+            font-size: 0.65rem;
+            font-weight: 700;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+        }
+        .prt-cta-path--funder .prt-cta-path-label { color: #E8A86A; }
+        .prt-cta-path--technical .prt-cta-path-label { color: var(--col-indigo-light); }
+        .prt-cta-path-title {
+            font-family: var(--font-display);
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #FAFAF8;
+            line-height: 1.25;
+            margin: 0 0 14px;
+        }
+        .prt-cta-path-body {
+            font-size: 0.88rem;
+            color: rgba(250,250,248,0.65);
+            line-height: 1.75;
+            margin: 0 0 28px;
+            font-weight: 300;
+        }
+        .prt-cta-path-questions {
+            list-style: none;
+            padding: 0;
+            margin: 0 0 32px;
+        }
+        .prt-cta-path-questions li {
+            font-size: 0.82rem;
+            color: rgba(250,250,248,0.55);
+            padding: 6px 0 6px 18px;
+            position: relative;
+            line-height: 1.5;
+        }
+        .prt-cta-path-questions li::before {
+            content: '·';
+            position: absolute;
+            left: 6px;
+            color: rgba(194,112,53,0.6);
+        }
+        .prt-cta-path-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 13px 28px;
+            border-radius: 10px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.2s;
+        }
+        .prt-cta-path--funder .prt-cta-path-btn {
+            background: var(--col-copper);
+            color: #fff;
+        }
+        .prt-cta-path--funder .prt-cta-path-btn:hover {
+            background: var(--col-copper-deep);
+        }
+        .prt-cta-path--technical .prt-cta-path-btn {
+            background: rgba(255,255,255,0.1);
+            color: #FAFAF8;
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+        .prt-cta-path--technical .prt-cta-path-btn:hover {
+            background: rgba(255,255,255,0.18);
+        }
+        .prt-cta-path-btn::after { content: '→'; }
+
+        /* ─── PARTNERSHIP PROCESS ─── */
+        .prt-process {
+            padding: 88px 20px;
+            background: var(--col-white);
+        }
+        .prt-process-steps {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 0;
+            margin-top: 56px;
+            position: relative;
+        }
+        .prt-process-steps::before {
+            content: '';
+            position: absolute;
+            top: 22px;
+            left: 12.5%;
+            right: 12.5%;
+            height: 1px;
+            background: var(--col-grey-light);
+        }
+        .prt-process-step {
+            text-align: center;
+            padding: 0 16px;
+        }
+        .prt-process-dot {
+            width: 44px; height: 44px;
+            border-radius: 50%;
+            border: 2px solid var(--col-grey-light);
+            background: var(--col-white);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: var(--col-copper);
+            position: relative;
+            z-index: 1;
+            transition: border-color 0.2s, background 0.2s;
+        }
+        .prt-process-step:hover .prt-process-dot {
+            border-color: var(--col-copper);
+            background: var(--col-copper-light);
+        }
+        .prt-process-step-title {
+            font-size: 0.88rem;
+            font-weight: 600;
+            color: var(--col-ink);
+            margin: 0 0 6px;
+        }
+        .prt-process-step-body {
+            font-size: 0.78rem;
+            color: var(--col-grey);
+            line-height: 1.6;
+        }
+
+        /* ─── BENEFITS TABLE ─── */
+        .prt-benefits {
+            background: #fff;
+            padding: 88px 20px;
+        }
+        .prt-benefits-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            margin-top: 56px;
+        }
+        .prt-benefits-card {
+            border: 1px solid var(--col-grey-light);
+            border-radius: 18px;
+            padding: 40px;
+            position: relative;
+        }
+        .prt-benefits-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 40px; right: 40px;
+            height: 3px;
+            border-radius: 0 0 3px 3px;
+        }
+        .prt-benefits-card--funder::before { background: var(--col-copper); }
+        .prt-benefits-card--technical::before { background: var(--col-indigo); }
+        .prt-benefits-card-type {
+            font-size: 0.65rem;
+            font-weight: 700;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            margin-bottom: 6px;
+        }
+        .prt-benefits-card--funder .prt-benefits-card-type { color: var(--col-copper); }
+        .prt-benefits-card--technical .prt-benefits-card-type { color: var(--col-indigo); }
+        .prt-benefits-card-title {
+            font-family: var(--font-display);
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--col-ink);
+            margin: 0 0 28px;
+        }
+        .prt-benefits-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        .prt-benefits-list li {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            font-size: 0.88rem;
+            color: var(--col-grey);
+            line-height: 1.6;
+            padding: 10px 0;
+            border-bottom: 1px solid var(--col-grey-light);
+        }
+        .prt-benefits-list li:last-child { border-bottom: 0; }
+        .prt-benefits-list li::before {
+            content: '✓';
+            font-size: 0.75rem;
+            font-weight: 700;
+            width: 20px; height: 20px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            margin-top: 1px;
+        }
+        .prt-benefits-card--funder .prt-benefits-list li::before {
+            background: var(--col-copper-light);
+            color: var(--col-copper-deep);
+        }
+        .prt-benefits-card--technical .prt-benefits-list li::before {
+            background: var(--col-indigo-light);
+            color: var(--col-indigo-deep);
+        }
+
+        /* ─── RESPONSIVE ─── */
+        @media (max-width: 768px) {
+            .prt-proof-strip { grid-template-columns: repeat(2, 1fr); }
+            .prt-founding {
+                grid-template-columns: 1fr;
+                padding: 36px 28px;
+                gap: 36px;
+            }
+            .prt-secondary-grid { grid-template-columns: 1fr; }
+            .prt-impact-grid { grid-template-columns: 1fr; }
+            .prt-impact { padding: 40px 28px; }
+            .prt-cta-paths { grid-template-columns: 1fr; }
+            .prt-process-steps { grid-template-columns: 1fr 1fr; gap: 32px; }
+            .prt-process-steps::before { display: none; }
+            .prt-benefits-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <a href="#main-content" class="skip-to-main">Skip to main content</a>
+
+    <!-- Header (unchanged) -->
+    <header>
+        <div class="container nav-inner">
+            <a href="index.html" class="logo">
+                <img src="images/brand/logo.svg" alt="Nyuzi za Fursa Logo" width="150" height="48" class="logo-img">
+            </a>
+            <nav class="nav-menu" aria-label="Main navigation">
+                <a href="programs.html" class="nav-link">Programs</a>
+                <a href="employers.html" class="nav-link">For Employers</a>
+                <a href="shop.html" class="nav-link">Shop</a>
+                <a href="impact.html" class="nav-link">Impact</a>
+                <a href="about.html" class="nav-link">About</a>
+                <a href="donate.html" class="btn btn-primary btn-sm ml-sm">Donate</a>
+            </nav>
+            <button class="mobile-menu-toggle" aria-label="Toggle mobile menu" aria-expanded="false">
+                <span class="hamburger-line"></span>
+                <span class="hamburger-line"></span>
+                <span class="hamburger-line"></span>
+            </button>
+        </div>
+    </header>
+
+    <main id="main-content">
+
+        <!-- ═══ HERO ═══ -->
+        <section class="prt-hero">
+            <div class="prt-hero-inner">
+                <div class="prt-hero-eyebrow">Coalition Partners</div>
+                <h1>What gets built<br>when the right threads <em>connect</em></h1>
+                <p class="prt-hero-sub">
+                    Three partners. One shared conviction — that skills create economic permanence. Here is what that conviction has produced, in measurable terms.
+                </p>
+                <div class="prt-proof-strip">
+                    <div class="prt-proof-item">
+                        <strong>240+</strong>
+                        <span>women through<br>certified training</span>
+                    </div>
+                    <div class="prt-proof-item">
+                        <strong>83%</strong>
+                        <span>employment rate<br>within 90 days</span>
+                    </div>
+                    <div class="prt-proof-item">
+                        <strong>3×</strong>
+                        <span>average income<br>increase post-training</span>
+                    </div>
+                    <div class="prt-proof-item">
+                        <strong>KES 2.4M</strong>
+                        <span>mobilised in<br>programme grants</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ═══ PARTNER TIERS ═══ -->
+        <section class="prt-section" style="background: var(--col-white);">
+            <div class="prt-container">
+                <span class="prt-label">Our Partners</span>
+                <h2 class="prt-section-title">A coalition built to last</h2>
+                <p class="prt-section-intro">
+                    Each partner brings something irreplaceable — capital, credibility, or community. Together they close the gap between training and permanent livelihoods.
+                </p>
+
+                <!-- FOUNDING PARTNER: Japan Embassy -->
+                <div class="prt-founding">
+                    <div>
+                        <div class="prt-founding-badge">GGP Grant Partner</div>
+                        <h3 class="prt-founding-name">Embassy of Japan in Kenya</h3>
+                        <p class="prt-founding-role">Grant for Grassroots Projects (GGP) · Founding Funder</p>
+                        <p class="prt-founding-desc">
+                            The Embassy's GGP grant enabled Nyuzi za Fursa to construct its dedicated training facility, purchase industrial sewing equipment, and extend programme reach to Korogocho and Mathare. Without this capital commitment at the founding stage, none of the numbers above exist.
+                        </p>
+                        <div class="prt-founding-stat-row">
+                            <div class="prt-founding-stat">
+                                <strong>KES 1.8M</strong>
+                                <span>initial grant awarded</span>
+                            </div>
+                            <div class="prt-founding-stat">
+                                <strong>2 sites</strong>
+                                <span>enabled by funding</span>
+                            </div>
+                            <div class="prt-founding-stat">
+                                <strong>2021</strong>
+                                <span>partnership since</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="prt-founding-visual">
+                        <p class="prt-founding-quote">
+                            The GGP programme exists to fund people who already understand their community. Nyuzi za Fursa did not need to be told what the problem was — they needed the tools to build the answer at scale.
+                        </p>
+                        <div class="prt-founding-attribution">
+                            <div class="prt-founding-avatar">MH</div>
+                            <div>
+                                <div class="prt-founding-attribution-name">Makoto Hirano</div>
+                                <div class="prt-founding-attribution-title">GGP Programme Officer · Embassy of Japan in Kenya</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SECONDARY PARTNERS GRID -->
+                <div class="prt-secondary-grid">
+
+                    <!-- NITA -->
+                    <div class="prt-secondary-card">
+                        <span class="prt-secondary-tier prt-secondary-tier--cert">Certification Partner</span>
+                        <div class="prt-secondary-icon prt-secondary-icon--cert">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" style="color: var(--col-indigo);">
+                                <path d="M12 15l-2 5L9 22l3-1.5L15 22l-1-2-2-5z"/>
+                                <circle cx="12" cy="10" r="6"/>
+                                <path d="M9 10l2 2 4-4"/>
+                            </svg>
+                        </div>
+                        <h3 class="prt-secondary-name">NITA Kenya</h3>
+                        <p class="prt-secondary-role">National Industrial Training Authority · Accreditation & Certification</p>
+                        <p class="prt-secondary-desc">
+                            NITA accreditation transforms our training into nationally recognised qualifications. For graduates, this is the difference between a skill and a credential — and between a job offer and a career. Co-developed curriculum means our syllabus reflects what Kenyan textile employers actually hire for.
+                        </p>
+                        <div class="prt-secondary-outcomes">
+                            <span class="prt-outcome-pill prt-outcome-pill--cert">Nationally accredited</span>
+                            <span class="prt-outcome-pill prt-outcome-pill--cert">Co-designed syllabus</span>
+                            <span class="prt-outcome-pill prt-outcome-pill--cert">Industry-recognised certificates</span>
+                        </div>
+                    </div>
+
+                    <!-- Undugu Society -->
+                    <div class="prt-secondary-card">
+                        <span class="prt-secondary-tier prt-secondary-tier--community">Community Partner</span>
+                        <div class="prt-secondary-icon prt-secondary-icon--community">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" style="color: var(--col-sage);">
+                                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                                <circle cx="9" cy="7" r="4"/>
+                                <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+                                <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                            </svg>
+                        </div>
+                        <h3 class="prt-secondary-name">Undugu Society</h3>
+                        <p class="prt-secondary-role">Community Partner · Referral & Local Network</p>
+                        <p class="prt-secondary-desc">
+                            Undugu Society reaches women in Nairobi's informal settlements long before Nyuzi za Fursa does — through community meetings, social workers, and trust built over decades. Their referral network is how we find the women who most need this programme, not just those already looking for it.
+                        </p>
+                        <div class="prt-secondary-outcomes">
+                            <span class="prt-outcome-pill prt-outcome-pill--community">Referral pipeline</span>
+                            <span class="prt-outcome-pill prt-outcome-pill--community">Community trust</span>
+                            <span class="prt-outcome-pill prt-outcome-pill--community">Wraparound support</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ═══ WHAT PARTNERSHIP PRODUCES ═══ -->
+        <section class="prt-section" style="background: var(--col-white); padding-top: 0;">
+            <div class="prt-container">
+                <div class="prt-impact">
+                    <div class="prt-impact-grid">
+                        <div>
+                            <span class="prt-label">Proof of Partnership</span>
+                            <h2 class="prt-impact-title">This is what happens<br>when it <em>actually works</em></h2>
+                            <p class="prt-impact-body">
+                                Partnership is a word that gets used cheaply. For us it means a specific chain of outcomes: NITA accreditation makes a certificate worth something; the Embassy's capital makes the training free; Undugu's network makes sure the women who need it most can actually access it. Pull any thread and the rest unravels.
+                            </p>
+                            <a href="impact.html" class="prt-impact-link">Read the full impact report</a>
+                        </div>
+                        <div class="prt-impact-metrics">
+                            <div class="prt-impact-metric">
+                                <div class="prt-impact-metric-number">240+</div>
+                                <div class="prt-impact-metric-label">Women through<br>accredited training</div>
+                            </div>
+                            <div class="prt-impact-metric">
+                                <div class="prt-impact-metric-number">83%</div>
+                                <div class="prt-impact-metric-label">Placed in employment<br>within 90 days</div>
+                            </div>
+                            <div class="prt-impact-metric">
+                                <div class="prt-impact-metric-number">47</div>
+                                <div class="prt-impact-metric-label">Micro-enterprises<br>launched since 2022</div>
+                            </div>
+                            <div class="prt-impact-metric">
+                                <div class="prt-impact-metric-number">3×</div>
+                                <div class="prt-impact-metric-label">Median household<br>income increase</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ═══ HOW PARTNERSHIP WORKS ═══ -->
+        <section class="prt-process">
+            <div class="prt-container" style="text-align: center;">
+                <span class="prt-label">The Process</span>
+                <h2 class="prt-section-title" style="margin-bottom: 10px;">From first conversation to woven-in</h2>
+                <p style="font-size: 0.95rem; color: var(--col-grey); margin: 0 auto; max-width: 500px; line-height: 1.7;">
+                    Most partnership conversations stall because no one can see the path to commitment. Here is ours — in four steps.
+                </p>
+                <div class="prt-process-steps">
+                    <div class="prt-process-step">
+                        <div class="prt-process-dot">01</div>
+                        <div class="prt-process-step-title">Alignment call</div>
+                        <div class="prt-process-step-body">30 minutes to understand your mandate, budget cycle, and what success looks like for your organisation</div>
+                    </div>
+                    <div class="prt-process-step">
+                        <div class="prt-process-dot">02</div>
+                        <div class="prt-process-step-title">Partnership brief</div>
+                        <div class="prt-process-step-body">We draft a one-page brief showing how your contribution fits the coalition and what it unlocks</div>
+                    </div>
+                    <div class="prt-process-step">
+                        <div class="prt-process-dot">03</div>
+                        <div class="prt-process-step-title">Formalise terms</div>
+                        <div class="prt-process-step-body">A simple MOU or grant agreement — not boilerplate. Structured around your reporting requirements</div>
+                    </div>
+                    <div class="prt-process-step">
+                        <div class="prt-process-dot">04</div>
+                        <div class="prt-process-step-title">Woven in</div>
+                        <div class="prt-process-step-body">You become part of the programme: quarterly updates, site visits, and co-authored impact documentation</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ═══ BENEFITS BY PARTNER TYPE ═══ -->
+        <section class="prt-benefits">
+            <div class="prt-container">
+                <span class="prt-label">What you receive</span>
+                <h2 class="prt-section-title">Partnership is a two-way commitment</h2>
+                <p class="prt-section-intro" style="margin-bottom: 0;">
+                    We ask for real investment — of money, expertise, or network. Here is what we give back, in concrete terms.
+                </p>
+                <div class="prt-benefits-grid">
+                    <div class="prt-benefits-card prt-benefits-card--funder">
+                        <div class="prt-benefits-card-type">For Funders & Foundations</div>
+                        <h3 class="prt-benefits-card-title">Your capital, accounted for</h3>
+                        <ul class="prt-benefits-list">
+                            <li>Quarterly impact reports with raw data — not just success stories</li>
+                            <li>SDG 4, 8 & 10 alignment documentation for your annual report</li>
+                            <li>Named recognition across all programme materials and site signage</li>
+                            <li>Direct access to graduates and programme staff for site visits</li>
+                            <li>Co-authorship of published impact research where applicable</li>
+                            <li>GGP-model reporting templates compatible with EU, Japan, and UK funders</li>
+                        </ul>
+                    </div>
+                    <div class="prt-benefits-card prt-benefits-card--technical">
+                        <div class="prt-benefits-card-type">For Technical & Industry Partners</div>
+                        <h3 class="prt-benefits-card-title">Your expertise, multiplied</h3>
+                        <ul class="prt-benefits-list">
+                            <li>First-look access to our graduate talent pipeline — pre-skilled, pre-certified</li>
+                            <li>Curriculum co-design: shape what the next cohort learns</li>
+                            <li>Brand integration into training materials seen by all graduates</li>
+                            <li>CSR impact documentation for your board and investors</li>
+                            <li>Sector visibility as a leader in ethical workforce development</li>
+                            <li>Invitation to annual coalition convening with East African industry players</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ═══ DUAL PATH CTA ═══ -->
+        <section class="prt-cta-section">
+            <div class="prt-cta-inner">
+                <h2 class="prt-cta-headline">Ready to be <em>woven in?</em></h2>
+                <p class="prt-cta-sub">
+                    Choose the path that fits your organisation. Each leads to a different first conversation — and a different kind of partnership.
+                </p>
+                <div class="prt-cta-paths">
+
+                    <!-- FUNDER PATH -->
+                    <div class="prt-cta-path prt-cta-path--funder">
+                        <div class="prt-cta-path-icon">
+                            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#E8A86A" stroke-width="1.8">
+                                <circle cx="12" cy="12" r="10"/>
+                                <path d="M12 8v4l3 3"/>
+                                <path d="M9 3.5C7 4.5 5.5 6 5 8"/>
+                            </svg>
+                        </div>
+                        <div class="prt-cta-path-label">For Funders & Foundations</div>
+                        <h3 class="prt-cta-path-title">I want to fund a cohort</h3>
+                        <p class="prt-cta-path-body">
+                            If you have a grant budget to deploy, a CSR programme to anchor, or a foundation mandate to fulfil — this is where we start.
+                        </p>
+                        <ul class="prt-cta-path-questions">
+                            <li>What does a cohort cost to fund?</li>
+                            <li>How does reporting work with my grant cycle?</li>
+                            <li>Can my grant be earmarked for a specific site or cohort?</li>
+                        </ul>
+                        <a href="contact.html?type=funder" class="prt-cta-path-btn">Start a funding conversation</a>
+                    </div>
+
+                    <!-- TECHNICAL PARTNER PATH -->
+                    <div class="prt-cta-path prt-cta-path--technical">
+                        <div class="prt-cta-path-icon">
+                            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="var(--col-indigo-light)" stroke-width="1.8">
+                                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                                <circle cx="9" cy="7" r="4"/>
+                                <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+                                <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                            </svg>
+                        </div>
+                        <div class="prt-cta-path-label">For Industry & Technical Partners</div>
+                        <h3 class="prt-cta-path-title">I want to hire or co-design</h3>
+                        <p class="prt-cta-path-body">
+                            If you are a textile manufacturer, fashion brand, or vocational body looking to shape the talent pipeline — or draw from it.
+                        </p>
+                        <ul class="prt-cta-path-questions">
+                            <li>How do I access the graduate talent pool?</li>
+                            <li>Can I input into what the training covers?</li>
+                            <li>What does a curriculum co-design partnership look like?</li>
+                        </ul>
+                        <a href="contact.html?type=technical-partner" class="prt-cta-path-btn">Explore a technical partnership</a>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer (unchanged) -->
+    <footer>
+        <div class="container" style="padding: 60px 20px;">
+            <div class="grid-4" style="margin-bottom: 60px; gap: 40px;">
+                <div>
+                    <h4 class="font-bold" style="margin-bottom: 16px; color: var(--col-copper);">Get Started</h4>
+                    <ul style="list-style: none; padding: 0;">
+                        <li style="margin-bottom: 8px;"><a href="programs.html" style="color: var(--col-grey); text-decoration: none;">Apply for Training</a></li>
+                        <li style="margin-bottom: 8px;"><a href="programs.html" style="color: var(--col-grey); text-decoration: none;">Join Incubator</a></li>
+                        <li style="margin-bottom: 8px;"><a href="programs.html" style="color: var(--col-grey); text-decoration: none;">Browse Upcycling</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold" style="margin-bottom: 16px; color: var(--col-copper);">For Employers</h4>
+                    <ul style="list-style: none; padding: 0;">
+                        <li style="margin-bottom: 8px;"><a href="employers.html" style="color: var(--col-grey); text-decoration: none;">Find Talent</a></li>
+                        <li style="margin-bottom: 8px;"><a href="employers.html" style="color: var(--col-grey); text-decoration: none;">Post a Job</a></li>
+                        <li style="margin-bottom: 8px;"><a href="contact.html" style="color: var(--col-grey); text-decoration: none;">Contact Us</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold" style="margin-bottom: 16px; color: var(--col-copper);">Company</h4>
+                    <ul style="list-style: none; padding: 0;">
+                        <li style="margin-bottom: 8px;"><a href="about.html" style="color: var(--col-grey); text-decoration: none;">About Us</a></li>
+                        <li style="margin-bottom: 8px;"><a href="impact.html" style="color: var(--col-grey); text-decoration: none;">Impact Report</a></li>
+                        <li style="margin-bottom: 8px;"><a href="team.html" style="color: var(--col-grey); text-decoration: none;">Our Team</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold" style="margin-bottom: 16px; color: var(--col-copper);">Legal</h4>
+                    <ul style="list-style: none; padding: 0;">
+                        <li style="margin-bottom: 8px;"><a href="privacy.html" style="color: var(--col-grey); text-decoration: none;">Privacy Policy</a></li>
+                        <li style="margin-bottom: 8px;"><a href="contact.html" style="color: var(--col-grey); text-decoration: none;">Contact</a></li>
+                        <li style="margin-bottom: 8px;"><a href="donate.html" style="color: var(--col-grey); text-decoration: none;">Support Us</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div style="border-top: 1px solid var(--col-grey-light); padding-top: 40px; text-align: center;">
+                <div style="display: flex; align-items: center; justify-content: center; gap: 10px; margin-bottom: 8px;">
+                    <img src="images/icons/nyuzi_icon.svg" alt="Nyuzi za Fursa" width="28" height="28" style="height: 28px; width: auto;">
+                    <h4 class="font-bold" style="color: var(--col-copper); margin: 0;">NYUZI ZA FURSA</h4>
+                </div>
+                <p style="color: var(--col-grey); margin: 0;">Weaving Opportunity. Threads of economic transformation.</p>
+                <p style="color: var(--col-grey-light); font-size: 0.875rem; margin-top: 16px;">© 2026 Nyuzi za Fursa. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <a href="https://wa.me/254712345678?text=Hi%20Nyuzi%20za%20Fursa!%20I%27m%20interested%20in%20partnership%20opportunities."
+       class="fab fab-whatsapp"
+       target="_blank"
+       rel="noopener noreferrer"
+       aria-label="Chat with us on WhatsApp"
+       title="Chat with Nyuzi za Fursa on WhatsApp">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="white">
+            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/>
+        </svg>
+    </a>
+
+    <div class="mobile-menu-overlay"></div>
+    <div class="mobile-menu">
+        <div class="mobile-menu-header">
+            <a href="index.html" class="logo">
+                <img src="images/brand/logo.svg" alt="Nyuzi za Fursa Logo" style="height: 32px; width: auto;">
+            </a>
+            <button class="mobile-menu-close" aria-label="Close mobile menu">×</button>
+        </div>
+        <nav class="mobile-menu-nav" aria-label="Mobile navigation">
+            <a href="about.html">About</a>
+            <a href="impact.html">Impact</a>
+            <a href="programs.html">Programs</a>
+            <a href="employers.html">Hire Talent</a>
+            <a href="shop.html">Shop</a>
+            <a href="donate.html" class="btn btn-primary">Donate</a>
+        </nav>
+    </div>
+</body>
+</html>

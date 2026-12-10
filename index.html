@@ -25,10 +25,11 @@
 <link rel="preload" href="fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/outfit.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="images/icons/favicon.svg" type="image/svg+xml">
-<meta name="theme-color" content="#2B2A5E">
+<meta name="theme-color" content="#26255A">
 <link rel="preload" as="image" href="images/photos/gikomba-900.webp" type="image/webp">
 <link rel="stylesheet" href="css/nyuzi.css">
 <link rel="stylesheet" href="css/home.css">
+<link rel="stylesheet" href="css/cutouts.css">
 </head>
 <body>
 <!-- nz:header -->
@@ -36,7 +37,8 @@
 <header class="nz-header" id="nzHeader">
   <div class="nz-bar">
     <a class="nz-logo" href="index.html" aria-label="Nyuzi za Fursa, home">
-      <img src="images/brand/logo.svg" alt="" width="128" height="54">
+      <img class="nz-logo-full" src="images/brand/logo-header.svg" alt="" width="152" height="64">
+      <span class="nz-logo-compact" aria-hidden="true"><img src="images/brand/spool-mark.svg" alt="" width="34" height="48"></span>
     </a>
     <nav class="nz-nav" aria-label="Main">
       <a href="programs.html" data-nav="programmes">Programmes</a>
@@ -81,9 +83,9 @@
       </div>
       <p class="hm-note">Pre-launch. The first cohort is planned. Free for every artisan.</p>
     </div>
-    <figure class="hm-photo">
-      <img src="images/photos/gikomba-900.webp" srcset="images/photos/gikomba-900.webp 900w, images/photos/gikomba-1600.webp 1600w" sizes="(max-width: 900px) 90vw, 40vw" width="900" height="603" alt="Trainees measuring and cutting denim at a long wooden workbench in a bright, whitewashed workshop" fetchpriority="high">
-      <figcaption>Gikomba Hub, Nairobi</figcaption>
+    <figure class="hm-photo cut cut-bodice"><span class="grain-t" aria-hidden="true"></span><span class="grain-b" aria-hidden="true"></span>
+      <img src="images/photos/gikomba-900.webp" srcset="images/photos/gikomba-900.webp 900w, images/photos/gikomba-1600.webp 1600w" sizes="(max-width: 900px) 90vw, 40vw" width="900" height="603" alt="Illustration: Trainees measuring and cutting denim at a long wooden workbench in a bright, whitewashed workshop" fetchpriority="high">
+      <figcaption>Illustration, not a photograph of our programme</figcaption>
     </figure>
   </div>
 </section>
@@ -106,13 +108,13 @@
     </div>
     <svg class="hm-diagram" viewBox="0 0 520 300" role="img" aria-label="Two parallel lines labelled formal market and Gikomba artisans, joined only by a dashed, unfinished link">
       <text class="lbl" x="8" y="34">Brands, exporters, formal retail</text>
-      <line x1="8" y1="54" x2="512" y2="54" stroke="#2B2A5E" stroke-width="4" stroke-linecap="round"/>
+      <line x1="8" y1="54" x2="512" y2="54" stroke="#26255A" stroke-width="4" stroke-linecap="round"/>
       <text x="8" y="80">Certified, contracted, paid on time</text>
       <line x1="260" y1="96" x2="260" y2="204" stroke="#B8653E" stroke-width="3" stroke-dasharray="9 10" stroke-linecap="round"/>
       <circle cx="260" cy="96" r="6" fill="#B8653E"/><circle cx="260" cy="204" r="6" fill="#fff" stroke="#B8653E" stroke-width="3"/>
       <text x="278" y="156" font-style="italic">no bridge</text>
       <text class="lbl" x="8" y="238">Artisans in Gikomba</text>
-      <line x1="8" y1="258" x2="512" y2="258" stroke="#2B2A5E" stroke-width="4" stroke-linecap="round"/>
+      <line x1="8" y1="258" x2="512" y2="258" stroke="#26255A" stroke-width="4" stroke-linecap="round"/>
       <text x="8" y="284">Skilled, uncertified, selling one order at a time</text>
     </svg>
   </div>
@@ -126,7 +128,7 @@
     </div>
 
     <article class="hm-track">
-      <figure><img src="images/hero/training.webp" alt="Trainees at industrial sewing machines in a large training hall" width="1024" height="1024" loading="lazy"></figure>
+      <figure class="cut cut-spool"><img src="images/hero/training.webp" alt="Illustration: Trainees at industrial sewing machines in a large training hall" width="1024" height="1024" loading="lazy"><figcaption class="cap">Illustration</figcaption></figure>
       <div>
         <h3>Technical training</h3>
         <span class="when">12 weeks, planned NITA Level 3 pathway</span>
@@ -137,7 +139,7 @@
     </article>
 
     <article class="hm-track">
-      <figure><img src="images/hero/incubator.webp" alt="Graduates working through business plans together" width="1024" height="1024" loading="lazy"></figure>
+      <figure class="cut cut-button"><img src="images/hero/incubator.webp" alt="Illustration: Graduates working through business plans together" width="1024" height="1024" loading="lazy"><figcaption class="cap">Illustration</figcaption></figure>
       <div>
         <h3>Business incubator</h3>
         <span class="when">6 months, mentorship and market access</span>
@@ -148,7 +150,7 @@
     </article>
 
     <article class="hm-track">
-      <figure><img src="images/hero/upcycling.webp" alt="Artisans reworking second-hand garments into new pieces" width="1024" height="1024" loading="lazy"></figure>
+      <figure class="cut cut-patch"><img src="images/hero/upcycling.webp" alt="Illustration: Artisans reworking second-hand garments into new pieces" width="1024" height="1024" loading="lazy"><figcaption class="cap">Illustration</figcaption></figure>
       <div>
         <h3>Upcycling</h3>
         <span class="when">Turning Gikomba's waste into income</span>
@@ -239,7 +241,7 @@
   </div>
   <div class="nz-foot-base">
     <span>&copy; 2026 Nyuzi za Fursa. Registered NGO, Kenya.</span>
-    <a href="privacy.html">Privacy policy</a>
+    <span>Images on this site are illustrations, not photographs of our programme.</span> <a href="privacy.html">Privacy policy</a>
   </div>
 </footer>
 <!-- /nz:footer -->
