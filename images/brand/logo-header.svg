@@ -3,7 +3,7 @@
   <defs>
     <style>
       .cls-1 { fill: #1E1D4C; }
-      .cls-2 { fill: #17173F; }
+      .cls-2 { fill: #1E1D4C; }
       .cls-3 { fill: #A9582F; }
       .cls-4 { fill: #B8653E; }
       .cls-1, .cls-2, .cls-3, .cls-4 { stroke-width: 0px; }
